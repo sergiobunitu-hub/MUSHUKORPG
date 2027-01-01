@@ -937,9 +937,9 @@ CIT.push(
 const GUARDS=[{n:'Guarda do Portão',role:'Guarda',col:'#7f8da8',hair:'#3a2a1a',lines:['Bem-vindo a Aurélia! Mantenha a espada na bainha.','Monstros não passam daqui, mas respire fundo antes de sair.','Reencarnado? Fale com a Guilda primeiro.']}];
 
 /* ---------- estado ---------- */
-const defaults=()=>({name:'Herói',x:0,z:10,fa:Math.PI,hp:60,mp:60,run:true,dashCd:0,lvl:1,xp:0,gold:0,pts:5,at:{for:5,agi:5,vit:5,int:5,sor:5},cls:null,off:null,spins:10,codes:[],inv:{},eq:{weapon:null,body:'camisa_rasgada',legs:'short_velho',acc:null,head:null,neck:null,hands:null,feet:null,off:null,ring:null,ring2:null},crew:[],q:0,qs:'new',qp:0,chests:[],bossDead:false,king:false,dayT:10,look:{t:1,h:0,s:0,x:0},gp:[],dgs:0,gate:false,bank:0,dkd:false,freed:[],ws:[null,null,null],wi:0,wm:{},ench:{},aff:{},mounts:{},mount:null,age:18,born:'adult',race:null,sub:null,raidT:0,up:false,ver:0,serpent:0,seenElf:false,elfGift:false,track:null,sk:{lv:{},sel:null},rq:{},mem:{},rep:{},lq:null,lqn:0,evn:0});
+const defaults=()=>({name:'Herói',x:0,z:10,fa:Math.PI,hp:60,mp:60,run:true,dashCd:0,lvl:1,xp:0,gold:0,pts:5,at:{for:5,agi:5,vit:5,int:5,sor:5},cls:null,off:null,spins:10,codes:[],inv:{},eq:{weapon:null,body:'camisa_rasgada',legs:'short_velho',acc:null,head:null,neck:null,hands:null,feet:null,off:null,ring:null,ring2:null},crew:[],q:0,qs:'new',qp:0,chests:[],bossDead:false,king:false,dayT:10,look:{t:1,h:0,s:0,x:0},gp:[],dgs:0,gate:false,bank:0,dkd:false,freed:[],ws:[null,null,null],wi:0,wm:{},ench:{},aff:{},mounts:{},mount:null,age:18,born:'adult',race:null,sub:null,raidT:0,up:false,ver:0,serpent:0,seenElf:false,elfGift:false,chestRespawnAt:{},bossRespawnAt:0,track:null,sk:{lv:{},sel:null},rq:{},mem:{},rep:{},lq:null,lqn:0,evn:0});
 const P=Object.assign(defaults(),{ra:Math.PI,atkCd:0,skCd:0,swing:0,spin:0,ifr:0,mv:false});
-const SAVE_KEYS=['name','x','z','fa','hp','lvl','xp','gold','pts','at','cls','off','spins','codes','inv','eq','crew','q','qs','qp','chests','bossDead','king','dayT','look','gp','dgs','gate','bank','dkd','freed','ws','wi','wm','ench','aff','mounts','mount','age','born','race','sub','raidT','up','ver','serpent','seenElf','elfGift','found','pets','pet','tamed','comp','orcGift','slimeGift','sk','rq'];
+const SAVE_KEYS=['name','x','z','fa','hp','lvl','xp','gold','pts','at','cls','off','spins','codes','inv','eq','crew','q','qs','qp','chests','chestRespawnAt','bossRespawnAt','bossDead','king','dayT','look','gp','dgs','gate','bank','dkd','freed','ws','wi','wm','ench','aff','mounts','mount','age','born','race','sub','raidT','up','ver','serpent','seenElf','elfGift','found','pets','pet','tamed','comp','orcGift','slimeGift','sk','rq'];
 const D={A:{for:5,agi:5,vit:5,int:5,sor:5},maxhp:60,atk:2,def:0,spd:5.4,acd:.55,crit:.03,rng:1,skill:1.6,goldM:1,xpM:1};
 function recalc(){
   const A={for:P.at.for,agi:P.at.agi,vit:P.at.vit,int:P.at.int,sor:P.at.sor};
@@ -1136,7 +1136,7 @@ function populate(c){
     for(let n=0;n<6;n++){
       const x=x0+hash(n,sd,71)*CH,z=z0+hash(n,sd,72)*CH,t=heightAt(x,z);
       if(Math.hypot(x,z)<66||t<1||t>9||slopeAt(x,z)>.5||onRoad(x,z)||nearCave(x,z)||blocked(x,z,1.2))continue;
-      const id=c.cx+','+c.cz;if(P.chests.includes(id))break;
+      const id=c.cx+','+c.cz;if(P.chests.includes(id)){P.chestRespawnAt=P.chestRespawnAt||{};const until=+P.chestRespawnAt[id]||0;if(until>Date.now())break;P.chests=P.chests.filter(v=>v!==id);delete P.chestRespawnAt[id];}
       const m=chestProto.clone();m.position.set(x,t,z);m.rotation.y=hash(n,sd,73)*6;c.group.add(m);c.chests.push({x,z,t,id,mesh:m,open:false});c.statics.push({x,z,r:.9});break;
     }
   }
@@ -1963,7 +1963,7 @@ function startPlay(){
 }
 function initEntities(){
   enemies.forEach(e=>dropMesh(e.mesh));enemies=[];floats.forEach(f=>f.el.remove());floats=[];
-  if(!P.bossDead)spawnEnemy(CAVE.x,CAVE.z,'boss','grass');
+  if(P.bossDead&&(!P.bossRespawnAt||Date.now()>=P.bossRespawnAt)){P.bossDead=false;P.bossRespawnAt=0;}if(!P.bossDead)spawnEnemy(CAVE.x,CAVE.z,'boss','grass');
 }
 function spawnEnemy(x,z,t,bm,scO){
   const T=ET[t],s=scO||(t==='boss'?1:1+Math.hypot(x,z)/220),mesh=makeEnemyModel(t,bm);
@@ -2017,7 +2017,7 @@ function killEnemy(e){
   const T=ET[e.t],g=Math.round(rnd(T.g[0],T.g[1])*e.sc*D.goldM),xp=Math.round(T.xp*e.sc*D.xpM),y=heightAt(e.x,e.z)+2;
   P.gold+=g;float(e.x,y,e.z,'+'+g+' ouro','#ffd166');gainXP(xp);prog(e.t);if(['orc','troll','wolf','golem'].includes(e.t)&&e.forest)prog('forest');
   let off=0;for(const d of T.dr){if(Math.random()<d[1]*(1+D.A.sor*.01)){const n=d[2]?Math.floor(rnd(d[2],(d[3]||d[2])+1)):1;if(addItem(d[0],n)){off+=.35;float(e.x,y+off,e.z,'+'+IT[d[0]].n+(n>1?' x'+n:''),'#9dd8ff');}}}
-  if(e.t==='boss'){P.bossDead=true;toast('O Rei Slime foi derrotado!');}
+  if(e.t==='boss'){P.bossDead=true;P.bossRespawnAt=Date.now()+1800000;toast('O Rei Slime foi derrotado! Ele retornará em 30 minutos.');}
   if(e.t==='demonking'){P.dkd=true;toast('MALZARETH FOI DERROTADO!');setTimeout(()=>say('Eluna',['Você conseguiu... o Rei Demônio caiu de verdade.','Kael sorriria, '+P.name+'. O selo está refeito, e Aurélia respira.','Mas o mundo é infinito, herói. Ainda há muito a explorar.'],null,null,true),600);}
   if(e.t==='lich'||e.t==='ancestral'){if(addItem('fragmento'))float(e.x,y+off+.4,e.z,'+Fragmento de Aurum','#ffe28a');prog('dgboss');}
   if(e.t==='lich'||e.t==='ancestral'||e.t==='demonking'){toast('Chefe da masmorra derrotado! Abra o baú e saia pelo portal.');P.dgs=(P.dgs||0)+1;if(dgInfo)dgInfo.cleared=true;}
@@ -2101,7 +2101,7 @@ function nearTarget(){
   return b;
 }
 function openChest(c){
-  c.open=true;if(!String(c.id).startsWith('dg'))P.chests.push(c.id);c.mesh.children[1].rotation.x=-1.2;
+  c.open=true;if(!String(c.id).startsWith('dg')){P.chests.push(c.id);P.chestRespawnAt=P.chestRespawnAt||{};P.chestRespawnAt[c.id]=Date.now()+900000;}c.mesh.children[1].rotation.x=-1.2;
   const d=DG.on&&dgInfo?dgInfo.dist:Math.hypot(c.x,c.z),g=Math.round(rnd(20,70)*(1+d/150)*D.goldM);P.gold+=g;
   const pool=(!c.deep&&d<150)?['pocao_p','pocao_m','erva','carne','couro','calca_couro','adaga','anel_vida']:['pocao_m','pocao_g','cota','grevas','machado','espada_aco','amuleto','capa','anel_vida','cajado','lanca'];
   const it=pick(pool);addItem(it);toast('Baú: +'+g+' ouro e '+IT[it].n+'!');sfx.chime();save();
@@ -2199,7 +2199,7 @@ function update(dt){
     if(n.wx||n.wz){const nx=n.x+n.wx*1.6,nz=n.z+n.wz*1.6;if(Math.hypot(nx-n.cx,nz-n.cz)<n.lr){if(tryMove(n,n.wx*1.3*dt,n.wz*1.3*dt,.5)){n.ry=Math.atan2(n.wx,n.wz);n.mv=true;}}else{n.wx=-n.wx;n.wz=-n.wz;}}
   }
   if(!DG.on)for(const h of allHerbs()){
-    if(h.alive){if(Math.hypot(h.x-P.x,h.z-P.z)<1.5){h.alive=false;h.tm=45;h.mesh.visible=false;if(addItem('erva')){P.hp=Math.min(D.maxhp,P.hp+10);float(h.x,h.t+1.5,h.z,'+1 Erva','#9dffa3');prog('herb');}}}
+    if(h.alive){if(Math.hypot(h.x-P.x,h.z-P.z)<1.5){h.alive=false;h.tm=300;h.mesh.visible=false;if(addItem('erva')){P.hp=Math.min(D.maxhp,P.hp+10);float(h.x,h.t+1.5,h.z,'+1 Erva','#9dffa3');prog('herb');}}}
     else{h.tm-=dt;if(h.tm<=0){h.alive=true;h.mesh.visible=true;}}
   }
   updateCrew(dt);
@@ -8108,7 +8108,8 @@ function applySharedWorldState(d){
   if(!d||typeof d!=='object')return;
   const oldBoss=!!P.bossDead,oldChests=JSON.stringify(P.chests||[]);
   P.chests=Array.isArray(d.chests)?[...new Set(d.chests.filter(x=>typeof x==='string'&&x.length<=40))].slice(0,3000):[];
-  P.bossDead=!!d.bossDead;P.dkd=!!d.dkd;P.gate=!!d.gate;
+  P.chestRespawnAt=d.chestRespawnAt&&typeof d.chestRespawnAt==='object'?d.chestRespawnAt:{};P.bossRespawnAt=Math.max(+P.bossRespawnAt||0,+d.bossRespawnAt||0);
+  P.bossDead=!!d.bossDead&&(!P.bossRespawnAt||Date.now()<P.bossRespawnAt);if(!P.bossDead)P.bossRespawnAt=0;P.dkd=!!d.dkd;P.gate=!!d.gate;
   if(P.bossDead){enemies.filter(e=>e.t==='boss').forEach(e=>dropMesh(e.mesh));enemies=enemies.filter(e=>e.t!=='boss');}
   else if(oldBoss&&mode==='play'&&!DG.on&&!enemies.some(e=>e.t==='boss'))spawnEnemy(CAVE.x,CAVE.z,'boss','grass');
   if(oldBoss!==P.bossDead||oldChests!==JSON.stringify(P.chests)){
@@ -11204,10 +11205,10 @@ loadSave=function(){
 {const _worldSave=save;save=function(){
   const r=_worldSave.apply(this,arguments);
   if(mode==='play'&&SRV.mode==='solo'&&!STY.on){
-    try{localStorage.setItem('aurelia3d-solo-world-v1',JSON.stringify({seed:Number(P.wsd||WS)||0,chests:Array.isArray(P.chests)?P.chests:[],bossDead:!!P.bossDead,dkd:!!P.dkd,gate:!!P.gate,dayT:dayRef.t}));}catch(e){}
+    try{localStorage.setItem('aurelia3d-solo-world-v1',JSON.stringify({seed:Number(P.wsd||WS)||0,chests:Array.isArray(P.chests)?P.chests:[],chestRespawnAt:P.chestRespawnAt||{},bossRespawnAt:+P.bossRespawnAt||0,bossDead:!!P.bossDead,dkd:!!P.dkd,gate:!!P.gate,dayT:dayRef.t}));}catch(e){}
   }
   if(mode==='play'&&SRV.mode==='srv'&&NET.on&&NET.worldReady){
-    netSend({t:'wstate',d:{chests:Array.isArray(P.chests)?P.chests:[],bossDead:!!P.bossDead,dkd:!!P.dkd,gate:!!P.gate}});
+    netSend({t:'wstate',d:{chests:Array.isArray(P.chests)?P.chests:[],chestRespawnAt:P.chestRespawnAt||{},bossRespawnAt:+P.bossRespawnAt||0,bossDead:!!P.bossDead,dkd:!!P.dkd,gate:!!P.gate}});
   }
   return r;
 };}
