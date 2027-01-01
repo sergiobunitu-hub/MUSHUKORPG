@@ -1901,7 +1901,7 @@ function updChat(){const n=performance.now(),open=!$('#crow').hidden;for(const l
 /* ---------- cinemática: caminhão e deusa ---------- */
 const cs=new THREE.Scene(),cc=new THREE.PerspectiveCamera(50,1,.1,400);
 const cHemi=new THREE.HemisphereLight(0x8aa0d0,0x222233,.5),cDir=new THREE.DirectionalLight(0xaabbff,.3);cDir.position.set(-20,40,20);cs.add(cHemi,cDir);
-const streetG=new THREE.Group(),heavenG=new THREE.Group();cs.add(streetG,heavenG);
+const streetG=new THREE.Group(),homeG=new THREE.Group(),officeG=new THREE.Group(),heavenG=new THREE.Group();cs.add(streetG,homeG,officeG,heavenG);
 const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,230,1)');r.addColorStop(.3,'rgba(255,240,180,.5)');r.addColorStop(1,'rgba(255,240,180,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
 const hero=humanoid({body:'#3a5bd9',legs:'#2a3350',hair:'#2a1d12'});hero.userData.armLowM.color.set('#3a5bd9');
 const phone=box(.2,.34,.04,new THREE.MeshBasicMaterial({color:0x9fd0ff}),0,-.98,.1);hero.userData.elbR.add(phone);phone.position.set(0,-.52,.1);
@@ -1930,7 +1930,24 @@ let rain,rainPos;
   const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(rainPos,3));
   rain=new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:0x9ab8e0,transparent:true,opacity:.45}));rain.frustumCulled=false;g.add(rain);
 })();
-/* Etapa 15: Eluna, a deusa — modelo novo: corpo humano estilizado, vestido em ondas, asas de penas em camadas, auréola, coroa e aura */
+ /* Cenários da vida anterior: quarto, rotina de trabalho e escritório. */
+(function buildPastLife(){
+  const wall=M('#242536'),floor=M('#34313a'),wood=M('#49372e'),dark=M('#11131d'),screen=new THREE.MeshBasicMaterial({color:0x3978b8}),warm=new THREE.MeshBasicMaterial({color:0xffc879});
+  homeG.add(box(13,.3,11,floor,0,-.2,0),box(13,7,.25,wall,0,3.3,-5.4),box(.25,7,11,wall,-6.4,3.3,0),box(.25,7,11,wall,6.4,3.3,0));
+  homeG.add(box(3.2,.35,2.2,wood,-3.8,.15,-2.8),box(3.3,.25,2.25,M('#82718a'),-3.8,.45,-2.8),box(1.4,1.4,.18,M('#151a2b'),0,3.4,-5.2));
+  homeG.add(box(2.8,.22,1.4,wood,2.1,1.1,-2.5),box(.12,1.1,.12,wood,.9,.55,-2),box(.12,1.1,.12,wood,3.3,.55,-2),box(.12,1.1,.12,wood,.9,.55,-3),box(.12,1.1,.12,wood,3.3,.55,-3));
+  homeG.add(box(1.5,.12,.9,dark,2.1,1.3,-2.5),box(1.35,.9,.12,screen,2.1,1.85,-3.05),box(.5,.08,.3,M('#777b88'),2.1,1.23,-2.8),box(.5,.08,.25,M('#171923'),1.4,1.2,-2.2));
+  homeG.add(box(.8,.9,.8,wood,-1.1,.5,-2.1),box(.9,.12,.9,M('#272b3a'),-1.1,1,-2.1),box(.9,.12,.9,M('#272b3a'),-1.1,1.7,-2.1));
+  const lamp=new THREE.PointLight(0x6c8fc8,.28,12);lamp.position.set(2.1,2.4,-2.8);homeG.add(lamp);
+  const windowGlow=new THREE.MeshBasicMaterial({color:0x182b49});homeG.add(box(2.1,1.6,.08,windowGlow,-3.5,3.3,-5.2));
+  const poster=new THREE.MeshBasicMaterial({color:0x39465f});homeG.add(box(1.2,1.5,.06,poster,4.7,4,-5.2));
+  officeG.add(box(24,.3,18,M('#45464b'),0,-.2,0),box(24,6,.2,M('#343943'),0,3,-9));
+  for(let i=0;i<4;i++){const x=-8+i*5;officeG.add(box(3,.18,1.5,wood,x,1.1,-2),box(.12,1,.12,wood,x-1.3,.5,-2.5),box(.12,1,.12,wood,x+1.3,.5,-2.5),box(1.2,.8,.1,screen,x,1.65,-2.7),box(.8,.08,.35,dark,x,1.25,-2.4));}
+  for(let i=0;i<5;i++)officeG.add(box(.12,5,.12,M('#60636c'),-10+i*5,2.5,-8.7));
+  homeG.visible=false;officeG.visible=false;streetG.visible=false;
+  homeG.add(hero);
+})();
+ /* Etapa 15: Eluna, a deusa — modelo novo: corpo humano estilizado, vestido em ondas, asas de penas em camadas, auréola, coroa e aura */
 function buildEluna14(){
   const addSprite=(col,size,op)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:op===undefined?1:op,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(size,size,1);return s;};
   const e=new THREE.Group(),gold=PM('#ffd36a',{emissive:0x7a5a10,shininess:120,specular:0xffffff}),white=PM('#fffaf0',{emissive:0x6a6048,shininess:50}),
@@ -1987,42 +2004,61 @@ const hv={};
 })();
 var heroH;
 let cineT=0,cineFlags={},heavenT=0;
-const SUBS=[[.3,'Segunda-feira, 23h47. Chovia como se o céu quisesse desabar.'],[3.4,'Eu só queria chegar em casa... e responder essa última mensagem.'],[7.3,'O sinal estava vermelho? Eu não lembro.'],[9.9,''],[11.4,'...']];
+const SUBS=[[.3,'A vida dele seguia quase sempre o mesmo roteiro.'],[3.2,'Acordar, trabalhar, voltar para casa. Repetir.'],[6.4,'No trabalho, os dias pareciam se misturar.'],[10.1,'Quando chegava em casa, o silêncio já estava esperando.'],[13.2,'O quarto ficava escuro. A única luz vinha da tela.'],[16.7,'Jogava sozinho por horas, tentando esquecer o peso da rotina.'],[20.2,'Naquela noite, saiu tarde. A chuva deixava as ruas quase vazias.'],[23.3,'Ele caminhava distraído, pensando no que faria ao chegar.'],[26.1,'Um farol surgiu no meio da chuva.'],[28.6,'...']];
 function setCineLook(k){
   if(k==='street'){cs.background=new THREE.Color('#080a14');cs.fog=new THREE.Fog('#080a14',20,90);cHemi.intensity=.5;cDir.intensity=.3;}
   else{cs.background=new THREE.Color('#ffe9b8');cs.fog=new THREE.Fog('#ffe9b8',30,120);cHemi.color.set(0xfff4d8);cHemi.groundColor.set(0xbcd0ff);cHemi.intensity=1.15;cDir.color.set(0xffffff);cDir.intensity=.7;}
 }
 function newGame(name){
   Object.assign(P,defaults());P.name=name;applyLooks();hideScr();closeDlg();
-  setMode('cine');$('#cine').hidden=false;cineT=0;cineFlags={};streetG.visible=true;heavenG.visible=false;setCineLook('street');flashTo(0,10);
+  setMode('cine');$('#cine').hidden=false;cineT=0;cineFlags={};streetG.visible=false;homeG.visible=true;officeG.visible=false;heavenG.visible=false;setCineLook('street');flashTo(0,10);
 }
 function cineUpdate(dt){
   cineT+=dt;const t=cineT;
-  for(const s of SUBS)if(t>=s[0])$('#sub').textContent=s[1];
-  if(t>9.9&&t<11)$('#sub').textContent='PÍÍÍÍÍÍÍ!';
-  if(t>8.5&&!cineFlags.h1){cineFlags.h1=1;sfx.horn(.07);}
-  if(t>10.2&&!cineFlags.h2){cineFlags.h2=1;sfx.horn(.16);}
-  const hx=t<7?-12+t/7*12:0,hz=t<7?-9:(t<10.4?-9+(t-7)/3.4*7:-2);
-  hero.position.set(hx,.2,hz);
-  const walking=t<10.4;
-  hero.rotation.y=t<7?Math.PI/2:(t<10.4?0:-Math.PI/2*clamp((t-10.4)/.6,0,1));
-  const u=hero.userData,w=t*7;
-  gait(hero,t,dt,walking,.5);u.armR.rotation.x=t<10.6?-.9:-2.4;u.elbR.rotation.x=t<10.6?-1.1:-.5;if(!walking){u.armL.rotation.x=-1.5;u.elbL.rotation.x=-.4;}
-  phone.visible=t<10.7;phoneLight.visible=phone.visible;
-  const tx=t<7.5?-90:-90+(t-7.5)*20.5;truck.position.x=Math.min(tx,12);
-  tl.forEach(s=>{const d=Math.abs(truck.position.x-8);s.scale.setScalar(3+clamp(1-d/60,0,1)*9);});
-  const pa=rainPos;for(let i=0;i<500;i++){const k=i*6;let y=pa[k+1]-dt*24;if(y<0)y+=22;pa[k+1]=y;pa[k+4]=y-.9;}rain.geometry.attributes.position.needsUpdate=true;
-  if(t<3.2){const k=t/3.2;cc.position.set(-34+10*k,11-3*k,20-5*k);cc.lookAt(0,3,-4);}
-  else if(t<7){cc.position.set(hx+4,1.7,hz+5);cc.lookAt(hx+.5,2.2,hz);}
-  else if(t<9.8){const k=(t-7)/2.8;cc.position.set(hx+1.4-k*.4,2.6,hz+4.8-k*1.4);cc.lookAt(hx,2.3,hz);}
-  else if(t<11.3){cc.position.set(7+Math.sin(t*40)*.03,1.3,-1.5);cc.lookAt(-40,2.2,-1.5);}
-  else{cc.position.set(hx+1.2,2.6,hz+2.4);cc.lookAt(hx,2.5,hz);}
-  if(t>11.2)flashTo(clamp((t-11.2)/.9,0,1),30);
-  if(t>12.4)enterHeaven();
+  for(const sub of SUBS)if(t>=sub[0])$('#sub').textContent=sub[1];
+  const u=hero.userData;
+  if(t<6){
+    homeG.visible=true;officeG.visible=false;streetG.visible=false;
+    hero.position.set(1.2,.05,-1.35);hero.rotation.y=Math.PI;
+    gait(hero,t,dt,false,.2);u.armL.rotation.x=-.25;u.armR.rotation.x=-.25;
+    if(t<2.8){cc.position.set(5.7,5.2,6.8);cc.lookAt(0,1.7,-1.7);}
+    else{cc.position.set(3.9,2.7,2.8);cc.lookAt(1.7,1.7,-2.5);}
+  }else if(t<11){
+    homeG.visible=false;officeG.visible=true;streetG.visible=false;
+    hero.position.set(-2,.05,-1.1);hero.rotation.y=Math.PI;
+    gait(hero,t,dt,false,.1);u.armL.rotation.x=-.5+Math.sin(t*5)*.08;u.armR.rotation.x=-.5+Math.sin(t*5+.8)*.08;
+    u.elbL.rotation.x=-.35;u.elbR.rotation.x=-.35;
+    cc.position.set(0,5.8,8.8);cc.lookAt(0,1.4,-2);
+  }else if(t<20){
+    homeG.visible=true;officeG.visible=false;streetG.visible=false;
+    hero.position.set(2.1,.05,-1.65);hero.rotation.y=Math.PI;
+    gait(hero,t,dt,false,.1);u.armL.rotation.x=-.75+Math.sin(t*7)*.06;u.armR.rotation.x=-.75+Math.sin(t*7+.5)*.06;
+    u.elbL.rotation.x=-.5;u.elbR.rotation.x=-.5;
+    phone.visible=false;phoneLight.visible=false;
+    if(t<15){cc.position.set(5.8,3.4,3.9);cc.lookAt(2.1,1.7,-2.6);}
+    else{cc.position.set(3.2,2.1,1.3);cc.lookAt(2.1,1.8,-2.8);}
+  }else{
+    homeG.visible=false;officeG.visible=false;streetG.visible=true;
+    const st=t-20,walk=st<7;
+    const hx=st<7?-12+st/7*12:0,hz=st<7?-9:-2;
+    hero.position.set(hx,.2,hz);hero.rotation.y=walk?Math.PI/2:0;
+    gait(hero,t,dt,walk,.5);u.armR.rotation.x=-.9;u.elbR.rotation.x=-1.1;
+    phone.visible=walk;phoneLight.visible=walk;
+    const truckX=st<5?-90:-90+(st-5)*34;truck.position.x=Math.min(truckX,12);
+    tl.forEach(sp=>{const d=Math.abs(truck.position.x-8);sp.scale.setScalar(3+clamp(1-d/60,0,1)*9);});
+    const pa=rainPos;for(let i=0;i<500;i++){const k=i*6;let y=pa[k+1]-dt*24;if(y<0)y+=22;pa[k+1]=y;pa[k+4]=y-.9;}rain.geometry.attributes.position.needsUpdate=true;
+    if(st<2){cc.position.set(-34+10*(st/2),11-3*(st/2),20-5*(st/2));cc.lookAt(0,3,-4);}
+    else if(st<7){cc.position.set(hx+4,1.7,hz+5);cc.lookAt(hx+.5,2.2,hz);}
+    else if(st<8.2){cc.position.set(7+Math.sin(t*40)*.03,1.3,-1.5);cc.lookAt(-40,2.2,-1.5);}
+    else{cc.position.set(hx+1.2,2.6,hz+2.4);cc.lookAt(hx,2.5,hz);}
+    if(st>7.8)flashTo(clamp((st-7.8)/.9,0,1),30);
+    if(st>9.1)enterHeaven();
+  }
+  if(t>30&&mode==='cine')enterHeaven();
 }
 function enterHeaven(){
   if(mode!=='cine')return;
-  setMode('heaven');$('#cine').hidden=true;streetG.visible=false;heavenG.visible=true;setCineLook('heaven');heavenT=0;
+  setMode('heaven');$('#cine').hidden=true;streetG.visible=false;homeG.visible=false;officeG.visible=false;heavenG.visible=true;setCineLook('heaven');heavenT=0;hv.eluna.visible=true;
   flashTo(0,1400);heroH.rotation.x=-Math.PI/2;heroH.position.y=.45;
   const nm=P.name;
   say('Eluna',['... Você pode me ouvir, '+nm+'?','Seja bem-vindo ao Salão entre os mundos. Eu sou Eluna, deusa de Aurélia.','Infelizmente, você foi atropelado por um caminhão enquanto olhava o celular.','Em outras palavras: você morreu. De um jeito bem bobo, devo dizer.','Mas tenho uma proposta. Reencarne em Aurélia, meu mundo, e viva uma segunda vida.','Vou lhe dar um presente. Só aviso: alguns presentes são bênçãos. Outros... nem tanto.'],null,()=>ageChoice(()=>offersUI(()=>skinUI(()=>spinUI({intro:true})))),true);
