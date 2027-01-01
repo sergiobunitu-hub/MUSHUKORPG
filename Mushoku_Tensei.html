@@ -397,7 +397,7 @@ body:has(#stage[data-cb="1"]) .bar{height:9px}
     <canvas id="cv"></canvas>
     <div id="fx"></div><div id="xh"></div>
     <div class="mmw"><canvas id="mm" width="48" height="48"></canvas></div>
-    <div id="tools"><button class="tb" id="bMenu" type="button">Menu <b id="ptsb"></b></button><button class="tb" id="bMap" type="button" title="Mapa (N)">Mapa</button><button class="tb" id="bFP" type="button" title="Primeira pessoa (V)">1ª pessoa</button><button class="tb" id="bFS" type="button" title="Tela cheia (G)">Tela cheia</button><button class="tb" id="bChat" type="button">Chat</button></div>
+    <div id="tools"><button class="tb" id="bMenu" type="button">Menu <b id="ptsb"></b></button><button class="tb" id="bMap" type="button" title="Mapa (N)">Mapa</button><button class="tb" id="bFP" type="button" title="Primeira pessoa (V)">1ª pessoa</button><button class="tb" id="bChat" type="button">Chat</button></div>
     <div id="mapov" hidden><button id="mapfx" type="button" aria-label="Fechar mapa">✕</button><div class="mapbox"><div class="maph"><b>Mapa de Aurélia</b><button class="dbtn" id="mapx" type="button">Fechar</button></div><canvas id="mapc" width="140" height="140"></canvas><div class="legend"><span><i style="background:#fff"></i>Você</span><span><i style="background:#ffbf5e"></i>Cidade</span><span><i style="background:#c07bff"></i>Masmorra</span><span><i style="background:#d9a6ff"></i>Caverna</span><span><i style="background:#7fe7ff"></i>Jogadores</span></div></div></div>
     <div id="toast" aria-live="polite"></div>
     <div id="compass" hidden><div id="carrow"></div><span id="cdist"></span></div>
@@ -1848,12 +1848,6 @@ function buildPasses(b,inMenu){
   if(mode!=='play')b.append(el('p',{class:'hint',text:'Entre no jogo para comprar. Seus passes ficam salvos com o personagem.'}));
 }
 /* ---------- opções ---------- */
-function toggleFS(){
-  try{
-    if(document.fullscreenElement){const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{});}
-    else{const s=$('#stage');if(!s.requestFullscreen){toast('Tela cheia não disponível aqui.');return;}const p=s.requestFullscreen();if(p&&p.catch)p.catch(()=>toast('Tela cheia bloqueada neste navegador.'));}
-  }catch(e){toast('Tela cheia não disponível aqui.');}
-}
 function toggleFP(force){
   CFG.fp=force===undefined?!CFG.fp:!!force;saveCfg();$('#stage').dataset.fp=CFG.fp?'1':'0';$('#bFP').classList.toggle('on',CFG.fp);
   cam.pitch=CFG.fp?.1:Math.max(.35,cam.pitch);toast(CFG.fp?'Primeira pessoa (V para voltar)':'Terceira pessoa');rerender();
@@ -1873,7 +1867,6 @@ function buildSettings(b){
   const tg=(txt,on,fn)=>el('button',{class:'dbtn'+(on?' on':''),type:'button',text:txt,onclick:fn});
   const slider=(lab,key,min,max,step,fmt)=>{const out=el('b',{text:fmt(CFG[key])});const inp=el('input',{type:'range',min,max,step,value:CFG[key],'aria-label':lab,oninput:()=>{CFG[key]=+inp.value;out.textContent=fmt(CFG[key]);saveCfg();}});return el('div',{class:'it'},el('div',{},el('b',{text:lab+' '}),out),inp);};
   b.append(el('h4',{text:'CÂMERA'}),el('div',{class:'row'},tg('Terceira pessoa',!CFG.fp,()=>toggleFP(false)),tg('Primeira pessoa (V)',CFG.fp,()=>toggleFP(true))),
-    el('h4',{text:'TELA'}),el('div',{class:'row'},tg(document.fullscreenElement?'Sair da tela cheia (G)':'Tela cheia (G)',false,()=>{toggleFS();setTimeout(redo,300);})),
     slider('Volume','vol',0,1,.05,v=>Math.round(v*100)+'%'),
     slider('Sensibilidade da câmera','sens',.4,2,.1,v=>'x'+Number(v).toFixed(1)),
     el('h4',{text:'DISTÂNCIA DE VISÃO'}),el('div',{class:'row'},[[2,'Curta'],[3,'Média'],[4,'Longa']].map(x=>tg(x[1],CFG.rad===x[0],()=>{CFG.rad=x[0];saveCfg();applyCfg();if(mode==='play')streamChunks(P.x,P.z,999);redo();}))),
@@ -1931,7 +1924,7 @@ function titleUI(){
     if(sv)bx.append(el('button',{class:'big entry-choice',type:'button',onclick:()=>{audio();continueGame(sv,nameOf());}},el('span',{text:'Continuar'}),el('small',{text:(sv.name||'Herói')+' · Nível '+sv.lvl+' · '+sv.gold+' de ouro'})));
     bx.append(el('button',{class:'big entry-choice',type:'button',onclick:()=>{audio();confirmNew(()=>newGame(nameOf()));}},el('span',{text:'Nova jornada'}),el('small',{text:'Cinemática, presente da deusa, skin e roda de classes.'})),
       el('button',{class:'big',type:'button',onclick:mainMenu},el('span',{text:'Voltar'})));
-    bx.append(el('p',{class:'hint',text:'Mover: joystick ou WASD. Câmera: arraste ou setas. Atacar/falar: botão grande ou Espaço. Habilidade: K. Menu: M ou I. Chat: T. Primeira pessoa: V. Tela cheia: G.'}));
+    bx.append(el('p',{class:'hint',text:'Mover: joystick ou WASD. Câmera: arraste ou setas. Atacar/falar: botão grande ou Espaço. Habilidade: K. Menu: M ou I. Chat: T. Primeira pessoa: V.'}));
   },true);
 }
 /* chat */
@@ -2879,8 +2872,6 @@ $('#bFP').onclick=()=>toggleFP();
 $('#bMap').onclick=()=>toggleMap();$('#mapx').onclick=()=>toggleMap(false);$('#mapfx').onclick=()=>toggleMap(false);{const mo=$('#mapov');mo.addEventListener('pointerdown',e=>{if(e.target===mo)toggleMap(false);});addEventListener('keydown',e=>{if(e.key==='Escape'&&!mo.hidden)toggleMap(false);},true);}
 $('#bRun').onclick=()=>{P.run=P.run===false;toast(P.run?'Correndo':'Andando');};
 $('#bDash').addEventListener('pointerdown',e=>{e.preventDefault();dash();});
-$('#bFS').onclick=()=>toggleFS();
-document.addEventListener('fullscreenchange',()=>{$('#bFS').textContent=document.fullscreenElement?'Sair':'Tela cheia';});
 $('#csend').onclick=sendChat;
 $('#cinp').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')sendChat();if(e.key==='Escape')toggleChat(false);});
 $('#skip').onclick=()=>{if(mode==='cine')enterHeaven();};
@@ -2893,7 +2884,6 @@ addEventListener('keydown',e=>{
   if((k==='m'||k==='i')&&mode==='play'&&!dlg&&!fading){if(panelOpen)closePanel();else openMenu('bag');return;}
   if(k==='v'&&mode==='play'&&!dlg&&!DG.on){toggleFP();return;}
   if(k==='v'&&mode==='play'&&DG.on){toggleFP();return;}
-  if(k==='g'&&mode!=='cine'){toggleFS();return;}
   if(k==='n'&&mode==='play'&&!dlg&&!panelOpen){toggleMap();return;}
   if(k==='escape'&&mapOpen){toggleMap(false);return;}
   if(k==='t'&&mode==='play'){e.preventDefault();toggleChat(true);return;}
@@ -2908,7 +2898,7 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;actHeld=false;});
 /* ---------- tela e laço principal ---------- */
 let cw=1,ch=1;
 function resize(){const r=cv.getBoundingClientRect();cw=Math.max(1,r.width);ch=Math.max(1,r.height);renderer.setSize(cw,ch,false);camera.aspect=cw/ch;camera.updateProjectionMatrix();cc.aspect=cw/ch;cc.updateProjectionMatrix();}
-new ResizeObserver(resize).observe(cv);resize();document.addEventListener('fullscreenchange',()=>setTimeout(resize,100));
+new ResizeObserver(resize).observe(cv);resize();
 const v3=new THREE.Vector3();
 function updFloats(dt){
   for(const f of floats){
@@ -4669,11 +4659,6 @@ body{padding:0;margin:0}#app{min-height:0;height:100%;gap:0}#stage{border:0;bord
 #editbar{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:6;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:min(300px,80%);background:var(--panel);border:2px solid var(--accent);border-radius:14px;padding:8px;font-size:12px;text-align:center}
 #editbar b{width:100%}
 `}));
-toggleFS=function(){
-  if(document.fullscreenElement){const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{});return;}
-  const s=document.documentElement;if(!s.requestFullscreen){toast('Este navegador não permite tela cheia.');return;}
-  const p=s.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(()=>toast('Tela cheia bloqueada neste navegador.'));
-};
 /* cada orientação (em pé / deitado) guarda as próprias posições e tamanhos */
 const UI_NAMES={hud:'Barras de vida',mm:'Mapinha',joy:'Direcional',tools:'Menu superior',bAct:'Atacar',bSkill:'Giro',bRun:'Correr',bDash:'Dash',bSwap:'Trocar',bMount:'Montar',bTame:'Item de doma',bFly:'Voar',bPact:'Pacto',bMagic:'Magia',bSpell:'Feitiço'};
 const uiEl=id=>id==='hud'?$('#hud'):id==='mm'?$('.mmw'):id==='joy'?$('#joy'):id==='tools'?$('#tools'):document.getElementById(id);
@@ -4713,7 +4698,7 @@ addEventListener('pointermove',e=>{if(!drag)return;drag.v[0]=Math.round(drag.ox+
 addEventListener('pointerup',()=>{drag=null;},true);addEventListener('pointercancel',()=>{drag=null;},true);
 addEventListener('click',e=>{if(editHud&&uiHit(e.target)){e.preventDefault();e.stopPropagation();}},true);
 let relayT=0;const relayout=()=>{clearTimeout(relayT);relayT=setTimeout(()=>{resize();applyPos();},180);};
-addEventListener('resize',relayout);addEventListener('orientationchange',relayout);document.addEventListener('fullscreenchange',relayout);
+addEventListener('resize',relayout);addEventListener('orientationchange',relayout);
 applyPos();
 
 /* =================== cada giro no seu reino =================== */
@@ -11464,34 +11449,3 @@ mainMenu();
 requestAnimationFrame(frame);
 })();
 </script>
-
-
-<style id="persistent-game-fullscreen-style">
-#gameFullscreenControl{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:100000;display:flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #d9c18e;border-radius:9px;background:rgba(11,29,48,.94);color:#f4dfb5;font:700 11px system-ui,sans-serif;box-shadow:0 4px 15px #0008;cursor:pointer;touch-action:manipulation}
-#gameFullscreenControl:focus-visible{outline:2px solid #fff;outline-offset:3px}
-#gameFullscreenControl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-:fullscreen{width:100%;height:100%;background:#0d1220}
-:fullscreen body{padding:0!important}
-</style>
-<button id="gameFullscreenControl" type="button" aria-label="Ativar tela cheia no jogo">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span>Tela cheia</span>
-</button>
-<script id="persistent-game-fullscreen-script">
-(function(){
- const b=document.getElementById('gameFullscreenControl');
- if(!b)return;
- const label=b.querySelector('span');
- function sync(){const active=!!document.fullscreenElement;label.textContent=active?'Sair da tela cheia':'Tela cheia';b.setAttribute('aria-label',active?'Sair da tela cheia':'Ativar tela cheia no jogo');}
- b.addEventListener('click',function(){
-  if(document.fullscreenElement){
-   if(document.exitFullscreen)document.exitFullscreen().catch(()=>{});
-   return;
-  }
-  const target=document.documentElement;
-  if(target.requestFullscreen)target.requestFullscreen().then(sync).catch(()=>{});
- });
- document.addEventListener('fullscreenchange',sync);
- sync();
-})();
-</script>
-</body></html>
