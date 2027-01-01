@@ -10197,7 +10197,7 @@ function sakSummon(){
  e.keep=true;e.sk15=1;e.hx=x;e.hz=z;e.hp=e.mhp=Math.round(ET.shukaku.hp*sc*1.4*(.7+P.lvl/60));e._hp=e.hp;
  e.bx={site:'shukaku',name:'Shukaku, Rei do Deserto',slam:7,sum:20,enr:false,tele:0,mul:3,sv:'sandclone'};
  Object.assign(SAK,{e,sh:0,shT:9,stT:13,storm:0,clT:6,rg:0,qsT:18,qs:[],slow:0,said:0});
- supremeFx(0xffcf4a,true,'O REI DO DESERTO DESPERTOU');float(x,heightAt(x,z)+16,z,'EU SOU SAKYŌ! AJOELHE-SE DIANTE DO GRANDE REI DO DESERTO!','#ffe08a');toast('Shukaku: "EU SOU SAKYŌ! AJOELHE-SE DIANTE DO GRANDE REI DO DESERTO!"');shake=Math.max(shake,1);}
+ supremeFx(0xffcf4a,true,'O REI DO DESERTO DESPERTOU');float(x,heightAt(x,z)+16,z,'EU SOU SHUKAKU! AJOELHE-SE DIANTE DO GRANDE REI DO DESERTO!','#ffe08a');toast('Shukaku: "EU SOU SHUKAKU! AJOELHE-SE DIANTE DO GRANDE REI DO DESERTO!"');shake=Math.max(shake,1);}
 function sakDespawn(why){const e=SAK.e;if(!e)return;SAK.e=null;SAK.qs.forEach(q=>scene.remove(q.m));SAK.qs=[];SAK.slow=0;
  if(!e.dead){dropMesh(e.mesh);enemies=enemies.filter(q=>q!==e&&q.t!=='sandclone');if(why){addItem('selo_deserto',1);toast(why+' O Selo retorna às suas mãos.');}}}
 {const _dt=doorTalk;doorTalk=function(d){
@@ -10250,7 +10250,7 @@ function sakDespawn(why){const e=SAK.e;if(!e)return;SAK.e=null;SAK.qs.forEach(q=
   if(co&&(s.rw2||0)>Date.now())return toast('Shukaku caiu, mas você já recebeu a recompensa dele há pouco.');
   if(co)s.rw2=Date.now()+10*60000;
   gainXP(12000);P.gold+=6000;addItem('nucleo_areia',1);let manto=false;if(Math.random()<.025&&!s.has){s.has=1;manto=true;addItem('manto_chakra',1);}
-  supremeFx(0xffcf4a,true,'SAKYŌ DERROTADO');
+  supremeFx(0xffcf4a,true,'SHUKAKU DERROTADO');
   say('Shukaku',['A areia desaba. "Impossível... um simples mortal..."','Das dunas ergue-se um brilho dourado.'].concat(manto?['★ RARÍSSIMO! Você obteve o MANTO DE CHAKRA (2,5%)! Use o botão Manto. Ele evolui até o nível 3; as formas Híbrida, Miniatura e Modo Biju são liberadas pelo Mestre Kuroshi em Kagemori.']:[s.has?'O Manto de Chakra reconhece você de novo.':'O Manto de Chakra não surgiu desta vez (2,5% de chance). Enfrente Shukaku de novo quando a areia se recompor.'],['Você obteve um Núcleo de Areia.','Recompensas: +12000 XP, +6000 ouro.']),null,null,true);if(manto)supremeFx(0xffb830,true,'MANTO DE CHAKRA');save();}};}
 {const _d=die;die=function(){NC.on=NC.hy=false;NC.fm=0;_d.apply(this,arguments);if(SAK.e)sakDespawn('Você caiu.');};}
 
@@ -10412,7 +10412,7 @@ function kryReal(){const a=KRY.arena,sc=4.3,x=a.x,z=a.z+8;spawnEnemy(x,z,'kurama
  e.keep=true;e.kr=1;e.hx=x;e.hz=z;e.hp=e.mhp=Math.round(ET.kurama.hp*6.5*1.6*(.7+P.lvl/60));e._hp=e.hp;
  e.bx={site:'kurama',name:'Kurama, a Calamidade das Nove Caudas',slam:6,sum:99,enr:false,tele:0,mul:3};
  Object.assign(KRY,{e,fT:6,tT:12,rT:20,bT:22,pT:14,regT:0,rag:0,cat:0,catB:0,sealT:0,said:0,bomb:0,fire:[],catFx:[],sweep:0});
- supremeFx(0xff3a10,true,'KŌRYŪ DESPERTOU');float(x,heightAt(x,z)+34,z,'SOU KŌRYŪ, A CALAMIDADE DAS NOVE CAUDAS! NÃO CONFUNDA MINHA PACIÊNCIA COM SUBMISSÃO, HUMANO!','#ff9a6a');toast('Kurama: "Sou Kurama, a calamidade das nove caudas! Não confunda minha paciência com submissão, humano!"');shake=Math.max(shake,1.4);}
+ supremeFx(0xff3a10,true,'KURAMA DESPERTOU');float(x,heightAt(x,z)+34,z,'SOU KURAMA, A CALAMIDADE DAS NOVE CAUDAS! NÃO CONFUNDA MINHA PACIÊNCIA COM SUBMISSÃO, HUMANO!','#ff9a6a');toast('Kurama: "Sou Kurama, a calamidade das nove caudas! Não confunda minha paciência com submissão, humano!"');shake=Math.max(shake,1.4);}
 {const _dt=doorTalk;doorTalk=function(d){
  if(d&&d.kor15){const s=elvS(),r=kryReq();
   if(SRV.mode!=='solo'&&!(NET&&NET.on))return say('Portão do Selo',['Conecte-se ao servidor para enfrentar Kurama com amigos.'],null,null,true);
@@ -10435,7 +10435,7 @@ function kryReal(){const a=KRY.arena,sc=4.3,x=a.x,z=a.z+8;spawnEnemy(x,z,'kurama
  if(KRY.regT>5&&!sealed&&e.hp<e.mhp){e.hp=Math.min(e.mhp,e.hp+e.mhp*.01*dt);if(Math.random()<dt*3)burst(ex+rnd(-6,6),ey+rnd(2,14),ez+rnd(-6,6),0xff6a2a,1,3);}
  e._hp=e.hp;
  /* perde o controle quando irritada */
- if(hp<.35&&!KRY.rag){KRY.rag=1;float(ex,ey+30,ez,'KŌRYŪ PERDEU O CONTROLE!','#ff4a2a');toast('Kurama: "VOCÊS ME IRRITARAM!" (fúria: mais rápida e mais vulnerável)');shake=Math.max(shake,1);}
+ if(hp<.35&&!KRY.rag){KRY.rag=1;float(ex,ey+30,ez,'KURAMA PERDEU O CONTROLE!','#ff4a2a');toast('Kurama: "VOCÊS ME IRRITARAM!" (fúria: mais rápida e mais vulnerável)');shake=Math.max(shake,1);}
  const sp=KRY.rag?.6:1;
  /* gatilhos de fala */
  if(hp<.7&&!(KRY.said&1)){KRY.said|=1;toast('Kurama: "Insetos... ousam ferir uma calamidade?"');}
@@ -10480,8 +10480,8 @@ function kryReal(){const a=KRY.arena,sc=4.3,x=a.x,z=a.z+8;spawnEnemy(x,z,'kurama
   if(co&&(s.rw2||0)>Date.now())return toast('Kurama caiu, mas você já recebeu a recompensa dela há pouco.');
   if(co)s.rw2=Date.now()+10*60000;
   const kc=kcR();elvS().kk++;gainXP(40000);P.gold+=15000;addItem('nucleo_chama',1);let m=false;if(Math.random()<.01&&!kc.has){kc.has=1;m=true;addItem('manto_kurama',1);}
-  supremeFx(0xff5a2a,true,'KŌRYŪ DERROTADA');
-  say('Kurama',['A fera tomba, e as nove caudas se apagam, uma a uma.','"Isto... não é submissão... é o fim de uma era, humano."'].concat(m?['★ RARÍSSIMO (1%)! Você obteve o MANTO RUBRO DE KŌRYŪ! Use o botão Manto Rubro. O Mestre Selador Ryuko, em Ryūsen, libera suas muitas formas.']:[kc.has?'O Manto Rubro reconhece você de novo.':'O Manto Rubro não surgiu desta vez (1% de chance).'],['Você obteve um Núcleo de Chama.','Recompensas: +40000 XP, +15000 ouro.']),null,null,true);if(m)supremeFx(0xff2a1a,true,'MANTO RUBRO');save();}};}
+  supremeFx(0xff5a2a,true,'KURAMA DERROTADA');
+  say('Kurama',['A fera tomba, e as nove caudas se apagam, uma a uma.','"Isto... não é submissão... é o fim de uma era, humano."'].concat(m?['★ RARÍSSIMO (1%)! Você obteve o MANTO RUBRO DE KURAMA! Use o botão Manto Rubro. O Mestre Selador Ryuko, em Ryūsen, libera suas muitas formas.']:[kc.has?'O Manto Rubro reconhece você de novo.':'O Manto Rubro não surgiu desta vez (1% de chance).'],['Você obteve um Núcleo de Chama.','Recompensas: +40000 XP, +15000 ouro.']),null,null,true);if(m)supremeFx(0xff2a1a,true,'MANTO RUBRO');save();}};}
 {const _d=die;die=function(){_d.apply(this,arguments);if(KRY.e)kryDespawn('Você caiu.');};}
 
 /* =================== Manto Rubro de Kurama: escada de formas (separada do manto de areia) =================== */
@@ -10843,7 +10843,7 @@ NP.enshop={n:'Kaito, o Ferreiro',role:'Brasas de Aoen',col:'#2a3a5a',hair:'#1a1a
  [['Aoi','Ela observa a vila do topo do altar. Finja que não percebeu.',-18,6,1],['Ren','Dizem que a fera dorme onde é quente. Aqui é sempre quente.',20,4],['Hoshi','Ela chama Kurama de barulhento e Shukaku de rei de poeira. Ri de ambos.',-4,22,1],['Daigo','Nunca a trate como bichinho. Já vi gente virar cinza por isso.',12,24]]
   .forEach(([nm,l,x,z,fem])=>mk({n:nm,role:'Morador de Aoen',col:['#2a4a8a','#3a5a9a','#1a3a6a','#4a6aaa'][nm.length%4],hair:'#1a1a2a',fem:!!fem,lines:[l,'Aoen vive à sombra das duas chamas.']},x,z));}
 /* modelo do felino de duas caudas */
-function buildEnen(){
+function buildMatatabi(){
  const g=new THREE.Group(),fur=new THREE.MeshLambertMaterial({color:0x1c3c80,emissive:0x061430}),dark=new THREE.MeshLambertMaterial({color:0x0a0a14}),patch=new THREE.MeshLambertMaterial({color:0x080810}),eyeM=new THREE.MeshBasicMaterial({color:0xa8ecff}),pup=new THREE.MeshBasicMaterial({color:0x040408}),fang=new THREE.MeshLambertMaterial({color:0xfaf6ea});
  const S=(r,m,x,y,z,sx,sy,sz)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),m);o.position.set(x,y,z);o.scale.set(sx||1,sy||1,sz||1);g.add(o);return o;};
  S(1.5,fur,0,3.8,-.4,.85,.8,1.9);S(1.2,fur,0,4.0,1.5,.9,.95,1);
@@ -10864,7 +10864,7 @@ function buildEnen(){
   tg.userData.a=q*.5;tg.userData.i=i;g.add(tg);tails.push(tg);}
  const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0x3a8aff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.38}));gl.scale.set(20,20,1);gl.position.y=4;g.add(gl);
  g.userData.tails=tails;g.userData.mats=[fur,dark,patch];g.userData.gl=gl;g.userData.tailRoot=null;return g;}
-{const _m=makeEnemyModel;makeEnemyModel=function(t,bm){if(t==='matatabi')return buildEnen();return _m.apply(this,arguments);};}
+{const _m=makeEnemyModel;makeEnemyModel=function(t,bm){if(t==='matatabi')return buildMatatabi();return _m.apply(this,arguments);};}
 ET.matatabi=Object.assign({},ET.golem,{n:'Matatabi, a Fera das Duas Chamas',hp:5600,atk:48,xp:0,g:[0,0],r:2.6,dr:[]});
 BOSSES.add('matatabi');
 /* a oferenda e as exigências do altar */
@@ -10873,7 +10873,7 @@ function enReq(){const s=enS(),okL=P.lvl>=50,okK=ninS().sk>=1,okO=(P.inv.nucleo_
 function enSummon(){const a=EB.arena,s=enS();takeItem('nucleo_areia',2);const sc=3.3,x=a.x,z=a.z+16;spawnEnemy(x,z,'matatabi','grass',sc);const e=enemies[enemies.length-1];if(!e)return;
  e.keep=true;e.en=1;e.hx=x;e.hz=z;e.hp=e.mhp=Math.round(ET.matatabi.hp*4*1.6*(.7+P.lvl/60));e._hp=e.hp;e.bx={site:'matatabi',name:'Matatabi, a Fera das Duas Chamas',slam:7,sum:99,enr:false,tele:0,mul:3};
  Object.assign(EB,{e,fT:5,dT:7,tT:11,rT:22,pT:8,reg:0,regB:0,inf:0,infB:0,infL:0,sealT:0,said:0,dash:null,pulse:0,fire:[],fx:[]});
- supremeFx(0x3a8aff,true,'EN\'EN DESPERTOU');float(x,heightAt(x,z)+24,z,'DOIS RABOS SÃO TUDO DE QUE PRECISO PARA TRANSFORMAR SEU MUNDO EM CINZAS. NÃO ME FAÇA REPETIR, HUMANO.','#9ad8ff');toast('Matatabi: "Dois rabos são tudo de que preciso para transformar seu mundo em cinzas. Não me faça repetir, humano."');shake=Math.max(shake,1);}
+ supremeFx(0x3a8aff,true,'MATATABI DESPERTOU');float(x,heightAt(x,z)+24,z,'DOIS RABOS SÃO TUDO DE QUE PRECISO PARA TRANSFORMAR SEU MUNDO EM CINZAS. NÃO ME FAÇA REPETIR, HUMANO.','#9ad8ff');toast('Matatabi: "Dois rabos são tudo de que preciso para transformar seu mundo em cinzas. Não me faça repetir, humano."');shake=Math.max(shake,1);}
 function enDespawn(why){const e=EB.e;if(!e)return;EB.e=null;EB.fire.forEach(f=>scene.remove(f.m));EB.fire=[];EB.fx.forEach(o=>scene.remove(o));EB.fx=[];if(!e.dead){dropMesh(e.mesh);enemies=enemies.filter(q=>q!==e);addItem('nucleo_areia',2);toast(why+' As oferendas retornam.');}}
 {const _dt=doorTalk;doorTalk=function(d){
  if(d&&d.en15){const r=enReq();
@@ -10898,7 +10898,7 @@ function enDespawn(why){const e=EB.e;if(!e)return;EB.e=null;EB.fire.forEach(f=>s
  const hit=(x,z,r,d)=>{bfxSend(x,z,r,d);if(Math.hypot(P.x-x,P.z-z)<r){BFXO={skip:1};ATKR=e;hurtPlayer(d);ATKR=null;BFXO=null;}};
  const loss=Math.max(0,e._hp-e.hp);
  /* Inferno Azul: concentração */
- if(EB.inf>0){EB.infL+=loss;if(EB.infL>=e.mhp*.03){EB.inf=0;e.sealT=4;EB.fx.forEach(o=>scene.remove(o));EB.fx=[];float(ex,ey+22,ez,'EN\'EN PERDEU A CONCENTRAÇÃO!','#ffe08a');toast('Matatabi: "Como ousa me provocar?!" (ela ficou vulnerável)');}}
+ if(EB.inf>0){EB.infL+=loss;if(EB.infL>=e.mhp*.03){EB.inf=0;e.sealT=4;EB.fx.forEach(o=>scene.remove(o));EB.fx=[];float(ex,ey+22,ez,'MATATABI PERDEU A CONCENTRAÇÃO!','#ffe08a');toast('Matatabi: "Como ousa me provocar?!" (ela ficou vulnerável)');}}
  e._hp=e.hp;
  /* Regeneração de Chakra */
  if(EB.reg>0&&!sealed){EB.reg-=dt;e.hp=Math.min(e.mhp,e.hp+e.mhp*.02*dt);e._hp=e.hp;if(Math.random()<dt*10)burst(ex+rnd(-5,5),ey+rnd(1,10),ez+rnd(-5,5),0x4aa8ff,1,3);}
@@ -10938,13 +10938,13 @@ function enDespawn(why){const e=EB.e;if(!e)return;EB.e=null;EB.fire.forEach(f=>s
   if(co&&s.enr>Date.now())return toast('Matatabi caiu, mas você já recebeu a recompensa dela há pouco.');
   if(co)s.enr=Date.now()+10*60000;
   const ka=kaA();gainXP(25000);P.gold+=9000;addItem('nucleo_azul',1);let m=false;if(Math.random()<.015&&!ka.has){ka.has=1;m=true;addItem('manto_matatabi',1);}
-  supremeFx(0x4aa8ff,true,'EN\'EN DERROTADA');
-  say('Matatabi',['A fera sorri, mesmo caída. "Hmpf... você me divertiu, humano."','As duas chamas se apagam, devagar, como quem boceja.'].concat(m?['★ RARÍSSIMO (1,5%)! Você obteve o MANTO AZUL DE EN\'EN! Use o botão Manto Azul; ele evolui com abates (V2 com 80 XP, Forma Completa com 300 XP).']:[ka.has?'O Manto Azul reconhece você de novo.':'O Manto Azul não surgiu desta vez (1,5% de chance).'],['Você obteve um Núcleo de Chama Azul.','Recompensas: +60000 XP, +20000 ouro.']),null,null,true);if(m)supremeFx(0x2a7aff,true,'MANTO AZUL');save();}};}
+  supremeFx(0x4aa8ff,true,'MATATABI DERROTADA');
+  say('Matatabi',['A fera sorri, mesmo caída. "Hmpf... você me divertiu, humano."','As duas chamas se apagam, devagar, como quem boceja.'].concat(m?['★ RARÍSSIMO (1,5%)! Você obteve o MANTO AZUL DE MATATABI! Use o botão Manto Azul; ele evolui com abates (V2 com 80 XP, Forma Completa com 300 XP).']:[ka.has?'O Manto Azul reconhece você de novo.':'O Manto Azul não surgiu desta vez (1,5% de chance).'],['Você obteve um Núcleo de Chama Azul.','Recompensas: +60000 XP, +20000 ouro.']),null,null,true);if(m)supremeFx(0x2a7aff,true,'MANTO AZUL');save();}};}
 {const _d=die;die=function(){_d.apply(this,arguments);if(EB.e)enDespawn('Você caiu.');};}
 {const _nb=netBfx;netBfx=function(m){if(m&&+m.d>=2e5&&mode==='play'&&!DG.on&&P.hp>0){const x=+m.x,z=+m.z,r=+m.r,d=+m.d-2e5;if(!isFinite(x+z+d)||d<=0)return;if(Math.hypot(P.x-x,P.z-z)<r){const oc=kryOccluded(x,z,P.x,P.z,EB.pil),a=ATKR;ATKR=null;hurtPlayer(Math.min(oc?d*.15:d,P.mhp*.9||d));ATKR=a;}return;}return _nb(m);};}
 /* capítulo da lenda de Matatabi */
 BIJU_LORE.splice(2,0,{id:'matatabi',title:'Matatabi, a Fera das Duas Chamas',sc:[{dur:12,text:['Num vale quente, Matatabi, a de duas caudas, observava os humanos antes de decidir se mereciam sua atenção.','Chamava Kurama de barulhenta e Shukaku de rei de poeira. Não era bondade: era desprezo elegante.'],
-  stage(g){this.b=buildEnen();this.b.scale.setScalar(1.5);this.b.position.set(0,0,34);this.b.rotation.y=Math.PI;g.add(this.b);this.f=[];for(let i=0;i<10;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0x4aa8ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(6,6,1);s.position.set(-18+i*4,2,20+(i%3)*6);g.add(s);this.f.push(s);}},
+  stage(g){this.b=buildMatatabi();this.b.scale.setScalar(1.5);this.b.position.set(0,0,34);this.b.rotation.y=Math.PI;g.add(this.b);this.f=[];for(let i=0;i<10;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0x4aa8ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(6,6,1);s.position.set(-18+i*4,2,20+(i%3)*6);g.add(s);this.f.push(s);}},
   tick(g,t){kryTailAnim(this.b,t,false);this.f.forEach((s,i)=>s.scale.setScalar(5+Math.sin(t*6+i)*1.4));},
   cam(t){const a=.6-t*.08;return[Math.sin(a)*24,6+t*.2,34-Math.cos(a)*24,0,7,34];}}]});
 
@@ -10953,7 +10953,7 @@ const EA={on:false,g:null,tails:[],btn:null,fm:0,t:0};
 const kaLv=()=>{const k=kaA();return k.xp>=300?3:k.xp>=80?2:1;};
 function eaMul(){if(!EA.on)return{atk:1,def:1,ms:1,drain:0};const l=EA.fm===3?4:kaLv();return l>=4?{atk:3.4,def:.32,ms:1.3,drain:9}:l===3?{atk:2.5,def:.5,ms:1.24,drain:6}:l===2?{atk:2.0,def:.62,ms:1.18,drain:5}:{atk:1.5,def:.78,ms:1.12,drain:3.5};}
 function eaToggle(){const k=kaA();if(!k.has||mode!=='play')return;EA.on=!EA.on;if(EA.on){if(KC.on)KC.on=false;NC.on=NC.hy=false;NC.fm=0;EA.fm=0;supremeFx(0x3a8aff,false,kaLv()>=3?'MANTO AZUL V2':'MANTO AZUL V1');toast(kaLv()>=3?'Manto Azul, Versão 2: chama densa de traços bestiais.':'Manto Azul, Versão 1: chakra azul translúcido.');}if(P.mp<=2){EA.on=false;}}
-function eaForm(){const k=kaA();if(!k.has||mode!=='play'||k.xp<300)return toast('A Transformação Completa exige 300 de experiência do Manto Azul.');EA.on=true;EA.fm=EA.fm===3?0:3;if(EA.fm===3)supremeFx(0x3a8aff,true,'TRANSFORMAÇÃO COMPLETA: EN\'EN');}
+function eaForm(){const k=kaA();if(!k.has||mode!=='play'||k.xp<300)return toast('A Transformação Completa exige 300 de experiência do Manto Azul.');EA.on=true;EA.fm=EA.fm===3?0:3;if(EA.fm===3)supremeFx(0x3a8aff,true,'TRANSFORMAÇÃO COMPLETA: MATATABI');}
 function eaBuild(){if(EA.g)return;const g=new THREE.Group(),bm=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
  const sh=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),bm(0x3a8aff,.22));sh.scale.set(1.1,1.7,1.1);sh.position.y=1.05;g.add(sh);g.userData.sh=sh;
  const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0x58a8ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.7}));gl.scale.set(5.5,5.5,1);gl.position.y=1.1;g.add(gl);g.userData.gl=gl;
@@ -10973,7 +10973,7 @@ function eaBuild(){if(EA.g)return;const g=new THREE.Group(),bm=(c,o)=>new THREE.
   const t=gtime(),lv=EA.fm===3?4:kaLv();g.position.set(P.mesh.position.x,P.mesh.position.y,P.mesh.position.z);g.rotation.y=P.mesh.rotation.y;
   g.userData.sh.material.opacity=(lv>=3?.34:.2)+Math.sin(t*6)*.04;g.userData.gl.scale.setScalar((lv>=3?7:5)+Math.sin(t*7)*.4);EA.dense.visible=lv>=3&&EA.fm!==3;
   EA.tails.forEach((tg,i)=>{tg.visible=lv>=2||i===0;const a=(i-.5)*.9;tg.position.set(Math.sin(a)*.3,.8,-.25);tg.rotation.y=Math.PI+a*.7+Math.sin(t*2.2+i)*.25;tg.rotation.x=-.5+Math.sin(t*3+i)*.18;});
-  if(EA.fm===3){if(!EA.beast){EA.beast=buildEnen();scene.add(EA.beast);}EA.beast.visible=true;EA.beast.scale.setScalar(1.3);EA.beast.position.set(P.mesh.position.x,P.mesh.position.y,P.mesh.position.z);EA.beast.rotation.y=P.mesh.rotation.y;P.mesh.visible=false;EA.hid=true;}else{if(EA.beast)EA.beast.visible=false;if(EA.hid){P.mesh.visible=true;EA.hid=false;}}
+  if(EA.fm===3){if(!EA.beast){EA.beast=buildMatatabi();scene.add(EA.beast);}EA.beast.visible=true;EA.beast.scale.setScalar(1.3);EA.beast.position.set(P.mesh.position.x,P.mesh.position.y,P.mesh.position.z);EA.beast.rotation.y=P.mesh.rotation.y;P.mesh.visible=false;EA.hid=true;}else{if(EA.beast)EA.beast.visible=false;if(EA.hid){P.mesh.visible=true;EA.hid=false;}}
   if(Math.random()<dt*10&&parts.length<400)burst(P.x+rnd(-.6,.6),heightAt(P.x,P.z)+rnd(.2,2.2),P.z+rnd(-.6,.6),0x58a8ff,1,2);
  }catch(e){console.error('EA',e);}};}
 {const _k=killEnemy;killEnemy=function(e){const was=e&&e.dead;_k.apply(this,arguments);if(EA.on&&e&&!was&&!e.remote){const k=kaA();k.xp+=e.bx?40:1;}};}
