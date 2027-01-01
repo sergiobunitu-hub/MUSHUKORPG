@@ -75,41 +75,22 @@ h1{margin:0;color:var(--gold);font:800 clamp(29px,6vw,54px)/1.05 Georgia,serif;l
 </main>
 <div id="rotate"><div><span class="rotate-icon">↻</span><h2>Vire o celular na horizontal</h2><p>Esta aventura foi preparada para jogar com a tela deitada.</p></div></div>
 <script>
-let fullscreenPending=false;
-function requestImmersiveMode(){
-  if(!window.matchMedia('(orientation: landscape)').matches)return;
-  if(document.fullscreenElement){fullscreenPending=false;return;}
+document.getElementById('enter').addEventListener('click',function(event){
+  event.preventDefault();
+  const destination=this.href;
+  let request;
   try{
-    if(document.documentElement.requestFullscreen){
-      const result=document.documentElement.requestFullscreen();
-      if(result&&result.then){
-        result.then(()=>{fullscreenPending=false;}).catch(()=>{fullscreenPending=true;});
-      }
-    }
-  }catch(e){fullscreenPending=true;}
-}
-function onLandscapeChange(){
-  fullscreenPending=window.matchMedia('(orientation: landscape)').matches&&!document.fullscreenElement;
-}
-document.addEventListener('pointerdown',function(event){
-  if(fullscreenPending&&event.isTrusted)requestImmersiveMode();
-},true);
-document.getElementById('enter').addEventListener('click',function(){
-  requestImmersiveMode();
-  try{
-    if(screen.orientation&&screen.orientation.lock){
-      const result=screen.orientation.lock('landscape');
-      if(result&&result.catch)result.catch(()=>{});
+    if(document.documentElement.requestFullscreen&&!document.fullscreenElement){
+      request=document.documentElement.requestFullscreen();
     }
   }catch(e){}
+  if(request&&request.then){
+    request.then(()=>{window.location.href=destination;})
+      .catch(()=>{window.location.href=destination;});
+  }else{
+    window.location.href=destination;
+  }
 });
-window.addEventListener('orientationchange',onLandscapeChange);
-window.addEventListener('resize',onLandscapeChange);
-document.addEventListener('fullscreenchange',function(){
-  if(document.fullscreenElement)fullscreenPending=false;
-  else onLandscapeChange();
-});
-onLandscapeChange();
 </script>
 </body>
 </html>
