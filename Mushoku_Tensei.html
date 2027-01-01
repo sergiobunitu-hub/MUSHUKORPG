@@ -1751,11 +1751,9 @@ function passesScreen(){
   subScreen('Gamepasses',sb=>{buildPasses(sb);const sv=loadSave();if(sv){sb.append(el('h4',{text:'SEUS PASSES'}),el('p',{text:(sv.gp&&sv.gp.length?sv.gp.map(id=>(PASSES.find(p=>p.id===id)||{n:id}).n).join(', '):'Nenhum ainda.')}));}});
 }
 function serversUI(){
-  const code=el('input',{class:'in',maxlength:'12',placeholder:'Código da sala privada',autocomplete:'off'});
   subScreen('Servidores',sb=>{
-    sb.append(el('p',{class:'hint',text:'Cada servidor é uma sala própria, com mundo, jogadores e NPCs compartilhados. Os monstros ainda são individuais de cada jogador.'}));
-    SERVERS.forEach(s=>sb.append(el('button',{class:'big',type:'button',onclick:()=>{SRV.mode='srv';SRV.id=s[0];titleUI();}},el('span',{text:s[1]+' ('+s[0]+')'}),el('small',{text:s[2]+' · chat e jogadores em tempo real'}))));
-    sb.append(el('h4',{text:'SALA PRIVADA'}),el('div',{class:'row'},code,el('button',{class:'dbtn',type:'button',text:'Entrar',onclick:()=>{const v=String(code.value||'').replace(/[^A-Za-z0-9]/g,'').slice(0,12).toUpperCase();if(v.length<3){toast('Use pelo menos 3 letras ou números.');return;}SRV.mode='srv';SRV.id='P-'+v;titleUI();}})));
+    sb.append(el('p',{class:'hint',text:'Todos os jogadores entram no mesmo mundo global permanente. O mapa, os NPCs e as alterações compartilhadas são os mesmos para todos.'}));
+    sb.append(el('button',{class:'big',type:'button',onclick:()=>{SRV.mode='srv';SRV.id='GLOBAL-1';titleUI();}},el('span',{text:'Mundo Global'}),el('small',{text:'Um único mundo compartilhado · todos os jogadores'})));
   });
 }
 function titleUI(){
@@ -7637,19 +7635,21 @@ for(const k of['wsd'])if(!SAVE_KEYS.includes(k))SAVE_KEYS.push(k);if(typeof P.ws
 function relaunch(after){try{localStorage.setItem('aurelia3d-wseed',String(after.seed));localStorage.setItem('aurelia3d-wsrv',after.mode==='srv'?'1':'0');localStorage.setItem('aurelia3d-after',JSON.stringify(after));location.reload();return true;}catch(e){return false;}}
 let FORCEW=false;
 const fixedWorld=()=>{if(window.__FIXEDW===1)return true;try{return localStorage.getItem('aurelia3d-fixedworld')==='1';}catch(e){return false;}};
-const wantSeed=sv=>SRV.mode==='srv'?srvSeed(SRV.id):(sv&&sv.wsd)||0;
+const wantSeed=sv=>SRV.mode==='srv'?srvSeed('GLOBAL-1'):(sv&&sv.wsd)||0;
 const sameWorld=s=>s===WS&&(SRV.mode==='srv')===WSRV;
 function welcomeWorld(){setTimeout(()=>{if(mode==='play')toast('Mundo: '+worldName(WS)+(WSRV?' · servidor '+(SRV.id||''):'')+'.');},1500);}
 {const _ng=newGame;
  newGame=function(name){
-  const seed=FORCEW||fixedWorld()?WS:(SRV.mode==='srv'?srvSeed(SRV.id):randSeed());
-  if(!FORCEW&&!fixedWorld()&&!sameWorld(seed)){if(relaunch({a:'new',name,seed,mode:SRV.mode,id:SRV.id}))return;}
-  FORCEW=false;_ng(name);P.wsd=WS;P.wa=WS;welcomeWorld();
+  const seed=FORCEW||fixedWorld()?WS:(SRV.mode==='srv'?srvSeed('GLOBAL-1'):randSeed());
+  if(!FORCEW&&!fixedWorld()&&!sameWorld(seed)){if(relaunch({a:'new',name,seed,mode:SRV.mode,id:SRV.mode==='srv'?'GLOBAL-1':null}))return;}
+  FORCEW=false;_ng(name);P.wsd=WS;P.wa=WS;
+  if(SRV.mode==='solo'&&!fixedWorld())try{localStorage.setItem('aurelia3d-solo-world-v1',JSON.stringify({seed:WS,chests:[],bossDead:false,dkd:false,gate:false,dayT:10}));}catch(e){}
+  welcomeWorld();
  };
  const _cg=continueGame;
  continueGame=function(sv,name){
   const seed=fixedWorld()?WS:wantSeed(sv);
-  if(!fixedWorld()&&!sameWorld(seed)){if(relaunch({a:'cont',name,seed,mode:SRV.mode,id:SRV.id}))return;}
+  if(!fixedWorld()&&!sameWorld(seed)){if(relaunch({a:'cont',name,seed,mode:SRV.mode,id:SRV.mode==='srv'?'GLOBAL-1':null}))return;}
   _cg(sv,name);
   if((sv.wa||0)!==WS&&SRV.mode==='srv'||SRV.mode!=='srv'&&(sv.wsd||0)!==WS){P.x=0;P.z=-34;}
   P.wa=WS;welcomeWorld();
@@ -8079,7 +8079,7 @@ function fxqTick(dt){for(let i=FXQ.length-1;i>=0;i--){const o=FXQ[i];o.t+=dt;if(
   if(x.st==='phys')slashFx(c,sup);else spiralFx(c);if(i>=2)shockFx(c,sup?9:5);if(sup){slashFx(c,true);spiralFx(c);shake=Math.max(shake,.35);}};}
 
 /* =================== Etapa 10: cliente online (conta, nuvem, NPCs compartilhados) =================== */
-const NET={base:'',ws:'',tok:null,user:null,host:false,on:false,shared:false,sock:null,rt:0,tries:0,cb:{},npcMap:null,peerList:new Map(),sentAt:0,fullAt:0,err:null};
+const NET={base:'',ws:'',tok:null,user:null,host:false,on:false,shared:false,worldReady:false,sock:null,rt:0,tries:0,cb:{},npcMap:null,peerList:new Map(),sentAt:0,fullAt:0,err:null};
 try{NET.tok=localStorage.getItem('aurelia-token')||null;NET.user=localStorage.getItem('aurelia-user')||null;}catch(e){}
 (function(){
   let b=(typeof window.AURELIA_SERVER==='string'&&window.AURELIA_SERVER)||'';
@@ -8091,6 +8091,19 @@ try{NET.tok=localStorage.getItem('aurelia-token')||null;NET.user=localStorage.ge
 const netNpcKey=n=>n.nk||(n.nk=String(n.n||'?').slice(0,40)+'|'+Math.round(n.hx)+'|'+Math.round(n.hz));
 const netNpcOk=n=>n&&!n.fixed&&n.mesh&&n.hx!==undefined;
 function netSend(o){const s=NET.sock;if(s&&s.readyState===1){try{s.send(JSON.stringify(o));return true;}catch(e){}}return false;}
+function applySharedWorldState(d){
+  if(!d||typeof d!=='object')return;
+  const oldBoss=!!P.bossDead,oldChests=JSON.stringify(P.chests||[]);
+  P.chests=Array.isArray(d.chests)?[...new Set(d.chests.filter(x=>typeof x==='string'&&x.length<=40))].slice(0,3000):[];
+  P.bossDead=!!d.bossDead;P.dkd=!!d.dkd;P.gate=!!d.gate;
+  if(P.bossDead){enemies.filter(e=>e.t==='boss').forEach(e=>dropMesh(e.mesh));enemies=enemies.filter(e=>e.t!=='boss');}
+  else if(oldBoss&&mode==='play'&&!DG.on&&!enemies.some(e=>e.t==='boss'))spawnEnemy(CAVE.x,CAVE.z,'boss','grass');
+  if(oldBoss!==P.bossDead||oldChests!==JSON.stringify(P.chests)){
+    for(const c of [...chunks.values()])unloadChunk(c);
+    if(mode==='play')streamChunks(P.x,P.z,999);
+  }
+  NET.worldReady=true;
+}
 function netRegisterNpcs(){if(!NET.host)return;const l=[];for(const n of npcs)if(netNpcOk(n))l.push([netNpcKey(n),Math.round(n.hx*10)/10,Math.round(n.hz*10)/10,n.lr||70]);netSend({t:'npcreg',l:l.slice(0,1500)});NET.fullAt=0;}
 function netNpcFollow(n,dt){
   if(!NET.on||NET.host||!NET.shared)return false;const m=NET.npcMap&&NET.npcMap.get(netNpcKey(n));if(!m)return false;
@@ -8115,9 +8128,10 @@ function netOpen(){
     ws.onopen=()=>{netSend({t:'join',room:String(SRV.id||'BR-1'),token:NET.tok||undefined});};
     ws.onmessage=ev=>{
       let m;try{m=JSON.parse(ev.data);}catch(e){return;}if(!m||typeof m!=='object')return;
-      if(m.t==='hello'){clearTimeout(to);NET.peerList=new Map();NET.on=true;NET.id=typeof m.id==='string'?m.id:null;NET.tries=0;NET.host=!!m.host;NET.shared=true;NET.npcMap=new Map();if(m.user)NET.user=m.user;fin(true);if(NET.host)netRegisterNpcs();}
+      if(m.t==='hello'){clearTimeout(to);NET.peerList=new Map();NET.on=true;NET.worldReady=false;NET.id=typeof m.id==='string'?m.id:null;NET.tries=0;NET.host=!!m.host;NET.shared=true;NET.npcMap=new Map();if(m.user)NET.user=m.user;fin(true);if(NET.host)netRegisterNpcs();}
       else if(m.t==='err'){if(!done){clearTimeout(to);NET.err=m.e;fin(null);}else if(NET.cb.err)NET.cb.err(m.e);}
       else if(m.t==='peers'){NET.peerList=new Map((m.list||[]).map(p=>[p.peer,p]));if(NET.cb.peers)NET.cb.peers({peers:[...NET.peerList.values()]});}else if(m.t==='peer'){if(typeof m.peer==='string'){const p=NET.peerList.get(m.peer)||{peer:m.peer,kind:'viewer',isMe:false};p.presence=m.presence||{};NET.peerList.set(m.peer,p);if(NET.cb.peers)NET.cb.peers({peers:[p],partial:true});}}
+      else if(m.t==='worldstate'){applySharedWorldState(m.d);}
       else if(m.t==='chat'){if(NET.cb.chat)NET.cb.chat({data:m.d});}
       else if(m.t==='host'){const was=NET.host;NET.host=!!m.on;if(NET.host&&!was)netRegisterNpcs();}
       else if(m.t==='mon'||m.t==='monrm'||m.t==='monhit'||m.t==='monkill'||m.t==='monxfer'){netMonMsg(m);}else if(m.t==='bfx'){netBfx(m);}
@@ -11162,11 +11176,28 @@ save=function(){
     const r=sanitizeSave(o);localStorage.setItem(SKEY,JSON.stringify({v:1,name:P.name,data:r&&r.data?r.data:o,story:STY.st}));}catch(e){}
 };}
 loadSave=function(){
-  const d=readKey(SAVE_KEY);if(d)return d;
-  const b=readKey(BAK_KEY);
-  if(b){if(!bakWarn){bakWarn=true;setTimeout(()=>toast('O salvamento principal estava danificado. Usando a cópia automática.'),400);}return b;}
-  return null;
+  const d=readKey(SAVE_KEY)||readKey(BAK_KEY);
+  if(!d)return null;
+  if(SRV.mode==='solo'){
+    let w=null;try{w=JSON.parse(localStorage.getItem('aurelia3d-solo-world-v1')||'null');}catch(e){}
+    if(w&&Number(w.seed)===Number(d.wsd||0)){
+      d.wsd=Number(w.seed)||0;d.chests=Array.isArray(w.chests)?w.chests:[];d.bossDead=!!w.bossDead;d.dkd=!!w.dkd;d.gate=!!w.gate;if(Number.isFinite(+w.dayT))d.dayT=+w.dayT;
+    }else{
+      try{localStorage.setItem('aurelia3d-solo-world-v1',JSON.stringify({seed:Number(d.wsd)||0,chests:Array.isArray(d.chests)?d.chests:[],bossDead:!!d.bossDead,dkd:!!d.dkd,gate:!!d.gate,dayT:Number(d.dayT)||10}));}catch(e){}
+    }
+  }
+  return d;
 };
+{const _worldSave=save;save=function(){
+  const r=_worldSave.apply(this,arguments);
+  if(mode==='play'&&SRV.mode==='solo'&&!STY.on){
+    try{localStorage.setItem('aurelia3d-solo-world-v1',JSON.stringify({seed:Number(P.wsd||WS)||0,chests:Array.isArray(P.chests)?P.chests:[],bossDead:!!P.bossDead,dkd:!!P.dkd,gate:!!P.gate,dayT:dayRef.t}));}catch(e){}
+  }
+  if(mode==='play'&&SRV.mode==='srv'&&NET.on&&NET.worldReady){
+    netSend({t:'wstate',d:{chests:Array.isArray(P.chests)?P.chests:[],bossDead:!!P.bossDead,dkd:!!P.dkd,gate:!!P.gate}});
+  }
+  return r;
+};}
 const rawOf=k=>{try{return readKey(k)?localStorage.getItem(k):null;}catch(e){return null;}};
 const sumLine=d=>(d.name||'Herói')+' · Nível '+d.lvl+' · '+((CLS[d.cls]||{}).n||'sem classe')+' · '+d.gold+' de ouro';
 
