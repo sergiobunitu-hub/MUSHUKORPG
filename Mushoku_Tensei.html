@@ -11208,7 +11208,7 @@ loadSave=function(){
     try{localStorage.setItem('aurelia3d-solo-world-v1',JSON.stringify({seed:Number(P.wsd||WS)||0,chests:Array.isArray(P.chests)?P.chests:[],chestRespawnAt:P.chestRespawnAt||{},herbRespawnAt:P.herbRespawnAt||{},bossRespawnAt:+P.bossRespawnAt||0,bossDead:!!P.bossDead,dkd:!!P.dkd,gate:!!P.gate,dayT:dayRef.t}));}catch(e){}
   }
   if(mode==='play'&&SRV.mode==='srv'&&NET.on&&NET.worldReady){
-    netSend({t:'wstate',d:{chests:Array.isArray(P.chests)?P.chests:[],chestRespawnAt:P.chestRespawnAt||{},bossRespawnAt:+P.bossRespawnAt||0,bossDead:!!P.bossDead,dkd:!!P.dkd,gate:!!P.gate}});
+    netSend({t:'wstate',d:{chests:Array.isArray(P.chests)?P.chests:[],chestRespawnAt:P.chestRespawnAt||{},herbRespawnAt:P.herbRespawnAt||{},bossRespawnAt:+P.bossRespawnAt||0,bossDead:!!P.bossDead,dkd:!!P.dkd,gate:!!P.gate}});
   }
   return r;
 };}
