@@ -9541,8 +9541,9 @@ function plotDat(id){const l=landS(),d=l.plots[id];if(!d)return null;if(!Array.i
   d.crops=d.crops.filter(q=>Array.isArray(q)&&CROPS[q[2]]&&Number.isInteger(q[0])&&Number.isInteger(q[1])).slice(0,120);return d;}
 const owned=id=>!!landS().plots[id];
 function plotInit(){
-  if(LAND.ready)return;LAND.ready=true;const prices=[6000,8000,10000,12000,15000,18000,22000,26000];
-  const ang=[.55,1.5,2.5,3.6,4.5,5.5,.05,3.1];let n=0;
+  if(LAND.ready)return;LAND.ready=true;const prices=[6000,10000,15000];
+  /* Apenas três terrenos disponíveis, distribuídos com espaço e sem poluir o mapa. */
+  const ang=[.55,2.5,4.5];let n=0;
   for(const a0 of ang){let found=null;
     outer:for(let rr=100;rr<=200&&!found;rr+=8)for(const da of[0,.12,-.12,.24,-.24,.36,-.36,.5,-.5]){const a=a0+da,x=Math.round(Math.cos(a)*rr),z=Math.round(Math.sin(a)*rr);
       if(Math.hypot(x-LAKE.x,z-LAKE.z)<50||Math.hypot(x-ORC.x,z-ORC.z)<110||Math.hypot(x-SLM.x,z-SLM.z)<110||Math.hypot(x-ELF.x,z-ELF.z)<170)continue;
