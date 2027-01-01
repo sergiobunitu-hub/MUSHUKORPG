@@ -9296,7 +9296,7 @@ function storyMenu(){
     const nameOf=()=>String(inp.value||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,14)||'Herói';
     const sv=readStory();
     sb.append(el('p',{class:'hint',text:'Nome do herói:'}),inp);
-    const start=()=>{audio();SRV.mode='solo';SRV.id=null;STY.on=true;STY.st=sFresh();try{localStorage.removeItem(SKEY);}catch(e){}newGame(nameOf());cineT=-ROUT;};
+    const start=()=>{audio();SRV.mode='solo';SRV.id=null;STY.on=true;STY.st=sFresh();try{localStorage.removeItem(SKEY);}catch(e){}newGame(nameOf());cineT=0;routineElapsed=0;cineFlags.routineActive=true;};
     if(sv)sb.append(el('button',{class:'big',type:'button',onclick:()=>{audio();SRV.mode='solo';SRV.id=null;STY.on=true;STY.st=storyMerge(sv.story);continueGame(sv.data,sv.name||nameOf());}},el('span',{text:'Continuar História'}),el('small',{text:(sv.name||'Herói')+' · '+CHP[storyMerge(sv.story).ch].t})));
     sb.append(el('button',{class:'big',type:'button',onclick:()=>{if(sv)askConfirm('Começar nova história?','O progresso do Modo História salvo será substituído. Os outros modos e personagens não mudam.','Começar',start);else start();}},el('span',{text:'Nova História'}),el('small',{text:'Cinemática, infância e prólogo na Guilda.'})));
   });
@@ -9344,7 +9344,7 @@ function dynRes(dt){
   return g;};}
 
 /* =================== Etapa 16: rotina antes da morte, deusa em destaque, equipamentos dos amigos =================== */
-const ROUT=28;let RG=null;
+const ROUT=28;let RG=null,routineElapsed=0;
 function routineBuild(){
   if(RG)return RG;
   RG=new THREE.Group();RG.visible=false;
@@ -9377,7 +9377,7 @@ function routineBuild(){
 }
 const SUBR=[[0,'8h10. Ele chega ao prédio para mais um dia de trabalho.'],[3.4,'O expediente começa. Os colegas já estão nas mesas.'],[7,'Reuniões, tarefas e horas diante do computador.'],[13,'O dia termina. Finalmente, hora de voltar para casa.'],[18,'Já é noite. Ele se senta na cadeira e liga o computador.'],[22.5,'O quarto fica iluminado apenas pelas telas.'],[25.8,'Sozinho, ele começa mais uma partida.']];
 function routineTick(dt){
-  cineT+=dt;const t=cineT+ROUT,u=hero.userData,OZ=300;
+  routineElapsed+=dt;const t=routineElapsed,u=hero.userData,OZ=300;
   if(!RG)routineBuild();
   if(!cineFlags.r0){cineFlags.r0=1;RG.visible=true;streetG.visible=false;cs.background=new THREE.Color('#f6e6c8');cs.fog=new THREE.Fog('#f6e6c8',40,140);cHemi.intensity=1;cDir.intensity=.55;phone.visible=false;phoneLight.visible=false;}
   let sub='';for(const s of SUBR)if(t>=s[0])sub=s[1];$('#sub').textContent=sub;
@@ -9401,7 +9401,7 @@ function endRoutine(){
   setTimeout(()=>flashTo(0,700),50);
 }
 {const _cu=cineUpdate;cineUpdate=function(dt){
-  if(STY.on&&cineT<0){routineTick(dt);return;}
+  if(STY.on&&cineFlags.routineActive){if(routineElapsed<ROUT){routineTick(dt);return;}endRoutine();cineFlags.routineActive=false;cineT=0;return;}
   if(cineFlags.r0&&!cineFlags.r1)endRoutine();
   _cu.apply(this,arguments);};}
 {const _eh=enterHeaven;enterHeaven=function(){if(cineFlags&&cineFlags.r0&&!cineFlags.r1){cineT=0;endRoutine();}_eh.apply(this,arguments);};}
