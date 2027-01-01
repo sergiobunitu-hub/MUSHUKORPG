@@ -2645,12 +2645,12 @@ async function mpStart(){
   if(!room){try{const c=window.claude;if(c&&c.use){room=await c.use('room');if(room&&SRV.id&&room.join)room=await room.join('srv-'+SRV.id);}}catch(e){room=null;}}
   if(!room){setOnline(null);return;}
   setOnline(1);
-  room.onPeers(ch=>syncPeers(ch.peers),()=>setOnline(null));
+  room.onPeers(ch=>syncPeers(ch.peers,!!ch.partial),()=>setOnline(null));
   room.on('chat',m=>{const d=m.data||{};if(typeof d.t!=='string')return;addChat(String(d.n||'?').replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,14)||'?',d.t.slice(0,140));},()=>{});
   addChat('',(room.connected&&room.connected()?'Servidor '+SRV.id+' ativo. ':'Conectando ao servidor '+SRV.id+'... ')+'Compartilhe o link com amigos.',true);
 }
 const okId=(v,slot)=>typeof v==='string'&&IT[v]&&IT[v].t===slot?v:null;
-function syncPeers(list){
+function syncPeers(list,partial){
   const seen=new Set();let n=0;
   for(const p of list){
     if(p.isMe||p.kind!=='viewer'||!p.presence||typeof p.presence.n!=='string')continue;
@@ -2663,8 +2663,8 @@ function syncPeers(list){
     if(Array.isArray(pr.lk)){const lk={t:Math.max(0,Math.min(TONES.length-1,pr.lk[0]|0)),h:Math.max(0,Math.min(HAIRS.length-1,pr.lk[1]|0)),s:Math.max(0,Math.min(STYLES.length-1,pr.lk[2]|0)),x:Math.max(0,Math.min(EXTRAS.length-1,pr.lk[3]|0)),f:Math.max(0,Math.min(FACES.length-1,pr.lk[4]|0)),ht:Math.max(0,Math.min(HTS.length-1,pr.lk[5]===undefined?1:pr.lk[5]|0)),bd:Math.max(0,Math.min(BDS.length-1,pr.lk[6]===undefined?1:pr.lk[6]|0))},lks=lk.t+','+lk.h+','+lk.s+','+lk.x+','+lk.f+','+lk.ht+','+lk.bd;if(lks!==o.lks){o.lks=lks;applyLook(o.mesh,lk);}}
     if(o.fresh){o.x=o.tx;o.z=o.tz;o.fresh=false;o.mesh.visible=true;}
   }
-  for(const [id,o] of others)if(!seen.has(id)){dropMesh(o.mesh);others.delete(id);}
-  setOnline(n+1);
+  if(!partial)for(const [id,o] of others)if(!seen.has(id)){dropMesh(o.mesh);others.delete(id);}
+  setOnline(others.size+1);
 }
 function sendPresence(){
   if(!room||mode!=='play')return;
@@ -8079,7 +8079,7 @@ function fxqTick(dt){for(let i=FXQ.length-1;i>=0;i--){const o=FXQ[i];o.t+=dt;if(
   if(x.st==='phys')slashFx(c,sup);else spiralFx(c);if(i>=2)shockFx(c,sup?9:5);if(sup){slashFx(c,true);spiralFx(c);shake=Math.max(shake,.35);}};}
 
 /* =================== Etapa 10: cliente online (conta, nuvem, NPCs compartilhados) =================== */
-const NET={base:'',ws:'',tok:null,user:null,host:false,on:false,shared:false,sock:null,rt:0,tries:0,cb:{},npcMap:null,sentAt:0,fullAt:0,err:null};
+const NET={base:'',ws:'',tok:null,user:null,host:false,on:false,shared:false,sock:null,rt:0,tries:0,cb:{},npcMap:null,peerList:new Map(),sentAt:0,fullAt:0,err:null};
 try{NET.tok=localStorage.getItem('aurelia-token')||null;NET.user=localStorage.getItem('aurelia-user')||null;}catch(e){}
 (function(){
   let b=(typeof window.AURELIA_SERVER==='string'&&window.AURELIA_SERVER)||'';
@@ -8115,15 +8115,15 @@ function netOpen(){
     ws.onopen=()=>{netSend({t:'join',room:String(SRV.id||'BR-1'),token:NET.tok||undefined});};
     ws.onmessage=ev=>{
       let m;try{m=JSON.parse(ev.data);}catch(e){return;}if(!m||typeof m!=='object')return;
-      if(m.t==='hello'){clearTimeout(to);NET.on=true;NET.id=typeof m.id==='string'?m.id:null;NET.tries=0;NET.host=!!m.host;NET.shared=true;NET.npcMap=new Map();if(m.user)NET.user=m.user;fin(true);if(NET.host)netRegisterNpcs();}
+      if(m.t==='hello'){clearTimeout(to);NET.peerList=new Map();NET.on=true;NET.id=typeof m.id==='string'?m.id:null;NET.tries=0;NET.host=!!m.host;NET.shared=true;NET.npcMap=new Map();if(m.user)NET.user=m.user;fin(true);if(NET.host)netRegisterNpcs();}
       else if(m.t==='err'){if(!done){clearTimeout(to);NET.err=m.e;fin(null);}else if(NET.cb.err)NET.cb.err(m.e);}
-      else if(m.t==='peers'){if(NET.cb.peers)NET.cb.peers({peers:m.list||[]});}
+      else if(m.t==='peers'){NET.peerList=new Map((m.list||[]).map(p=>[p.peer,p]));if(NET.cb.peers)NET.cb.peers({peers:[...NET.peerList.values()]});}else if(m.t==='peer'){if(typeof m.peer==='string'){const p=NET.peerList.get(m.peer)||{peer:m.peer,kind:'viewer',isMe:false};p.presence=m.presence||{};NET.peerList.set(m.peer,p);if(NET.cb.peers)NET.cb.peers({peers:[p],partial:true});}}
       else if(m.t==='chat'){if(NET.cb.chat)NET.cb.chat({data:m.d});}
       else if(m.t==='host'){const was=NET.host;NET.host=!!m.on;if(NET.host&&!was)netRegisterNpcs();}
       else if(m.t==='mon'||m.t==='monrm'||m.t==='monhit'||m.t==='monkill'||m.t==='monxfer'){netMonMsg(m);}else if(m.t==='bfx'){netBfx(m);}
       else if(m.t==='npcinit'||m.t==='npc'){if(!NET.npcMap)NET.npcMap=new Map();for(const e of m.l||[]){if(Array.isArray(e)&&typeof e[0]==='string')NET.npcMap.set(e[0],{x:+e[1]||0,z:+e[2]||0,ry:+e[3]||0,ins:e[4]|0});}}
     };
-    ws.onclose=()=>{clearTimeout(to);const was=NET.on;NET.on=false;NET.host=false;fin(null);if(NET.cb.down)NET.cb.down();if(was||NET.tries>0)netRetry();};
+    ws.onclose=()=>{clearTimeout(to);const was=NET.on;NET.on=false;NET.host=false;NET.peerList.clear();if(NET.cb.peers)NET.cb.peers({peers:[]});fin(null);if(NET.cb.down)NET.cb.down();if(was||NET.tries>0)netRetry();};
     ws.onerror=()=>{};
   });
 }
