@@ -397,7 +397,7 @@ body:has(#stage[data-cb="1"]) .bar{height:9px}
     <canvas id="cv"></canvas>
     <div id="fx"></div><div id="xh"></div>
     <div class="mmw"><canvas id="mm" width="48" height="48"></canvas></div>
-    <div id="tools"><button class="tb" id="bMenu" type="button">Menu <b id="ptsb"></b></button><button class="tb" id="bMap" type="button" title="Mapa (N)">Mapa</button><button class="tb" id="bFP" type="button" title="Primeira pessoa (V)">1ª pessoa</button><button class="tb" id="bChat" type="button">Chat</button></div>
+    <div id="tools"><button class="tb" id="bMenu" type="button">Menu <b id="ptsb"></b></button><button class="tb" id="bMap" type="button" title="Mapa (N)">Mapa</button><button class="tb" id="bChat" type="button">Chat</button></div>
     <div id="mapov" hidden><button id="mapfx" type="button" aria-label="Fechar mapa">✕</button><div class="mapbox"><div class="maph"><b>Mapa de Aurélia</b><button class="dbtn" id="mapx" type="button">Fechar</button></div><canvas id="mapc" width="140" height="140"></canvas><div class="legend"><span><i style="background:#fff"></i>Você</span><span><i style="background:#ffbf5e"></i>Cidade</span><span><i style="background:#c07bff"></i>Masmorra</span><span><i style="background:#d9a6ff"></i>Caverna</span><span><i style="background:#7fe7ff"></i>Jogadores</span></div></div></div>
     <div id="toast" aria-live="polite"></div>
     <div id="compass" hidden><div id="carrow"></div><span id="cdist"></span></div>
@@ -434,7 +434,9 @@ try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'
 catch(e){fatal('WebGL indisponível','Este navegador ou dispositivo não permite gráficos 3D.');return;}
 
 /* ---------- som ---------- */
-const CFG=Object.assign({fp:false,vol:.7,rad:3,sens:1,chat:true,q:1,hs:1,ho:1,lh:false,mm:true,qt:true,ac:0,cb:false},(()=>{try{return JSON.parse(localStorage.getItem('aurelia-cfg'))||{};}catch(e){return{};}})());
+const CFG=Object.assign({fp:true,vol:.7,rad:3,sens:1,chat:true,q:1,hs:1,ho:1,lh:false,mm:true,qt:true,ac:0,cb:false},(()=>{try{return JSON.parse(localStorage.getItem('aurelia-cfg'))||{};}catch(e){return{};}})());
+/* Primeira pessoa é o padrão inicial; escolhas feitas depois nas Configurações permanecem salvas. */
+if(!CFG.cameraModeChosen){CFG.fp=true;CFG.cameraModeChosen=true;try{localStorage.setItem('aurelia-cfg',JSON.stringify(CFG));}catch(e){}}
 function saveCfg(){try{localStorage.setItem('aurelia-cfg',JSON.stringify(CFG));}catch(e){}}
 /* Etapa 13: 5 níveis (0 muito baixo … 4 muito alto). Saves antigos tinham 0/1/2 (Baixa/Média/Alta) → 1/2/3 */
 if(!CFG.q5){CFG.q=Math.max(0,Math.min(3,(CFG.q|0)+1));CFG.q5=1;saveCfg();}
@@ -1849,8 +1851,8 @@ function buildPasses(b,inMenu){
 }
 /* ---------- opções ---------- */
 function toggleFP(force){
-  CFG.fp=force===undefined?!CFG.fp:!!force;saveCfg();$('#stage').dataset.fp=CFG.fp?'1':'0';$('#bFP').classList.toggle('on',CFG.fp);
-  cam.pitch=CFG.fp?.1:Math.max(.35,cam.pitch);toast(CFG.fp?'Primeira pessoa (V para voltar)':'Terceira pessoa');rerender();
+  CFG.fp=force===undefined?!CFG.fp:!!force;CFG.cameraModeChosen=true;saveCfg();$('#stage').dataset.fp=CFG.fp?'1':'0';
+  cam.pitch=CFG.fp?.1:Math.max(.35,cam.pitch);toast(CFG.fp?'Câmera em primeira pessoa':'Câmera em terceira pessoa');rerender();
 }
 const ACCENTS=[['Dourado','#ffbf5e'],['Azul','#5fb8ff'],['Verde','#6fe39a'],['Rosa','#ff8ac0'],['Roxo','#b99aff']];
 function applyHud(){
@@ -1860,13 +1862,13 @@ function applyHud(){
 }
 function applyCfg(){
   applyHud();
-  $('#bFP').classList.toggle('on',!!CFG.fp);$('#stage').dataset.fp=CFG.fp?'1':'0';RAD=CFG.rad||3;fog_reset();$('#chat').hidden=!CFG.chat;
+  $('#stage').dataset.fp=CFG.fp?'1':'0';RAD=CFG.rad||3;fog_reset();$('#chat').hidden=!CFG.chat;
 }
 function buildSettings(b){
   const redo=()=>rerender();
   const tg=(txt,on,fn)=>el('button',{class:'dbtn'+(on?' on':''),type:'button',text:txt,onclick:fn});
   const slider=(lab,key,min,max,step,fmt)=>{const out=el('b',{text:fmt(CFG[key])});const inp=el('input',{type:'range',min,max,step,value:CFG[key],'aria-label':lab,oninput:()=>{CFG[key]=+inp.value;out.textContent=fmt(CFG[key]);saveCfg();}});return el('div',{class:'it'},el('div',{},el('b',{text:lab+' '}),out),inp);};
-  b.append(el('h4',{text:'CÂMERA'}),el('div',{class:'row'},tg('Terceira pessoa',!CFG.fp,()=>toggleFP(false)),tg('Primeira pessoa (V)',CFG.fp,()=>toggleFP(true))),
+  b.append(el('h4',{text:'CÂMERA'}),el('div',{class:'row'},tg('Primeira pessoa',CFG.fp,()=>toggleFP(true)),tg('Terceira pessoa',!CFG.fp,()=>toggleFP(false))),
     slider('Volume','vol',0,1,.05,v=>Math.round(v*100)+'%'),
     slider('Sensibilidade da câmera','sens',.4,2,.1,v=>'x'+Number(v).toFixed(1)),
     el('h4',{text:'DISTÂNCIA DE VISÃO'}),el('div',{class:'row'},[[2,'Curta'],[3,'Média'],[4,'Longa']].map(x=>tg(x[1],CFG.rad===x[0],()=>{CFG.rad=x[0];saveCfg();applyCfg();if(mode==='play')streamChunks(P.x,P.z,999);redo();}))),
@@ -1924,7 +1926,7 @@ function titleUI(){
     if(sv)bx.append(el('button',{class:'big entry-choice',type:'button',onclick:()=>{audio();continueGame(sv,nameOf());}},el('span',{text:'Continuar'}),el('small',{text:(sv.name||'Herói')+' · Nível '+sv.lvl+' · '+sv.gold+' de ouro'})));
     bx.append(el('button',{class:'big entry-choice',type:'button',onclick:()=>{audio();confirmNew(()=>newGame(nameOf()));}},el('span',{text:'Nova jornada'}),el('small',{text:'Cinemática, presente da deusa, skin e roda de classes.'})),
       el('button',{class:'big',type:'button',onclick:mainMenu},el('span',{text:'Voltar'})));
-    bx.append(el('p',{class:'hint',text:'Mover: joystick ou WASD. Câmera: arraste ou setas. Atacar/falar: botão grande ou Espaço. Habilidade: K. Menu: M ou I. Chat: T. Primeira pessoa: V.'}));
+    bx.append(el('p',{class:'hint',text:'Mover: joystick ou WASD. Câmera: arraste ou setas. Atacar/falar: botão grande ou Espaço. Habilidade: K. Menu: M ou I. Chat: T. Alterne a câmera nas Configurações.'}));
   },true);
 }
 /* chat */
@@ -2872,7 +2874,6 @@ bAct.addEventListener('pointerdown',e=>{e.preventDefault();actPress();actHeld=tr
 bSkill.addEventListener('pointerdown',e=>{e.preventDefault();skill();});
 $('#bMenu').onclick=()=>{if(mode==='play'&&!dlg&&!fading)openMenu('bag');};
 $('#bChat').onclick=()=>toggleChat();
-$('#bFP').onclick=()=>toggleFP();
 $('#bMap').onclick=()=>toggleMap();$('#mapx').onclick=()=>toggleMap(false);$('#mapfx').onclick=()=>toggleMap(false);{const mo=$('#mapov');mo.addEventListener('pointerdown',e=>{if(e.target===mo)toggleMap(false);});addEventListener('keydown',e=>{if(e.key==='Escape'&&!mo.hidden)toggleMap(false);},true);}
 $('#bRun').onclick=()=>{P.run=P.run===false;toast(P.run?'Correndo':'Andando');};
 $('#bDash').addEventListener('pointerdown',e=>{e.preventDefault();dash();});
@@ -2886,8 +2887,6 @@ addEventListener('keydown',e=>{
   if(e.repeat)return;keys[k]=true;
   if(k==='escape'&&panelOpen){closePanel();return;}
   if((k==='m'||k==='i')&&mode==='play'&&!dlg&&!fading){if(panelOpen)closePanel();else openMenu('bag');return;}
-  if(k==='v'&&mode==='play'&&!dlg&&!DG.on){toggleFP();return;}
-  if(k==='v'&&mode==='play'&&DG.on){toggleFP();return;}
   if(k==='n'&&mode==='play'&&!dlg&&!panelOpen){toggleMap();return;}
   if(k==='escape'&&mapOpen){toggleMap(false);return;}
   if(k==='t'&&mode==='play'){e.preventDefault();toggleChat(true);return;}
