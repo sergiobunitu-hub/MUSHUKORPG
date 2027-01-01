@@ -136,7 +136,7 @@ export class RoomHub {
     if (m.t === "npcreg" && Array.isArray(m.l)) {
       if (this.hostId(room) !== a.id) return;
       const list = m.l.slice(0, 1500).filter(e => Array.isArray(e) && typeof e[0] === "string")
-        .map(e => [e[0].slice(0, 100), Number(e[1]) || 0, Number(e[2]) || 0, Number(e[3]) || 0]);
+        .map(e => [e[0].slice(0, 100), Number(e[1]) || 0, Number(e[2]) || 0, 0, 0]);
       await this.ctx.storage.put("npcs:" + room, list);
       return;
     }
