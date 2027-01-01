@@ -75,32 +75,41 @@ h1{margin:0;color:var(--gold);font:800 clamp(29px,6vw,54px)/1.05 Georgia,serif;l
 </main>
 <div id="rotate"><div><span class="rotate-icon">↻</span><h2>Vire o celular na horizontal</h2><p>Esta aventura foi preparada para jogar com a tela deitada.</p></div></div>
 <script>
-function enterLandscapeFullscreen(){
+let fullscreenPending=false;
+function requestImmersiveMode(){
   if(!window.matchMedia('(orientation: landscape)').matches)return;
+  if(document.fullscreenElement){fullscreenPending=false;return;}
   try{
-    if(document.documentElement.requestFullscreen&&!document.fullscreenElement){
-      const p=document.documentElement.requestFullscreen();
-      if(p&&p.catch)p.catch(()=>{});
+    if(document.documentElement.requestFullscreen){
+      const result=document.documentElement.requestFullscreen();
+      if(result&&result.then){
+        result.then(()=>{fullscreenPending=false;}).catch(()=>{fullscreenPending=true;});
+      }
     }
-  }catch(e){}
+  }catch(e){fullscreenPending=true;}
 }
+function onLandscapeChange(){
+  fullscreenPending=window.matchMedia('(orientation: landscape)').matches&&!document.fullscreenElement;
+}
+document.addEventListener('pointerdown',function(event){
+  if(fullscreenPending&&event.isTrusted)requestImmersiveMode();
+},true);
 document.getElementById('enter').addEventListener('click',function(){
+  requestImmersiveMode();
   try{
-    if(document.documentElement.requestFullscreen&&!document.fullscreenElement){
-      const p=document.documentElement.requestFullscreen();
-      if(p&&p.catch)p.catch(()=>{});
-    }
     if(screen.orientation&&screen.orientation.lock){
-      const p=screen.orientation.lock('landscape');
-      if(p&&p.catch)p.catch(()=>{});
+      const result=screen.orientation.lock('landscape');
+      if(result&&result.catch)result.catch(()=>{});
     }
   }catch(e){}
 });
-window.addEventListener('orientationchange',enterLandscapeFullscreen);
-window.addEventListener('resize',enterLandscapeFullscreen);
+window.addEventListener('orientationchange',onLandscapeChange);
+window.addEventListener('resize',onLandscapeChange);
 document.addEventListener('fullscreenchange',function(){
-  document.body.classList.toggle('is-fullscreen',!!document.fullscreenElement);
+  if(document.fullscreenElement)fullscreenPending=false;
+  else onLandscapeChange();
 });
+onLandscapeChange();
 </script>
 </body>
 </html>
