@@ -1,25 +1,98 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>MushukoRPG</title>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top,#263b59,#101827 60%);color:#f4f7fb;font-family:system-ui,sans-serif}
-    main{width:min(100%,560px);padding:32px;border:1px solid #52647c;border-radius:20px;background:#172338eF;box-shadow:0 20px 60px #0006}
-    h1{margin:0 0 8px;font-size:clamp(28px,6vw,40px)}
-    p{color:#c5d0df;line-height:1.5}
-    a{display:block;margin-top:16px;padding:17px 18px;border-radius:12px;background:#263b59;color:white;text-decoration:none;font-weight:700;border:1px solid #536b8c}
-    a:hover{background:#345174}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071321">
+<title>Mushoku Tensei</title>
+<style>
+:root{color-scheme:dark;--gold:#f3d39a;--ice:#9cecff}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f7f2e9;background:#061321}
+#entry{position:relative;width:100%;height:100dvh;min-height:100svh;overflow:auto;display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));isolation:isolate;background:radial-gradient(ellipse at 50% 0%,#315a75 0%,#142b43 38%,#09182a 72%,#050d18 100%)}
+#entry:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 14% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 82% 12%,#dff8ff 0 1px,transparent 2px),radial-gradient(circle at 61% 34%,#fff 0 1px,transparent 2px),radial-gradient(circle at 29% 48%,#fff 0 1px,transparent 2px),linear-gradient(180deg,transparent 55%,#020812 100%)}
+#entry:after{content:"";position:absolute;z-index:-1;inset:auto -10% -18% -10%;height:45%;background:linear-gradient(180deg,#0c4159,#061b2c 50%,#030a13);border-radius:50% 50% 0 0;box-shadow:0 -15px 55px #46c7e633;animation:sea 5s ease-in-out infinite alternate}
+.panel{width:min(100%,900px);max-height:calc(100dvh - 28px);overflow:auto;padding:clamp(14px,3vw,28px);border:1px solid #d4b77c88;border-radius:22px;background:linear-gradient(155deg,#0d2139eF,#081425f5 70%);box-shadow:0 25px 90px #000b,inset 0 1px #fff2;text-align:center;backdrop-filter:blur(8px)}
+.brand{display:flex;flex-direction:column;align-items:center;gap:3px;margin-bottom:12px}
+.rudeus{width:clamp(54px,8vw,78px);height:clamp(60px,9vw,86px);filter:drop-shadow(0 6px 12px #0009);animation:float 3s ease-in-out infinite}
+h1{margin:0;color:var(--gold);font:800 clamp(29px,6vw,54px)/1.05 Georgia,serif;letter-spacing:.045em;text-shadow:0 3px 0 #533b2a,0 0 26px #e6bd7655}
+.subtitle{margin:6px 0 0;color:#d5e4ee;font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase}
+.lead{margin:10px auto 14px;max-width:54ch;color:#c9d8e5;font:italic clamp(13px,1.7vw,16px)/1.5 Georgia,serif}
+.kraken-load{position:relative;height:clamp(142px,29vh,235px);min-height:138px;overflow:hidden;border:1px solid #76c7dc88;border-radius:15px;background:linear-gradient(180deg,#122c50 0%,#1b5874 52%,#09263c 53%,#061827 100%);isolation:isolate}
+.kraken-load:before{content:"";position:absolute;left:-10%;right:-10%;bottom:15%;height:34%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#2b9ab2aa,#07506c);box-shadow:0 -12px 35px #43d9e966;animation:waves 3.2s ease-in-out infinite alternate}
+.kraken-load:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#c5f7ff20 50%,transparent 65%);transform:translateX(-100%);animation:shine 4.2s linear infinite;pointer-events:none}
+.moon{position:absolute;right:12%;top:9%;width:clamp(26px,5vw,46px);aspect-ratio:1;border-radius:50%;background:#e1f8ff;box-shadow:0 0 30px #8be8ff99}
+.kraken{position:absolute;z-index:2;right:12%;bottom:18%;width:clamp(78px,15vw,130px);aspect-ratio:1;border-radius:48% 48% 42% 42%;background:radial-gradient(ellipse at 50% 32%,#55b4c3,#17617b 62%,#0b344f);box-shadow:inset -14px -10px 22px #031a30aa,0 0 24px #55dfff55;animation:kraken 3.4s ease-in-out infinite}
+.kraken:before{content:"••";position:absolute;top:27%;left:33%;color:#d8fbff;font:bold 22px monospace;letter-spacing:12px;text-shadow:0 0 8px #fff}
+.tentacle{position:absolute;z-index:1;right:17%;bottom:19%;width:clamp(65px,13vw,108px);height:28px;border:9px solid #17617b;border-top:0;border-left:0;border-radius:0 0 90% 0;transform-origin:0 50%;filter:drop-shadow(0 2px 5px #031321);animation:tentacle 2.6s ease-in-out infinite alternate}
+.t2{right:22%;bottom:20%;transform:rotate(145deg);animation-delay:-.7s}.t3{right:13%;bottom:21%;transform:rotate(35deg) scaleY(-1);animation-delay:-1.2s}.t4{right:27%;bottom:18%;transform:rotate(205deg) scale(.8);animation-delay:-1.8s}
+.hero{position:absolute;z-index:4;left:22%;bottom:18%;width:30px;height:74px;animation:hero 3.4s ease-in-out infinite}
+.hero:before{content:"";position:absolute;left:25%;top:0;width:50%;aspect-ratio:1;border-radius:50%;background:#f0c79c;box-shadow:0 -7px 0 2px #9a6a3c}
+.hero:after{content:"";position:absolute;left:8%;top:36%;width:84%;height:58%;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#26365e,#66865f 50%,#172b4b);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.staff{position:absolute;z-index:5;left:30%;bottom:22%;width:3px;height:65px;background:#e7d3a0;transform:rotate(24deg);transform-origin:bottom;box-shadow:0 0 10px #ffe7a8;animation:staff 3.4s ease-in-out infinite}
+.spell{position:absolute;z-index:3;left:34%;bottom:48%;width:clamp(10px,2vw,17px);aspect-ratio:1;border-radius:50%;background:var(--spell);box-shadow:0 0 12px 5px var(--spell);animation:spell 2.2s ease-in-out infinite}
+.s2{--spell:#91e9ff;animation-delay:-.3s;left:44%;bottom:66%}.s3{--spell:#d8c1ff;animation-delay:-.7s;left:56%;bottom:42%}.s4{--spell:#ffe68a;animation-delay:-1.1s;left:65%;bottom:60%}.s5{--spell:#8cffb4;animation-delay:-1.5s;left:73%;bottom:40%}.s6{--spell:#ff8d77;animation-delay:-.9s;left:82%;bottom:66%}
+.impact{position:absolute;z-index:3;right:18%;bottom:34%;width:clamp(40px,8vw,72px);aspect-ratio:1;border:3px solid #d9f8ff;border-radius:50%;box-shadow:0 0 22px #7deaff;opacity:0;animation:impact 3.4s ease-out infinite}
+.schools{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:10px auto 3px;max-width:760px}
+.schools span{padding:4px 8px;border:1px solid #9acddd55;border-radius:99px;background:#102b43;color:#d2edf5;font-size:9px;letter-spacing:.04em}
+.caption{margin:6px 0 13px;color:#d6edf7;font-size:10px;font-weight:800;letter-spacing:.17em}
+.enter{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,440px);min-height:54px;margin:0 auto;padding:13px 20px;border:1px solid #f7dfac;border-radius:13px;background:linear-gradient(110deg,#987143,#e1bd7e 48%,#805b36);color:#20180d;text-decoration:none;font-size:15px;font-weight:900;letter-spacing:.16em;box-shadow:0 8px 24px #0007,inset 0 1px #fff9;transition:transform .15s,filter .15s}
+.enter:hover,.enter:focus-visible{transform:translateY(-2px);filter:brightness(1.12);outline:2px solid #fff5}
+.note{margin:10px 0 0;color:#9fb3c5;font-size:10px;letter-spacing:.08em}
+#rotate{display:none;position:fixed;inset:0;z-index:10;place-items:center;padding:24px;background:#061321f5;text-align:center}
+.rotate-icon{font-size:42px;display:block;animation:turn 1.8s ease-in-out infinite}
+@keyframes sea{to{transform:translateX(3%) translateY(7px)}}@keyframes float{50%{transform:translateY(-5px)}}@keyframes waves{to{transform:translateX(4%) translateY(7px)}}@keyframes shine{to{transform:translateX(100%)}}@keyframes kraken{50%{transform:translateY(-7px) rotate(2deg)}}@keyframes tentacle{to{rotate:12deg;translate:0 -7px}}@keyframes hero{50%{transform:translateY(-6px) rotate(-5deg)}}@keyframes staff{50%{transform:rotate(45deg)}}@keyframes spell{0%{transform:translate(-20px,15px) scale(.45);opacity:0}35%{opacity:1}100%{transform:translate(42px,-18px) scale(1.2);opacity:0}}@keyframes impact{0%,48%{transform:scale(.25);opacity:0}65%{transform:scale(1.35);opacity:.9}100%{transform:scale(1.8);opacity:0}}@keyframes turn{50%{transform:rotate(90deg)}}
+@media(orientation:portrait) and (max-width:900px){#rotate{display:grid}.panel{filter:blur(3px);pointer-events:none}}
+@media(max-height:560px) and (orientation:landscape){.panel{width:min(100%,980px);padding:10px 18px}.brand{display:grid;grid-template-columns:auto 1fr;justify-items:center;column-gap:12px;margin-bottom:6px}.rudeus{grid-row:span 3;width:48px;height:54px}.subtitle{margin-top:0}.lead{margin:4px auto 7px}.kraken-load{height:clamp(105px,31vh,155px);min-height:100px}.schools{margin:5px auto 1px}.schools span{padding:2px 6px;font-size:8px}.caption{margin:4px 0 7px}.enter{min-height:44px;padding:9px}.note{margin-top:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>MushukoRPG</h1>
-    <p>Entre no jogo:</p>
-    <a href="./Mushoku_Tensei.html">Abrir Mushoku Tensei</a>
-  </main>
+<main id="entry">
+<section class="panel" aria-label="Entrada de Mushoku Tensei">
+<header class="brand">
+<svg class="rudeus" viewBox="0 0 100 112" role="img" aria-label="Miniatura estilizada de Rudeus Greyrat">
+<defs><linearGradient id="robe" x2="0" y2="1"><stop stop-color="#82a66c"/><stop offset="1" stop-color="#3d624e"/></linearGradient></defs>
+<path d="M22 39Q8 19 29 13Q34 -1 49 8Q67 -1 75 17Q94 23 78 43L72 31 29 31Z" fill="#9a6840"/>
+<path d="M28 31Q50 18 73 31L69 53Q65 68 50 68Q34 67 29 52Z" fill="#f1c9a6"/>
+<path d="M32 43Q40 37 47 43M54 43Q62 37 68 43" fill="none" stroke="#563c32" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="40" cy="48" rx="5" ry="6" fill="#54a5bd"/><ellipse cx="61" cy="48" rx="5" ry="6" fill="#54a5bd"/>
+<circle cx="41" cy="49" r="2" fill="#14263b"/><circle cx="62" cy="49" r="2" fill="#14263b"/>
+<path d="M47 58Q51 61 55 58" fill="none" stroke="#9a5d51" stroke-width="2" stroke-linecap="round"/>
+<path d="M24 43L12 28 29 32M75 33L90 22 79 45M36 19L34 4 47 16M58 15L70 4 68 25" fill="#b27a49"/>
+<path d="M29 69Q50 61 71 69L88 104Q50 114 12 104Z" fill="url(#robe)" stroke="#d7c18e" stroke-width="2"/>
+<path d="M49 68L50 105M31 79L22 100M69 79L79 100" stroke="#d8c394" stroke-width="3" fill="none"/>
+<path d="M20 104L12 110M80 104L88 110" stroke="#f0c79c" stroke-width="7" stroke-linecap="round"/>
+</svg>
+<h1>Mushoku Tensei</h1>
+<p class="subtitle">Uma nova vida em outro mundo</p>
+</header>
+<p class="lead">Um destino desconhecido. Um mundo de magia. Sua próxima vida começa aqui.</p>
+<div class="kraken-load" role="img" aria-label="Rudeus enfrenta o Kraken das Marés usando várias magias">
+<div class="moon"></div><div class="tentacle"></div><div class="tentacle t2"></div><div class="tentacle t3"></div><div class="tentacle t4"></div><div class="kraken"></div><div class="hero"></div><div class="staff"></div>
+<i class="spell" style="--spell:#ff8b62"></i><i class="spell s2"></i><i class="spell s3"></i><i class="spell s4"></i><i class="spell s5"></i><i class="spell s6"></i><div class="impact"></div>
+</div>
+<div class="schools"><span>Fogo</span><span>Água</span><span>Gelo</span><span>Raio</span><span>Vento</span><span>Terra</span><span>Luz</span><span>Trevas</span><span>Natureza</span><span>Arcana</span><span>Invocação</span><span>Cura</span></div>
+<p class="caption">RUDEUS CONTRA O KRAKEN DAS MARÉS</p>
+<a class="enter" id="enter" href="./Mushoku_Tensei.html">ENTRAR NO JOGO <span aria-hidden="true">✦</span></a>
+<p class="note">RECOMENDADO JOGAR COM O CELULAR NA HORIZONTAL</p>
+</section>
+</main>
+<div id="rotate"><div><span class="rotate-icon">↻</span><h2>Vire o celular na horizontal</h2><p>Esta aventura foi preparada para jogar com a tela deitada.</p></div></div>
+<script>
+document.getElementById('enter').addEventListener('click',function(ev){
+  try{
+    if(document.documentElement.requestFullscreen&&!document.fullscreenElement){
+      const p=document.documentElement.requestFullscreen();
+      if(p&&p.catch)p.catch(()=>{});
+    }
+    if(screen.orientation&&screen.orientation.lock){
+      const p=screen.orientation.lock('landscape');
+      if(p&&p.catch)p.catch(()=>{});
+    }
+  }catch(e){}
+});
+</script>
 </body>
 </html>
