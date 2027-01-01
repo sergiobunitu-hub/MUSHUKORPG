@@ -115,7 +115,7 @@ export class RoomHub {
       ws.serializeAttachment(a);
       const host = this.hostId(room) === a.id;
       this.send(ws, { t: "hello", id: a.id, host });
-      const savedWorld = await this.ctx.storage.get("world:global") || { chests: [], bossDead: false, dkd: false, gate: false };
+      const savedWorld = await this.ctx.storage.get("world:global") || { chests: [], chestRespawnAt: {}, bossRespawnAt: 0, bossDead: false, dkd: false, gate: false };
       this.send(ws, { t: "worldstate", d: savedWorld });
       const savedNpcs = await this.ctx.storage.get("npcs:" + room);
       if (Array.isArray(savedNpcs) && savedNpcs.length) this.send(ws, { t: "npcinit", l: savedNpcs });
@@ -162,12 +162,22 @@ export class RoomHub {
     }
 
     if (m.t === "wstate" && m.d && typeof m.d === "object") {
-      const old = await this.ctx.storage.get("world:global") || { chests: [], bossDead: false, dkd: false, gate: false };
+      const old = await this.ctx.storage.get("world:global") || { chests: [], chestRespawnAt: {}, bossRespawnAt: 0, bossDead: false, dkd: false, gate: false };
       const incoming = m.d;
       const chests = [...new Set([...(Array.isArray(old.chests) ? old.chests : []), ...(Array.isArray(incoming.chests) ? incoming.chests : [])]
         .filter(x => typeof x === "string" && x.length <= 40))].slice(0, 3000);
+      const chestRespawnAt = { ...(old.chestRespawnAt || {}) };
+      if (incoming.chestRespawnAt && typeof incoming.chestRespawnAt === "object") {
+        for (const [id, value] of Object.entries(incoming.chestRespawnAt).slice(0, 3000)) {
+          if (typeof id === "string" && id.length <= 40 && Number.isFinite(+value)) {
+            chestRespawnAt[id] = Math.max(+chestRespawnAt[id] || 0, +value);
+          }
+        }
+      }
       const next = {
         chests,
+        chestRespawnAt,
+        bossRespawnAt: Math.max(+old.bossRespawnAt || 0, +incoming.bossRespawnAt || 0),
         bossDead: !!old.bossDead || !!incoming.bossDead,
         dkd: !!old.dkd || !!incoming.dkd,
         gate: !!old.gate || !!incoming.gate
