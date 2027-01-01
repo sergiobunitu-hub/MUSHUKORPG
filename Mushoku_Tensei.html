@@ -37,6 +37,47 @@
 @keyframes loadSweep{0%{transform:scaleX(.12);opacity:.5}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.12);opacity:.5}}
 @media(max-width:520px){.menu-storybook{min-height:168px;margin-bottom:13px;padding-inline:14px}.book-scene{left:7%;right:7%}#scr:has(.menu-storybook) .menu-choice{align-items:flex-start;flex-direction:column;gap:3px}#scr:has(.menu-storybook) .menu-choice small{max-width:none;text-align:left}.entry-copy{font-size:14px!important}}
 @media(prefers-reduced-motion:reduce){.book-scene{animation:none;opacity:1;transform:none}.book-scene.scene-two,.book-scene.scene-three{display:none}}
+
+/* ===== Entrada cinematográfica leve: batalha contra o Kraken ===== */
+#scr.loading-screen{z-index:20;background:radial-gradient(ellipse at 50% 10%,#164c68 0%,#0a1b31 48%,#060b18 100%);overflow:auto}
+#scr.loading-screen:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 18%,#b9efff55 0 1px,transparent 2px),radial-gradient(circle at 82% 28%,#b9efff66 0 1px,transparent 2px),radial-gradient(circle at 64% 12%,#b9efff44 0 1px,transparent 2px);pointer-events:none}
+#scr.loading-screen .card{width:min(760px,96vw);max-width:760px;padding:clamp(12px,2.5vw,22px);border:1px solid #80c7dc88;border-radius:18px;background:linear-gradient(155deg,#0d2940f5,#081626f7);box-shadow:0 24px 80px #000d,inset 0 1px #d8f8ff22}
+#scr.loading-screen #st{font:700 clamp(23px,4.5vw,34px)/1.15 var(--display);color:#d9f4ff;text-align:center;letter-spacing:.06em;margin-bottom:5px}
+#scr.loading-screen #sb>p{margin:0 auto 10px;text-align:center;color:#b9d8e5;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+#scr.loading-screen #sbtn{display:none}
+.kraken-load{position:relative;height:clamp(190px,36vw,270px);min-height:180px;overflow:hidden;border:1px solid #6bb7d177;border-radius:13px;background:linear-gradient(180deg,#122c50 0%,#1b5874 52%,#09263c 53%,#061827 100%);isolation:isolate}
+.kraken-load:before{content:'';position:absolute;left:-10%;right:-10%;bottom:15%;height:34%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#2b9ab2aa,#07506c);box-shadow:0 -12px 35px #43d9e966;animation:loadWaves 3.2s ease-in-out infinite alternate}
+.kraken-load:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#c5f7ff16 50%,transparent 65%);transform:translateX(-100%);animation:loadShine 4.2s linear infinite;pointer-events:none}
+.load-moon{position:absolute;right:12%;top:10%;width:clamp(30px,7vw,54px);aspect-ratio:1;border-radius:50%;background:#d9f4ff;box-shadow:0 0 30px #8be8ff99}
+.load-kraken{position:absolute;z-index:2;right:12%;bottom:18%;width:clamp(92px,21vw,150px);height:clamp(92px,21vw,150px);border-radius:48% 48% 42% 42%;background:radial-gradient(ellipse at 50% 32%,#55b4c3,#17617b 62%,#0b344f);box-shadow:inset -14px -10px 22px #031a30aa,0 0 24px #55dfff55;animation:loadKraken 3.4s ease-in-out infinite}
+.load-kraken:before{content:'••';position:absolute;top:27%;left:33%;color:#d8fbff;font:bold 22px/1 monospace;letter-spacing:12px;text-shadow:0 0 8px #fff}
+.load-tentacle{position:absolute;z-index:1;right:17%;bottom:19%;width:clamp(72px,17vw,118px);height:clamp(22px,5vw,34px);border:9px solid #17617b;border-top:0;border-left:0;border-radius:0 0 90% 0;transform-origin:0 50%;filter:drop-shadow(0 2px 5px #031321);animation:loadTentacle 2.6s ease-in-out infinite alternate}
+.load-tentacle.t2{right:22%;bottom:20%;transform:rotate(145deg);animation-delay:-.7s}
+.load-tentacle.t3{right:13%;bottom:21%;transform:rotate(35deg) scaleY(-1);animation-delay:-1.2s}
+.load-tentacle.t4{right:27%;bottom:18%;transform:rotate(205deg) scale(.8);animation-delay:-1.8s}
+.load-hero{position:absolute;z-index:4;left:22%;bottom:19%;width:clamp(24px,5vw,36px);height:clamp(58px,13vw,82px);animation:loadHero 3.4s ease-in-out infinite}
+.load-hero:before{content:'';position:absolute;left:25%;top:0;width:50%;aspect-ratio:1;border-radius:50%;background:#f0c79c;box-shadow:0 -7px 0 2px #302b4c}
+.load-hero:after{content:'';position:absolute;left:8%;top:36%;width:84%;height:58%;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#26365e,#526e9a 50%,#172b4b);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.load-staff{position:absolute;z-index:5;left:30%;bottom:23%;width:3px;height:74px;background:#e7d3a0;transform:rotate(24deg);transform-origin:bottom;box-shadow:0 0 10px #ffe7a8;animation:loadStaff 3.4s ease-in-out infinite}
+.load-spell{position:absolute;z-index:3;left:34%;bottom:48%;width:clamp(13px,3vw,22px);aspect-ratio:1;border-radius:50%;background:var(--spell);box-shadow:0 0 12px 5px var(--spell);animation:loadSpell 2.2s ease-in-out infinite}
+.load-spell.s2{--spell:#91e9ff;animation-delay:-.3s;left:44%;bottom:66%}.load-spell.s3{--spell:#d8c1ff;animation-delay:-.7s;left:56%;bottom:42%}.load-spell.s4{--spell:#ffe68a;animation-delay:-1.1s;left:65%;bottom:60%}.load-spell.s5{--spell:#8cffb4;animation-delay:-1.5s;left:73%;bottom:40%}.load-spell.s6{--spell:#ff8d77;animation-delay:-.9s;left:82%;bottom:66%}
+.load-impact{position:absolute;z-index:3;right:18%;bottom:34%;width:clamp(48px,11vw,82px);aspect-ratio:1;border:3px solid #d9f8ff;border-radius:50%;box-shadow:0 0 22px #7deaff;opacity:0;animation:loadImpact 3.4s ease-out infinite}
+.load-schools{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:10px auto 2px;max-width:620px}
+.load-schools span{padding:3px 7px;border:1px solid #9acddd55;border-radius:99px;background:#102b43;color:#d2edf5;font-size:9px;letter-spacing:.04em}
+.load-caption{text-align:center;color:#d6edf7;font:600 11px var(--text);letter-spacing:.12em;margin:8px 0 0!important}
+.load-progress{height:5px;max-width:420px;margin:13px auto 0;border-radius:99px;background:#07121f;overflow:hidden;border:1px solid #7cb9cb55}
+.load-progress:after{content:'';display:block;width:38%;height:100%;border-radius:99px;background:linear-gradient(90deg,#5bc6df,#f4d99b);box-shadow:0 0 12px #74eaff;animation:loadProgress 4.2s ease-in-out forwards}
+@keyframes loadWaves{to{transform:translateX(4%) translateY(7px)}}
+@keyframes loadShine{to{transform:translateX(100%)}}
+@keyframes loadKraken{50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes loadTentacle{to{transform:rotate(12deg) translateY(-9px)}}
+@keyframes loadHero{50%{transform:translateY(-7px) rotate(-5deg)}}
+@keyframes loadStaff{50%{transform:rotate(48deg)}}
+@keyframes loadSpell{0%{transform:translate(-25px,18px) scale(.45);opacity:0}35%{opacity:1}100%{transform:translate(48px,-18px) scale(1.25);opacity:0}}
+@keyframes loadImpact{0%,48%{transform:scale(.25);opacity:0}65%{transform:scale(1.35);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+@keyframes loadProgress{0%{width:3%}75%{width:86%}100%{width:100%}}
+@media(max-width:520px){#scr.loading-screen{padding:9px}#scr.loading-screen .card{padding:12px}.load-schools{gap:4px}.load-schools span{font-size:8px;padding:3px 6px}.load-caption{font-size:9px!important}}
+@media(prefers-reduced-motion:reduce){.kraken-load:before,.kraken-load:after,.load-kraken,.load-tentacle,.load-hero,.load-staff,.load-spell,.load-impact,.load-progress:after{animation:none!important}}
 </style></head><body>
 <title>Mushoku Tensei 3D</title>
 <meta name="claude:search" content="RPG isekai de mundo aberto infinito em 3D low poly no navegador. Abre com uma cinemática do atropelamento e da deusa, depois você escolhe um presente, gira classes, distribui atributos, usa inventário, compra equipamentos e escravos no Reino de Aurélia, luta contra muitos monstros, cumpre missões e enfrenta o Rei Slime. Tem multiplayer em sala com chat. Joystick na tela para celular e teclado no computador.">
@@ -2034,15 +2075,28 @@ function afterSpin2(){
   const c=CLS[P.cls];
   say('Eluna',['Uma alma de '+c.n+'! Combina com você.','Suas roupas viraram trapos na viagem, e você chega sem nada. É assim mesmo, não reclame.','Vá, herói. E tente não morrer de novo tão rápido!'],null,beginAdventure,true);
 }
+function loadingBattle(done){
+  setMode('play');
+  showScr('ENTRANDO NO MUNDO',(sb,bx)=>{
+    sb.append(el('p',{text:'Uma batalha lendária está prestes a começar'}));
+    sb.append(el('div',{class:'kraken-load','role':'img','aria-label':'Aventureiro dispara magias contra o Kraken em uma batalha cinematográfica',html:'<div class="load-moon"></div><div class="load-tentacle t1"></div><div class="load-tentacle t2"></div><div class="load-tentacle t3"></div><div class="load-tentacle t4"></div><div class="load-kraken"></div><div class="load-hero"></div><div class="load-staff"></div><i class="load-spell"></i><i class="load-spell s2"></i><i class="load-spell s3"></i><i class="load-spell s4"></i><i class="load-spell s5"></i><i class="load-spell s6"></i><div class="load-impact"></div>'}));
+    sb.append(el('div',{class:'load-schools'},['Fogo','Água','Gelo','Raio','Vento','Terra','Luz','Trevas','Natureza','Arcana','Invocação','Cura'].map(x=>el('span',{text:x}))));
+    sb.append(el('p',{class:'load-caption',text:'O HERÓI CONTRA O KRAKEN DAS MARÉS'}));
+    bx.append(el('div',{class:'load-progress'}));
+  },true);
+  $('#scr').classList.add('loading-screen');
+  setTimeout(()=>{if($('#scr').classList.contains('loading-screen')){hideScr();done();}},4200);
+}
 function beginAdventure(){
   flashTo(1,500);
   setTimeout(()=>{
     const of=OFF[P.off];P.gold=(of&&of.gold0)||0;P.pts+=(of&&of.pts)||0;P.eq={weapon:null,body:'camisa_rasgada',legs:'short_velho',acc:null};P.x=0;P.z=10;P.fa=Math.PI;dayRef.t=10;
-    startPlay();P.hp=D.maxhp;flashTo(0,900);save();
-    say('Eluna',['Dica: abra o Menu para distribuir seus pontos de atributo.','Fale com Lúmina, na Guilda, para pegar sua primeira missão. Compre roupas e armas nas lojas ao redor da praça.']);
+    flashTo(0,900);
+    loadingBattle(()=>{startPlay();P.hp=D.maxhp;save();
+      say('Eluna',['Dica: abra o Menu para distribuir seus pontos de atributo.','Fale com Lúmina, na Guilda, para pegar sua primeira missão. Compre roupas e armas nas lojas ao redor da praça.']);});
   },600);
 }
-function continueGame(sv,name){Object.assign(P,defaults(),sv);P.name=name;dayRef.t=sv.dayT||10;hideScr();startPlay();toast('Jornada retomada.');}
+function continueGame(sv,name){Object.assign(P,defaults(),sv);P.name=name;dayRef.t=sv.dayT||10;loadingBattle(()=>{startPlay();toast('Jornada retomada.');});}
 function heavenUpdate(dt){
   heavenT+=dt;const e=hv.eluna;e.position.y=1.2+Math.sin(heavenT*1.5)*.25;hv.wings.forEach((w,i)=>{w.rotation.y=(i?-1:1)*(.25+Math.sin(heavenT*2)*.12);});
   if(heavenT>4){const k=clamp((heavenT-4)/2.5,0,1);heroH.rotation.x=-Math.PI/2*(1-k);heroH.position.y=.45*(1-k);heroH.rotation.y=Math.PI;heroH.position.z=3;}
