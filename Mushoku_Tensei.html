@@ -594,7 +594,7 @@ function buildExtra(u,x){
       for(let i=0;i<6;i++){const L=1.35-i*.12,pv=pivot(0,0,0);pv.rotation.z=-s*(.35+i*.24);pv.rotation.x=-.1;pv.add(box(.15-i*.008,L,.04,i%2?wm2:wm,0,L/2,0));root.add(pv);}
       for(let i=0;i<3;i++){const pv=pivot(0,0,0);pv.rotation.z=-s*(.5+i*.3);pv.add(box(.13,.62-i*.08,.05,wm,0,.34,0));root.add(pv);}});}
   if(x===8){g.add(box(.22,.22,.8,u.hairM,0,-1.25,-.6),box(.2,.2,.3,M('#fff'),0,-1.25,-1.05));}
-  if(x===4){const hl=new THREE.Mesh(new THREE.TorusGeometry(.32,.05,6,18),new THREE.MeshBasicMaterial({color:0xffe08a}));hl.rotation.x=Math.PI/2;hl.position.y=.82;g.add(hl);}
+  if(x===4){const hl=new THREE.Mesh(new THREE.TorusGeometry(.32,.05,6,18),new THREE.MeshBasicMaterial({color:0xf4f4f8}));hl.rotation.x=Math.PI/2;hl.position.y=.82;g.add(hl);}
 }
 function buildFace(u,f){
   const g=u.extraG;if(!f)return;
@@ -1937,7 +1937,10 @@ const cs=new THREE.Scene(),cc=new THREE.PerspectiveCamera(50,1,.1,400);
 const cHemi=new THREE.HemisphereLight(0x8aa0d0,0x222233,.5),cDir=new THREE.DirectionalLight(0xaabbff,.3);cDir.position.set(-20,40,20);cs.add(cHemi,cDir);
 const streetG=new THREE.Group(),heavenG=new THREE.Group();cs.add(streetG,heavenG);
 const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,230,1)');r.addColorStop(.3,'rgba(255,240,180,.5)');r.addColorStop(1,'rgba(255,240,180,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
-const hero=humanoid({body:'#3a5bd9',legs:'#2a3350',hair:'#2a1d12'});hero.userData.armLowM.color.set('#3a5bd9');
+const hero=humanoid({body:'#34323b',legs:'#292a34',hair:'#2a1d12',boot:'#24232a'});hero.userData.armLowM.color.set('#34323b');
+/* roupa casual: camiseta clara sob um casaco escuro, sem o antigo uniforme azul */
+const casualShirt=box(.235,.43,.035,PM('#e8e6df'),0,1.55,.205);hero.userData.up.add(casualShirt);
+const hoodieZip=box(.025,.57,.025,PM('#77727a'),0,1.55,.23);hero.userData.up.add(hoodieZip);
 const phone=box(.2,.34,.04,new THREE.MeshBasicMaterial({color:0x9fd0ff}),0,-.98,.1);hero.userData.elbR.add(phone);phone.position.set(0,-.52,.1);
 const phoneLight=new THREE.PointLight(0x7fb8ff,.9,6);phoneLight.position.set(0,-.9,.3);hero.userData.elbR.add(phoneLight);phoneLight.position.set(0,-.45,.3);
 const truck=new THREE.Group(),tl=[];
@@ -1970,7 +1973,7 @@ function buildEluna14(){
   const e=new THREE.Group(),gold=PM('#ffd36a',{emissive:0x7a5a10,shininess:120,specular:0xffffff}),white=PM('#fffaf0',{emissive:0x6a6048,shininess:50}),
     silk=new THREE.MeshBasicMaterial({color:0xe8f4ff,transparent:true,opacity:.82,side:THREE.DoubleSide}),
     lightM=new THREE.MeshBasicMaterial({color:0xfff6d8,transparent:true,opacity:.9,side:THREE.DoubleSide});
-  const body=humanoid({fem:true,body:'#fffaf0',legs:'#fffaf0',hair:'#cfe6ff',eye:'#3aa0ff',skin:'#ffe3d0',style:1,vary:false,robe:true,role:'Deusa'});
+  const body=humanoid({fem:true,body:'#ffffff',legs:'#ffffff',hair:'#85858f',eye:'#8b9bb8',skin:'#ffe3d0',boot:'#ffffff',style:1,vary:false,robe:true,role:'Deusa'});
   body.scale.setScalar(1.62);body.position.y=.55;e.add(body);
   try{const u=body.userData;if(u.armL&&u.armR){u.armL.rotation.set(-.35,0,-.5);u.armR.rotation.set(-.35,0,.5);u.elbL.rotation.x=-.5;u.elbR.rotation.x=-.5;}}catch(er){}
   /* vestido: saia em camadas com barra dourada */
@@ -1978,19 +1981,19 @@ function buildEluna14(){
   const skirt=new THREE.Mesh(new THREE.LatheGeometry(pts,28),white);skirt.position.y=.45;e.add(skirt);
   for(let l=0;l<3;l++){const p2=[];for(let i=0;i<=10;i++){const t=i/10;p2.push(new THREE.Vector2(.3+t*(1.7+l*.15)+Math.sin(t*7+l)*.07*t,2.4-t*(2.4+l*.18)));}
     const sk=new THREE.Mesh(new THREE.LatheGeometry(p2,28),silk);sk.position.y=.4-l*.06;sk.rotation.y=l*.6;e.add(sk);}
-  const hem=new THREE.Mesh(new THREE.TorusGeometry(1.58,.05,8,40),gold);hem.rotation.x=Math.PI/2;hem.position.y=.47;e.add(hem);
-  const bd=new THREE.Mesh(new THREE.CylinderGeometry(.46,.34,.55,16),gold);bd.position.y=3.2;e.add(bd);
+  const hem=new THREE.Mesh(new THREE.TorusGeometry(1.58,.035,8,40),white);hem.rotation.x=Math.PI/2;hem.position.y=.47;e.add(hem);
+  const bd=new THREE.Mesh(new THREE.CylinderGeometry(.46,.34,.55,16),white);bd.position.y=3.2;e.add(bd);
   e.add(sph(.1,new THREE.MeshBasicMaterial({color:0x7ad8ff}),0,3.35,.4));
   /* fitas de luz */
   [-1,1].forEach(s=>{for(let k=0;k<2;k++){const r=new THREE.Mesh(new THREE.PlaneGeometry(.35,3.2),lightM);r.position.set(s*(.55+k*.35),2.3,-.45-k*.15);r.rotation.set(.1,s*.35,s*(.25+k*.12));e.add(r);}});
   /* auréola e coroa de estrelas */
   const halo=new THREE.Mesh(new THREE.TorusGeometry(.72,.05,8,36),new THREE.MeshBasicMaterial({color:0xffe08a}));halo.position.set(0,5.55,-.25);halo.rotation.x=Math.PI/2.6;e.add(halo);
-  const halo2=new THREE.Mesh(new THREE.TorusGeometry(.95,.02,6,36),new THREE.MeshBasicMaterial({color:0xfff2b8,transparent:true,opacity:.7}));halo2.position.copy(halo.position);halo2.rotation.copy(halo.rotation);e.add(halo2);
+  const halo2=new THREE.Mesh(new THREE.TorusGeometry(.95,.02,6,36),new THREE.MeshBasicMaterial({color:0xe7e7ef,transparent:true,opacity:.7}));halo2.position.copy(halo.position);halo2.rotation.copy(halo.rotation);e.add(halo2);
   for(let i=0;i<9;i++){const a=i/9*6.283;e.add(sph(.05,new THREE.MeshBasicMaterial({color:0xffffff}),Math.cos(a)*.95,5.55+Math.sin(a)*.95*Math.sin(Math.PI/2.6)*0+0,-.25+Math.sin(a)*.95*.38));}
   for(let i=0;i<5;i++){const a=(i-2)*.38;horn(e,gold,Math.sin(a)*.5,5.35+Math.cos(a)*.05,.28+Math.cos(a)*.22,.04,.34+(i===2?.14:0),-.2,-a*.5);}
   e.add(sph(.07,new THREE.MeshBasicMaterial({color:0x7ad8ff}),0,5.25,.62));
   /* colar e brincos */
-  const nk=new THREE.Mesh(new THREE.TorusGeometry(.3,.025,6,20),gold);nk.position.set(0,3.78,.05);nk.rotation.x=Math.PI/2.1;e.add(nk);e.add(sph(.07,new THREE.MeshBasicMaterial({color:0x7ad8ff}),0,3.52,.3));
+  const nk=new THREE.Mesh(new THREE.TorusGeometry(.3,.02,6,20),white);nk.position.set(0,3.78,.05);nk.rotation.x=Math.PI/2.1;e.add(nk);e.add(sph(.07,new THREE.MeshBasicMaterial({color:0x7ad8ff}),0,3.52,.3));
   /* asas de penas em três camadas */
   e.userData.wings=[];
   [-1,1].forEach(s=>{const w=new THREE.Group();
@@ -2016,7 +2019,7 @@ const hv={};
   g.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xfff2b0,size:.18,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false})));
   const e=buildEluna14();hv.wings=e.userData.wings;
   e.position.set(0,1.2,-2);g.add(e);hv.eluna=e;
-  heroH=humanoid({body:'#3a5bd9',legs:'#2a3350',hair:'#2a1d12'});heroH.userData.armLowM.color.set('#3a5bd9');heroH.position.set(0,.45,3);heroH.rotation.set(-Math.PI/2,0,0);g.add(heroH);
+  heroH=humanoid({body:'#34323b',legs:'#292a34',hair:'#2a1d12',boot:'#24232a'});heroH.userData.armLowM.color.set('#34323b');heroH.userData.up.add(box(.235,.43,.035,PM('#e8e6df'),0,1.55,.205),box(.025,.57,.025,PM('#77727a'),0,1.55,.23));heroH.position.set(0,.45,3);heroH.rotation.set(-Math.PI/2,0,0);g.add(heroH);
   heavenG.visible=false;
 })();
 var heroH;
@@ -3956,6 +3959,12 @@ function rebuildHero(){
 /* acessórios extras para os moradores não ficarem iguais */
 function npcDetails(m,d){
   const u=m.userData;if(!u.up)return;let h=0;for(const c of d.n||'x')h=(h*33+c.charCodeAt(0))>>>0;
+  /* acabamento individual: olhos, golas e acessórios variam por NPC sem alterar colisões ou atributos */
+  const eyes=['#5b9bce','#6caa78','#9b7bd0','#b58a50','#4f9b9a','#bd7186'];u.eyeM.color.set(eyes[h%eyes.length]);u.eyeM2.color.copy(u.eyeM.color).lerp(new THREE.Color(1,1,1),.4);u.hairHiM.color.copy(u.hairM.color).lerp(new THREE.Color(1,1,1),.32);
+  const collar=PM(['#e8d8bd','#a9c4d8','#c7b4dc','#b7c99d'][h%4]),accent=PM(['#d8b66c','#91b9cf','#c18aa2','#8cb99a'][h%4]);
+  u.up.add(box(.31,.09,.27,collar,0,1.98-1.05,.02));
+  if((h%3)===0){u.up.add(box(.055,.38,.025,accent,-.17,1.68-1.05,.205),box(.055,.38,.025,accent,.17,1.68-1.05,.205));}
+  if((h%4)===1){u.up.add(sph(.045,accent,0,1.28-1.05,.235),sph(.025,PM('#fff0c8'),0,1.28-1.05,.27));}
   const Y=-1.05,cols=['#8a3a4a','#3a5a8a','#4a7a3a','#8a6a2a','#5a3a7a','#2a7a7a','#b85a2a'],c=PM(cols[h%7]),lt=PM(cols[(h>>>3)%7]),lea=PM('#5a3a22'),gold=PM('#e8c25a',{shininess:80,specular:0x886622});
   if(!d.ears&&!d.skin){const tone=TONES[(h>>>5)%6];u.skin.color.set(tone);}
   const v=(h>>>7)%5,ring=(mat,r,y,th)=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r,th||.035,8,24),mat);t.rotation.x=Math.PI/2;t.position.y=y+Y;t.scale.y=.75;u.up.add(t);};
