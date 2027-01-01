@@ -4668,6 +4668,29 @@ body{padding:0;margin:0}#app{min-height:0;height:100%;gap:0}#stage{border:0;bord
 #stage[data-edit="1"] .ui-sel{outline:3px solid var(--accent)!important}
 #editbar{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:6;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:min(300px,80%);background:var(--panel);border:2px solid var(--accent);border-radius:14px;padding:8px;font-size:12px;text-align:center}
 #editbar b{width:100%}
+ /* Tela cheia e alvos de toque maiores, respeitando as áreas seguras do celular */
+ #stage #tools{z-index:20;gap:6px;max-width:min(42vw,190px);padding:3px}
+ #stage #tools .tb{min-height:42px;min-width:76px;padding:8px 11px;font-size:12px;line-height:1.15;border-width:1px;box-shadow:0 3px 10px #0008;touch-action:manipulation}
+ #stage #tools #bFS{border-color:#f3d39a;background:linear-gradient(145deg,#57452d,#263653);color:#fff4d8;font-weight:800}
+ #stage #tools #bFS[aria-pressed="true"]{background:linear-gradient(145deg,#8a6236,#493b2b);border-color:#ffe0a0}
+ #stage #btns{z-index:12;bottom:max(14px,env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px))}
+ #stage #joy{z-index:12;bottom:max(14px,env(safe-area-inset-bottom,0px));left:max(14px,env(safe-area-inset-left,0px))}
+ #stage .rb{min-width:48px;min-height:48px;touch-action:manipulation}
+ #stage #bAct{min-width:76px;min-height:76px}
+ html:fullscreen,html:fullscreen body,html:fullscreen #app{width:100%;height:100%;min-height:0;overflow:hidden}
+ html:fullscreen #stage{width:100vw;height:100dvh;min-height:0;border:0;border-radius:0}
+ @media(max-width:600px) and (orientation:portrait){
+  #stage #tools{max-width:116px;right:max(5px,env(safe-area-inset-right,0px));top:max(5px,env(safe-area-inset-top,0px));gap:4px}
+  #stage #tools .tb{min-height:40px;min-width:88px;padding:7px 8px;font-size:11px}
+  #stage #btns{transform:scale(calc(var(--hs,1)*.76));transform-origin:bottom right;right:max(7px,env(safe-area-inset-right,0px));bottom:max(7px,env(safe-area-inset-bottom,0px))}
+  #stage #joy{transform:scale(.82);transform-origin:bottom left;left:max(7px,env(safe-area-inset-left,0px));bottom:max(7px,env(safe-area-inset-bottom,0px))}
+ }
+ @media(max-height:500px) and (orientation:landscape){
+  #stage #tools{max-width:calc(100% - 260px);gap:5px}
+  #stage #tools .tb{min-height:38px;padding:6px 9px}
+  #stage #btns{transform:scale(calc(var(--hs,1)*.72));transform-origin:bottom right}
+  #stage #joy{transform:scale(.78);transform-origin:bottom left}
+ }
 `}));
 /* cada orientação (em pé / deitado) guarda as próprias posições e tamanhos */
 const UI_NAMES={hud:'Barras de vida',mm:'Mapinha',joy:'Direcional',tools:'Menu superior',bAct:'Atacar',bSkill:'Giro',bRun:'Correr',bDash:'Dash',bSwap:'Trocar',bMount:'Montar',bTame:'Item de doma',bFly:'Voar',bPact:'Pacto',bMagic:'Magia',bSpell:'Feitiço'};
@@ -4710,6 +4733,36 @@ addEventListener('click',e=>{if(editHud&&uiHit(e.target)){e.preventDefault();e.s
 let relayT=0;const relayout=()=>{clearTimeout(relayT);relayT=setTimeout(()=>{resize();applyPos();},180);};
 addEventListener('resize',relayout);addEventListener('orientationchange',relayout);
 applyPos();
+
+/* Tela cheia manual, com fallback para navegadores sem Fullscreen API */
+const fsButton=el('button',{class:'tb',id:'bFS',type:'button',text:'⛶ Tela cheia','aria-label':'Ativar tela cheia','aria-pressed':'false',title:'Ativar ou sair da tela cheia'});
+$('#tools').append(fsButton);
+const fsActive=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function updateFSButton(){
+  const active=fsActive();
+  fsButton.textContent=active?'⤢ Sair da tela cheia':'⛶ Tela cheia';
+  fsButton.setAttribute('aria-label',active?'Sair da tela cheia':'Ativar tela cheia');
+  fsButton.setAttribute('aria-pressed',String(active));
+}
+async function toggleGameFullscreen(){
+  try{
+    if(fsActive()){
+      if(document.exitFullscreen)await document.exitFullscreen();
+      else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+      return;
+    }
+    const root=document.documentElement;
+    if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
+    else if(root.webkitRequestFullscreen)root.webkitRequestFullscreen();
+    else{toast('Tela cheia não é compatível com este navegador. Use “Adicionar à tela inicial” para abrir como app.');return;}
+  }catch(err){
+    toast('O navegador bloqueou a tela cheia. Toque novamente no botão para tentar.');
+  }finally{updateFSButton();setTimeout(updateFSButton,250);}
+}
+fsButton.addEventListener('click',toggleGameFullscreen);
+document.addEventListener('fullscreenchange',updateFSButton);
+document.addEventListener('webkitfullscreenchange',updateFSButton);
+updateFSButton();
 
 /* =================== cada giro no seu reino =================== */
 NP.roda={n:'Oráculo Merlo',role:'Casa do Destino',col:'#7a4ab8',hair:'#e8e8f8',robe:true,kind:'roda'};
