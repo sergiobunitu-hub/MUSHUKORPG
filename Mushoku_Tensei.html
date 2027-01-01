@@ -546,14 +546,15 @@ const pivot=(x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);return g;}
 const waterG=new THREE.PlaneGeometry(900,900);waterG.rotateX(-Math.PI/2);
 const water=new THREE.Mesh(waterG,M('#2f78c4',{transparent:true,opacity:.82}));water.frustumCulled=false;scene.add(water);
 
-const LBL=new Map();
+const LBL=new Map(),LABEL_SPRITES=new Set(),_labelWorldPos=new THREE.Vector3();
+function updateNearbyLabels(){for(const sp of LABEL_SPRITES){if(!sp.parent)continue;sp.getWorldPosition(_labelWorldPos);sp.visible=Math.hypot(_labelWorldPos.x-P.x,_labelWorldPos.z-P.z)<=32;}}
 function labelSprite(txt,col,w,font){
   const key=txt+'|'+col+'|'+font;let tex=LBL.get(key);
   if(!tex){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');
     g.font=font||'600 28px Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=6;g.strokeStyle='#000';g.strokeText(txt,128,34);g.fillStyle=col||'#fff';g.fillText(txt,128,34);
     tex=new THREE.CanvasTexture(c);LBL.set(key,tex);}
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
-  s.scale.set(w||4,(w||4)/4,1);s.renderOrder=10;return s;
+  s.scale.set(w||4,(w||4)/4,1);s.renderOrder=10;s.visible=false;LABEL_SPRITES.add(s);return s;
 }
 const shadowGeo=(()=>{const g=new THREE.CircleGeometry(1,14);g.rotateX(-Math.PI/2);return g;})();
 function blob(r){const m=new THREE.Mesh(shadowGeo,new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.35,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.scale.set(r,1,r);m.position.y=.06;return m;}
@@ -567,7 +568,7 @@ const FACES=['Nenhuma','Cicatriz','Sardas','Pintura de guerra','Selo mágico','B
 const EXTRAS=['Nenhum','Orelhas de elfo','Orelhas de gato','Chifres de demônio','Auréola','Óculos','Bandana','Asas','Cauda de raposa'];
 function buildHair(u,style){
   const g=u.hairG;for(let i=g.children.length-1;i>=0;i--)g.remove(g.children[i]);const m=u.hairM;if(style===3)return;
-  if(style!==0){const cap=new THREE.Mesh(HCAP,m);cap.position.set(0,.04,-.015);cap.rotation.x=-.42;g.add(cap);}
+  const cap=new THREE.Mesh(HCAP,m);cap.position.set(0,.04,-.015);cap.rotation.x=-.42;g.add(cap);
   const tuft=(x,y,z,r,l,rx,rz)=>{const c=new THREE.Mesh(coneAG(r,l,8),m);c.position.set(x,y,z);c.rotation.x=rx||0;c.rotation.z=rz||0;g.add(c);return c;};
   const hi=u.hairHiM||m,hl=(x,y,z,r,l,rx,rz)=>{const c=new THREE.Mesh(coneAG(r,l,6),hi);c.position.set(x,y,z);c.rotation.x=rx||0;c.rotation.z=rz||0;c.scale.z=.5;g.add(c);return c;};
   if(style!==7&&style!==0){[-1,1].forEach(i=>hl(i*.13+.02,.285,.335,.04,.25,Math.PI-.32,i*.16));hl(0,.36,.12,.05,.3,Math.PI-1.1,0);}
@@ -2105,7 +2106,7 @@ function heavenUpdate(dt){
 }
 
 /* ---------- gameplay ---------- */
-function applyCasualBase(m){m.userData.armLowM.color.set('#34323b');m.userData.up.add(box(.235,.43,.035,PM('#e8e6df'),0,1.55,.205),box(.025,.57,.025,PM('#77727a'),0,1.55,.23));}
+function applyCasualBase(m){m.userData.armLowM.color.set('#34323b');m.userData.up.add(box(.235,.43,.035,PM('#e8e6df'),0,1.55,.205),box(.025,.57,.025,PM('#77727a'),0,1.55,.23));const shorts=new THREE.Mesh(new THREE.CylinderGeometry(.235,.22,.27,18),PM('#39465b'));shorts.position.set(0,.015,0);m.userData.up.add(shorts);}
 P.mesh=humanoid({body:'#34323b',legs:'#292a34',hair:'#2a1d12',boot:'#24232a',noBelt:true});applyCasualBase(P.mesh);shade(P.mesh,true,false);scene.add(P.mesh);
 let enemies=[],floats=[],crew=[],tracers=[],shake=0,spawnT=0,saveT=0,eid=0;
 const cam={yaw:0,pitch:.5,dist:9},keys={};let jx=0,jy=0,actHeld=false;
@@ -2928,7 +2929,7 @@ function frame(now){
   safe(()=>typeDlg(dt));
   if(mode==='play'||mode==='title'){
     safe(()=>{if(!DG.on){streamChunks(P.x,P.z,2);atmos(dayRef.t);}});
-    safe(()=>animate(gt,dt));safe(()=>updCam(dt,gt));safe(()=>wxUpdate(dt));safe(()=>shadowFollow());
+    safe(()=>animate(gt,dt));if(mode==='play')safe(updateNearbyLabels);safe(()=>updCam(dt,gt));safe(()=>wxUpdate(dt));safe(()=>shadowFollow());
     if(mode==='title')P.mesh.visible=false;
     if(mode==='play')safe(()=>{updOthers(dt,gt);presT-=dt;if(presT<=0){presT=.15;sendPresence();}});
   }
