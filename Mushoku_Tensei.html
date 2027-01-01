@@ -1970,9 +1970,9 @@ let rain,rainPos;
 /* Etapa 15: Eluna, a deusa — modelo novo: corpo humano estilizado, vestido em ondas, asas de penas em camadas, auréola, coroa e aura */
 function buildEluna14(){
   const addSprite=(col,size,op)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:op===undefined?1:op,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(size,size,1);return s;};
-  const e=new THREE.Group(),gold=PM('#ffd36a',{emissive:0x7a5a10,shininess:120,specular:0xffffff}),white=PM('#fffaf0',{emissive:0x6a6048,shininess:50}),
-    silk=new THREE.MeshBasicMaterial({color:0xe8f4ff,transparent:true,opacity:.82,side:THREE.DoubleSide}),
-    lightM=new THREE.MeshBasicMaterial({color:0xfff6d8,transparent:true,opacity:.9,side:THREE.DoubleSide});
+  const e=new THREE.Group(),gold=PM('#f0f0f5',{emissive:0x33333a,shininess:90,specular:0xffffff}),white=PM('#ffffff',{emissive:0x55555f,shininess:50}),
+    silk=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.88,side:THREE.DoubleSide}),
+    lightM=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,side:THREE.DoubleSide});
   const body=humanoid({fem:true,body:'#ffffff',legs:'#ffffff',hair:'#85858f',eye:'#8b9bb8',skin:'#ffe3d0',boot:'#ffffff',style:1,vary:false,robe:true,role:'Deusa'});
   body.scale.setScalar(1.62);body.position.y=.55;e.add(body);
   try{const u=body.userData;if(u.armL&&u.armR){u.armL.rotation.set(-.35,0,-.5);u.armR.rotation.set(-.35,0,.5);u.elbL.rotation.x=-.5;u.elbR.rotation.x=-.5;}}catch(er){}
@@ -2099,7 +2099,8 @@ function heavenUpdate(dt){
 }
 
 /* ---------- gameplay ---------- */
-P.mesh=humanoid({body:'#b9a98c',legs:'#6b6b5c'});shade(P.mesh,true,false);scene.add(P.mesh);
+function applyCasualBase(m){m.userData.armLowM.color.set('#34323b');m.userData.up.add(box(.235,.43,.035,PM('#e8e6df'),0,1.55,.205),box(.025,.57,.025,PM('#77727a'),0,1.55,.23));}
+P.mesh=humanoid({body:'#34323b',legs:'#292a34',hair:'#2a1d12',boot:'#24232a'});applyCasualBase(P.mesh);shade(P.mesh,true,false);scene.add(P.mesh);
 let enemies=[],floats=[],crew=[],tracers=[],shake=0,spawnT=0,saveT=0,eid=0;
 const cam={yaw:0,pitch:.5,dist:9},keys={};let jx=0,jy=0,actHeld=false;
 const fxBox=$('#fx');
@@ -3953,7 +3954,7 @@ function renderFrame(sc,cm){
 /* =================== personagens: modelos femininos e nomes menores =================== */
 function isFem(d){if(d.fem!==undefined)return !!d.fem;return ['Lúmina','Dona Berta','Mirela','Irmã Solene','Clara','Sra. Odete','Lúcia','Tia Nena','Dona Íris','Dalila','Ísis','Marta','Lina','Dona Zefa','Nara','Lia','Dona Hilda','Mel','Bia','Vera','Duda','Selene','Maya','Ragna','Nina','Ilyra','Rainha Aelwen','Lirael','Nimue','Sylwen','Capitã Vela','Elowen','Lyra'].indexOf(String(d.n||'').split(',')[0])>=0;}
 function rebuildHero(){
-  const old=P.mesh,m=humanoid({body:'#b9a98c',legs:'#6b6b5c',fem:!!P.look.fem,style:P.look.style});
+  const old=P.mesh,m=humanoid({body:'#34323b',legs:'#292a34',hair:'#2a1d12',boot:'#24232a',fem:!!P.look.fem,style:P.look.style});applyCasualBase(m);
   shade(m,true,false);m.position.copy(old.position);m.rotation.y=old.rotation.y;m.visible=old.visible;dropMesh(old);scene.add(m);P.mesh=m;m.userData.eq=P.eq;setOutfit(m,P.eq);
 }
 /* acessórios extras para os moradores não ficarem iguais */
