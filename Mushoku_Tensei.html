@@ -762,7 +762,7 @@ const CLSL=[
   {id:'cacador',n:'Caçador',r:'r',d:'Segue rastros e prepara armadilhas.',m:{a:{agi:4,sor:3,for:1},crit:.04},sk:{k:'burst',n:'Armadilha Explosiva'}},
   {id:'druida',n:'Druida',r:'r',d:'A natureza responde ao seu chamado.',m:{a:{int:4,vit:3,sor:1},hp:10},sk:{k:'heal',n:'Raiz Curativa'}},
   {id:'pirata',n:'Pirata',r:'r',d:'Sabre, pólvora e muito grogue.',m:{a:{for:3,sor:4,agi:2},gold:.2},sk:{k:'spin',n:'Corte do Capitão'}},
-  {id:'ninja',n:'Ninja',r:'e',d:'Silêncio, velocidade e vmatatabio.',m:{a:{agi:9,for:2,sor:3},crit:.1},sk:{k:'spin',n:'Chuva de Shurikens'}},
+  {id:'ninja',n:'Ninja',r:'e',d:'Silêncio, velocidade e veneno.',m:{a:{agi:9,for:2,sor:3},crit:.1},sk:{k:'spin',n:'Chuva de Shurikens'}},
   {id:'elementalista',n:'Elementalista',r:'e',d:'Fogo, gelo, raio e terra à sua ordem.',m:{a:{int:9,agi:2,sor:2},skill:.3},sk:{k:'burst',n:'Fúria Elemental'}},
   {id:'cavaleiro_negro',n:'Cavaleiro Negro',r:'e',d:'Jurou lealdade às trevas.',m:{a:{for:7,vit:5,int:2},hp:25,atk:.08,def:2},sk:{k:'burst',n:'Corte Sombrio'}},
   {id:'valquiria',n:'Valquíria',r:'l',d:'Guerreira alada dos salões celestes.',m:{a:{for:9,agi:6,vit:6,int:3},hp:50,atk:.12},sk:{k:'spin',n:'Voo da Valquíria'}},
@@ -4872,7 +4872,7 @@ const SKD={
  n1:{n:'Onda Sombria',ic:'🌑',mp:10,cd:5,d:'Onda de trevas: dano que cresce com Inteligência e rouba vida.',fn(L){const r=6.5+.3*L;P.spin=.3;shake=.2;fxRing(P.x,P.z,r,0xb36bff,.5);let tot=0;for(const e of foes(P.x,P.z,r)){const dmg=Math.round(spow(L)*1.2);hitE(e,dmg,false);tot+=dmg;}if(tot){const v=Math.round(Math.min(D.maxhp*.2,tot*.12));P.hp=Math.min(D.maxhp,P.hp+v);float(P.x,heightAt(P.x,P.z)+3.2,P.z,'+'+v+' PV','#c89aff');}}},
  n2:{n:'Invocar Esqueletos',ic:'💀',mp:26,cd:18,d:'Convoca esqueletos aliados. Quanto mais Inteligência, mais esqueletos e mais fortes.',fn(L){const n=Math.min(6,1+Math.floor(L/2)+Math.floor(D.A.int/25)),dur=14+2*L+D.A.int*.15;fxRing(P.x,P.z,4,0x7fffd0,.6);summonSkel(n,dur,spow(L)*.38);float(P.x,heightAt(P.x,P.z)+3.2,P.z,n+' esqueleto(s)','#7fffd0');}},
  n3:{n:'Drenar Vida',ic:'🩸',mp:18,cd:9,d:'Suga a vida do alvo para si. A cura cresce com a Inteligência.',fn(L){const t=faceNear(15);if(!t){toast('Nenhum inimigo ao alcance.');SKC.n3=0;P.mp+=18;return;}const dmg=Math.round(spow(L)*2);hitE(t,dmg,false);skBeam(t.x,t.z,P.x,P.z,0xff4a6a,14);const v=Math.round(dmg*(.4+Math.min(.4,D.A.int*.004)));P.hp=Math.min(D.maxhp,P.hp+v);float(P.x,heightAt(P.x,P.z)+3.2,P.z,'+'+v+' PV','#ff7a9a');}},
- n4:{n:'Nuvem de Peste',ic:'☣',mp:32,cd:20,d:'Nuvem vmatatabiosa que corrói tudo na área por 6 segundos.',fn(L){const t=faceNear(18),x=t?t.x:P.x+Math.sin(P.fa)*8,z=t?t.z:P.z+Math.cos(P.fa)*8;fxRing(x,z,7.5,0x8aff5a,.7);zone({kind:'dot',x,z,r:6.5,d:6,iv:.5,dmg:spow(L)*.3,col:0x8aff5a});}}
+ n4:{n:'Nuvem de Peste',ic:'☣',mp:32,cd:20,d:'Nuvem venenosa que corrói tudo na área por 6 segundos.',fn(L){const t=faceNear(18),x=t?t.x:P.x+Math.sin(P.fa)*8,z=t?t.z:P.z+Math.cos(P.fa)*8;fxRing(x,z,7.5,0x8aff5a,.7);zone({kind:'dot',x,z,r:6.5,d:6,iv:.5,dmg:spow(L)*.3,col:0x8aff5a});}}
 };
 function skillCdMul(){return 1-Math.min(.3,D.A.int*.003);}
 skill=function(){
@@ -6798,7 +6798,7 @@ const SPEC_RAW={
  cacador:['rastreador|Rastreador|Nunca perde a trilha.|agi:4,ms:.06,hp:30|-|bolt,Flecha Rastreadora,🎯,0xc8e090,point,wind,Achei!','franco_atirador|Franco-atirador|Um tiro à distância.|crit:.08,rng:.15|exec|line,Tiro Distante,🔭,0xfff0a0,point,wind,Fim.'],
  druida:['guardiao_bosque|Guardião do Bosque|Casca de carvalho.|def:4,hp:50,res:.04|-|shield,Casca de Carvalho,🌳,0x9be8a0,raise,nature,Resistir!','mutaforma|Mutaforma|Garras e presas.|for:4,atk:.1,ls:.03|-|cone,Garras da Fera,🐾,0xd0a070,slash,blood,Grrr!'],
  pirata:['capitao|Capitão|Comanda e saqueia.|sor:4,gold:.3|-|buff,Ordem do Capitão,⚓,0xffd166,raise,blood,Remem!','corsario|Corsário|Lâmina e fúria no mar.|agi:4,crit:.06|opp|twin,Dança do Sabre,⚔,0xcfd8ff,flurry,blade,Ha!'],
- ninja:['shinobi|Shinobi|Silêncio e velocidade.|agi:5,crit:.08,ms:.06|opp|blink,Passo Fantasma,🌑,0x8a5aff,dash,shadow,Sumi!','mestre_vmatatabios|Mestre de Vmatatabios|Toxinas letais.|atk:.1,sor:4|-|poison,Névoa Tóxica,☠,0x8aff5a,cast,nature,Respire!'],
+ ninja:['shinobi|Shinobi|Silêncio e velocidade.|agi:5,crit:.08,ms:.06|opp|blink,Passo Fantasma,🌑,0x8a5aff,dash,shadow,Sumi!','mestre_vmatatabios|Mestre de Venenos|Toxinas letais.|atk:.1,sor:4|-|poison,Névoa Tóxica,☠,0x8aff5a,cast,nature,Respire!'],
  elementalista:['piromante|Piromante|Chamas vivas.|int:5,atk:.1,stp:.12|-|cone,Labareda,🔥,0xff7a2a,cast,fire,Queimem!','criomante|Criomante|Gelo eterno.|int:4,def:3,res:.05|-|stun,Congelar,❄,0x9fe8ff,slam,ice,Congelem!'],
  cavaleiro_negro:['carrasco|Carrasco|Executa os fracos.|atk:.12,crit:.05|exec|execute,Machado do Carrasco,🪓,0xff4a6a,chop,blood,Cabeça!','juramentado|Juramentado|Pacto com a escuridão.|hp:60,ls:.04|-|ring,Aura Maldita,🌑,0x8a5aff,slam,shadow,Sombra!'],
  valquiria:['escolhida|Escolhida de Odin|Bênção dos deuses.|for:4,atk:.1,hp:40|-|smite,Raio de Odin,⚡,0xffe080,raise,bolt,Odin!','guardia_celeste|Guardiã Celeste|Protege os caídos.|res:.06,rg:2,hp:50|-|wave,Pouso Sagrado,🪽,0xfff0c0,raise,holy,Resistam!'],
@@ -8468,7 +8468,7 @@ function ghostMake(f,s){
   const T=ET[s[1]];if(!T||MON.g.size>=40)return null;const o=outPos();if(Math.hypot(s[2]-o.x,s[3]-o.z)>130)return null;
   spawnEnemy(s[2],s[3],s[1],biomeAt(s[2],s[3]),s[7]);const e=enemies[enemies.length-1];
   e.ghost=true;e.own=f;e.oid=s[0];e.gk=f+':'+s[0];e.tx=s[2];e.tz=s[3];e.tr=s[6];e.ry=s[6];e.hp=s[4];e.mhp=s[5];e.forest=!!s[10];e.seen=performance.now();
-  const st=s[9];if(st==='shukaku'||st==='kurama'||st==='matatabi'){e.bx={site:st,name:st==='shukaku'?'Shukaku, Rei do Deserto':st==='matatabi'?'En\'en, a Fera das Duas Chamas':'Kurama, Calamidade das Nove Caudas',slam:99,sum:99,tele:0,enr:true,mul:1};e.cob=st;toast((st==='shukaku'?'Shukaku':st==='matatabi'?'En\'en':'Kurama')+' desperto! Cause ao menos 5% do dano total para receber recompensas.');}else if(st&&SITE_BY[st])e.bx={site:st,name:(SITE_BY[st].boss||[0,'Guardião'])[1],slam:99,sum:99,tele:0,enr:true,mul:1};
+  const st=s[9];if(st==='shukaku'||st==='kurama'||st==='matatabi'){e.bx={site:st,name:st==='shukaku'?'Shukaku, Rei do Deserto':st==='matatabi'?'Matatabi, a Fera das Duas Chamas':'Kurama, Calamidade das Nove Caudas',slam:99,sum:99,tele:0,enr:true,mul:1};e.cob=st;toast((st==='shukaku'?'Shukaku':st==='matatabi'?'Matatabi':'Kurama')+' desperto! Cause ao menos 5% do dano total para receber recompensas.');}else if(st&&SITE_BY[st])e.bx={site:st,name:(SITE_BY[st].boss||[0,'Guardião'])[1],slam:99,sum:99,tele:0,enr:true,mul:1};
   MON.g.set(e.gk,e);return e;
 }
 function netGhostHit(e,dmg,dx,dz,crit){
@@ -10804,14 +10804,14 @@ const kcR=kcS;
 /* =================== Etapa 25: Matatabi, a Fera das Duas Chamas, e o Vale das Brasas Azuis =================== */
 const ENV=enPos();
 const enS=()=>{const s=elvS();s.enx=+s.enx||0;s.enr=+s.enr||0;s.kk=s.kk|0;s.ens=s.ens|0;return s;};
-NI9('nucleo_azul','Núcleo de Chama Azul','mat',0,50,'l',{col:'#3a8aff',d:'Brasa azul do coração de En\'en. Usado pelo Mestre Selador para evoluir o Manto Azul.'});
-NI9('manto_matatabi','Manto Azul de En\'en','acc',0,50,'l',{col:'#3a8aff',d:'Chakra azul da Fera das Duas Chamas (1,5% de chance). Ative pelo botão Manto Azul. Evolui matando monstros: V1, V2 (80 XP) e Forma Completa (300 XP).'});
+NI9('nucleo_azul','Núcleo de Chama Azul','mat',0,50,'l',{col:'#3a8aff',d:'Brasa azul do coração de Matatabi. Usado pelo Mestre Selador para evoluir o Manto Azul.'});
+NI9('manto_matatabi','Manto Azul de Matatabi','acc',0,50,'l',{col:'#3a8aff',d:'Chakra azul da Fera das Duas Chamas (1,5% de chance). Ative pelo botão Manto Azul. Evolui matando monstros: V1, V2 (80 XP) e Forma Completa (300 XP).'});
 NI9('garras_azuis','Garras de Chama Azul','weapon',24000,50,'e',{atk:95,wt:'dagger',spd:1.4,a:{agi:16},fx:{cr:.12},col:'#3a8aff',d:'Lâminas gêmeas envoltas em fogo azul. +12% de crítico.'});
 NI9('veste_brasa','Veste das Brasas Azuis','body',14000,48,'e',{def:44,hp:160,a:{agi:10,vit:8},col:'#1a3a7a',d:'Tecido que nunca esfria.'});
 NI9('colar_duas_chamas','Colar das Duas Chamas','neck',9000,48,'e',{def:8,a:{int:14,agi:8},col:'#9ad8ff',d:'Dois rubis azuis gêmeos.'});
 SHOPS.en={n:'Brasas de Aoen',greet:'Fogo azul não esquenta; ele decide quem merece calor.',stock:['selo_conter','garras_azuis','veste_brasa','colar_duas_chamas','pocao_g','pocao_m','erva']};
 REG.push(['enn',ENV.x,ENV.z,190]);REGN.enn='Vale das Brasas Azuis (Aoen)';REGC.enn=[ENV.x,ENV.z];BGC.enn=['#2a4a8a','#0a1226'];
-PLACES.push({id:'aoen',n:'Vale das Brasas Azuis (En\'en)',x:ENV.x,z:ENV.z,col:'#5aa8ff'});
+PLACES.push({id:'aoen',n:'Vale das Brasas Azuis (Matatabi)',x:ENV.x,z:ENV.z,col:'#5aa8ff'});
 const enG=new THREE.Group();scene.add(enG);
 const EB={e:null,door:null,arena:{x:ENV.x,z:ENV.z-100},pil:[],fire:[],fT:5,dT:7,tT:11,rT:22,pT:8,reg:0,regB:0,inf:0,infB:0,infL:0,sealT:0,said:0,dash:null,pulse:0,fx:[]};
 {const B=new Batch(),G=new Batch(),kY=ENV.y,cx=ENV.x,cz=ENV.z,cy=(rt,rb,h,x,y,z,c,sg)=>B.add(cgeo(rt,rb,h,sg||10),x,y,z,1,1,1,0,c);
@@ -10835,7 +10835,7 @@ const EB={e:null,door:null,arena:{x:ENV.x,z:ENV.z-100},pil:[],fire:[],fT:5,dT:7,
  EB.door={en15:true,id:'altar_matatabi',n:'Altar das Duas Chamas',x:ax,z:az+6,t:2};
  const m=B.mesh(matB);m.castShadow=m.receiveShadow=true;enG.add(m,G.mesh(matG));
  const lb=labelSprite('AOEN · Vale das Brasas Azuis','#9ad8ff',22,'700 24px Inter,sans-serif');lb.position.set(cx,kY+15,cz);enG.add(lb);
- const lb2=labelSprite('ALTAR DAS DUAS CHAMAS · En\'en','#9ad8ff',12,'700 24px Inter,sans-serif');lb2.position.set(ax,kY+15,az);enG.add(lb2);}
+ const lb2=labelSprite('ALTAR DAS DUAS CHAMAS · Matatabi','#9ad8ff',12,'700 24px Inter,sans-serif');lb2.position.set(ax,kY+15,az);enG.add(lb2);}
 NP.enchief={n:'Anciã Sayo',role:'Guardiã de Aoen',col:'#1a3a7a',hair:'#dfe8ff',fem:true,robe:true,kind:'enchief'};
 NP.enshop={n:'Kaito, o Ferreiro',role:'Brasas de Aoen',col:'#2a3a5a',hair:'#1a1a2a',kind:'enshop',shop:'en'};
 {const mk=(def,x,z)=>{const n=makeNpc(Object.assign({kind:'cit',lines:['...']},def),ENV.x+x,ENV.z+z,0);n.fixed=true;n.reg='enn';return n;};
@@ -10865,27 +10865,27 @@ function buildEnen(){
  const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0x3a8aff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.38}));gl.scale.set(20,20,1);gl.position.y=4;g.add(gl);
  g.userData.tails=tails;g.userData.mats=[fur,dark,patch];g.userData.gl=gl;g.userData.tailRoot=null;return g;}
 {const _m=makeEnemyModel;makeEnemyModel=function(t,bm){if(t==='matatabi')return buildEnen();return _m.apply(this,arguments);};}
-ET.matatabi=Object.assign({},ET.golem,{n:'En\'en, a Fera das Duas Chamas',hp:5600,atk:48,xp:0,g:[0,0],r:2.6,dr:[]});
+ET.matatabi=Object.assign({},ET.golem,{n:'Matatabi, a Fera das Duas Chamas',hp:5600,atk:48,xp:0,g:[0,0],r:2.6,dr:[]});
 BOSSES.add('matatabi');
 /* a oferenda e as exigências do altar */
 function enReq(){const s=enS(),okL=P.lvl>=50,okK=ninS().sk>=1,okO=(P.inv.nucleo_areia|0)>=2,m=v=>v?'✔ ':'✘ ',wait=s.enx-Date.now();
  return{ok:okL&&okK&&okO&&wait<=0,wait,lines:[m(okL)+'Nível 50 ou mais (você: '+P.lvl+')',m(okK)+'Ter derrotado Shukaku ao menos uma vez (ela é mais forte que ele, mas menos que Kurama)',m(okO)+'Oferenda: 2 Núcleos de Areia']};}
 function enSummon(){const a=EB.arena,s=enS();takeItem('nucleo_areia',2);const sc=3.3,x=a.x,z=a.z+16;spawnEnemy(x,z,'matatabi','grass',sc);const e=enemies[enemies.length-1];if(!e)return;
- e.keep=true;e.en=1;e.hx=x;e.hz=z;e.hp=e.mhp=Math.round(ET.matatabi.hp*4*1.6*(.7+P.lvl/60));e._hp=e.hp;e.bx={site:'matatabi',name:'En\'en, a Fera das Duas Chamas',slam:7,sum:99,enr:false,tele:0,mul:3};
+ e.keep=true;e.en=1;e.hx=x;e.hz=z;e.hp=e.mhp=Math.round(ET.matatabi.hp*4*1.6*(.7+P.lvl/60));e._hp=e.hp;e.bx={site:'matatabi',name:'Matatabi, a Fera das Duas Chamas',slam:7,sum:99,enr:false,tele:0,mul:3};
  Object.assign(EB,{e,fT:5,dT:7,tT:11,rT:22,pT:8,reg:0,regB:0,inf:0,infB:0,infL:0,sealT:0,said:0,dash:null,pulse:0,fire:[],fx:[]});
- supremeFx(0x3a8aff,true,'EN\'EN DESPERTOU');float(x,heightAt(x,z)+24,z,'DOIS RABOS SÃO TUDO DE QUE PRECISO PARA TRANSFORMAR SEU MUNDO EM CINZAS. NÃO ME FAÇA REPETIR, HUMANO.','#9ad8ff');toast('En\'en: "Dois rabos são tudo de que preciso para transformar seu mundo em cinzas. Não me faça repetir, humano."');shake=Math.max(shake,1);}
+ supremeFx(0x3a8aff,true,'EN\'EN DESPERTOU');float(x,heightAt(x,z)+24,z,'DOIS RABOS SÃO TUDO DE QUE PRECISO PARA TRANSFORMAR SEU MUNDO EM CINZAS. NÃO ME FAÇA REPETIR, HUMANO.','#9ad8ff');toast('Matatabi: "Dois rabos são tudo de que preciso para transformar seu mundo em cinzas. Não me faça repetir, humano."');shake=Math.max(shake,1);}
 function enDespawn(why){const e=EB.e;if(!e)return;EB.e=null;EB.fire.forEach(f=>scene.remove(f.m));EB.fire=[];EB.fx.forEach(o=>scene.remove(o));EB.fx=[];if(!e.dead){dropMesh(e.mesh);enemies=enemies.filter(q=>q!==e);addItem('nucleo_areia',2);toast(why+' As oferendas retornam.');}}
 {const _dt=doorTalk;doorTalk=function(d){
  if(d&&d.en15){const r=enReq();
-  if(SRV.mode!=='solo'&&!(NET&&NET.on))return say('Altar das Duas Chamas',['Conecte-se ao servidor para enfrentar En\'en com amigos.'],null,null,true);
+  if(SRV.mode!=='solo'&&!(NET&&NET.on))return say('Altar das Duas Chamas',['Conecte-se ao servidor para enfrentar Matatabi com amigos.'],null,null,true);
   if(EB.e&&!EB.e.dead)return say('Altar das Duas Chamas',['Ela já despertou. Cuidado com as chamas azuis!'],null,null,true);
   if(r.wait>0)return say('Altar das Duas Chamas',['As brasas ainda esfriam.','Volte em '+Math.ceil(r.wait/60000)+' min.'],null,null,true);
-  return say('Altar das Duas Chamas',['Um felino de pedra com os olhos acesos de azul. Dizem que En\'en observa os humanos antes de decidir se merecem sua atenção.','Para despertá-la:'].concat(r.lines,['Ela é elegante e provocadora: quando perde a concentração (dano pesado durante o Inferno Azul), fica vulnerável. Selos de Contenção também a detêm. Cada aliado precisa causar 5% do dano total.']),r.ok?[{label:'Fazer a oferenda e despertar En\'en',fn:()=>enSummon()},{label:'Ainda não'}]:[{label:'Entendi'}],null,true);}
+  return say('Altar das Duas Chamas',['Um felino de pedra com os olhos acesos de azul. Dizem que Matatabi observa os humanos antes de decidir se merecem sua atenção.','Para despertá-la:'].concat(r.lines,['Ela é elegante e provocadora: quando perde a concentração (dano pesado durante o Inferno Azul), fica vulnerável. Selos de Contenção também a detêm. Cada aliado precisa causar 5% do dano total.']),r.ok?[{label:'Fazer a oferenda e despertar Matatabi',fn:()=>enSummon()},{label:'Ainda não'}]:[{label:'Entendi'}],null,true);}
  return _dt.apply(this,arguments);};}
 {const _nt=nearTarget;nearTarget=function(){const b=_nt();if(!DG.on&&!INT.on&&mode==='play'&&!ABY.on&&(!b||b.k==='door')&&Math.hypot(EB.door.x-P.x,EB.door.z-P.z)<9)return{k:'door',o:EB.door};return b;};}
 {const _t=talk;talk=function(n){const k=n&&n.kind;if(k!=='enchief'&&k!=='enshop')return _t(n);n.ry=Math.atan2(P.x-n.x,P.z-n.z);const nm=n.n+' · '+n.role;
  if(k==='enshop')return say(nm,[SHOPS.en.greet],[{label:'Ver mercadorias',fn:()=>openShop('en')},{label:'Sair'}]);
- const r=enReq();return say(nm,['Bem-vindo a Aoen. Aqui é sempre quente, e é por causa dela.','En\'en, a Fera das Duas Chamas, dorme sob o altar ao norte. Não é uma deusa gentil; é orgulhosa, sarcástica e adora brincar com quem desperta.','Requisitos para desafiá-la:'].concat(r.lines,['Ela considera Kurama barulhento e tem uma rivalidade divertida com Shukaku. Nunca a chame de bichinho.']),[{label:'Ouvir a lenda das Bestas',fn:()=>loreMenu(nm)},{label:'Sair'}]);};}
+ const r=enReq();return say(nm,['Bem-vindo a Aoen. Aqui é sempre quente, e é por causa dela.','Matatabi, a Fera das Duas Chamas, dorme sob o altar ao norte. Não é uma deusa gentil; é orgulhosa, sarcástica e adora brincar com quem desperta.','Requisitos para desafiá-la:'].concat(r.lines,['Ela considera Kurama barulhento e tem uma rivalidade divertida com Shukaku. Nunca a chame de bichinho.']),[{label:'Ouvir a lenda das Bestas',fn:()=>loreMenu(nm)},{label:'Sair'}]);};}
 /* IA do chefe */
 {const _um=updMagic;updMagic=function(dt){_um(dt);if(mode!=='play')return;const time=performance.now()/1000;
  enG.visible=Math.hypot(P.x-ENV.x,P.z-ENV.z)<340;
@@ -10898,13 +10898,13 @@ function enDespawn(why){const e=EB.e;if(!e)return;EB.e=null;EB.fire.forEach(f=>s
  const hit=(x,z,r,d)=>{bfxSend(x,z,r,d);if(Math.hypot(P.x-x,P.z-z)<r){BFXO={skip:1};ATKR=e;hurtPlayer(d);ATKR=null;BFXO=null;}};
  const loss=Math.max(0,e._hp-e.hp);
  /* Inferno Azul: concentração */
- if(EB.inf>0){EB.infL+=loss;if(EB.infL>=e.mhp*.03){EB.inf=0;e.sealT=4;EB.fx.forEach(o=>scene.remove(o));EB.fx=[];float(ex,ey+22,ez,'EN\'EN PERDEU A CONCENTRAÇÃO!','#ffe08a');toast('En\'en: "Como ousa me provocar?!" (ela ficou vulnerável)');}}
+ if(EB.inf>0){EB.infL+=loss;if(EB.infL>=e.mhp*.03){EB.inf=0;e.sealT=4;EB.fx.forEach(o=>scene.remove(o));EB.fx=[];float(ex,ey+22,ez,'EN\'EN PERDEU A CONCENTRAÇÃO!','#ffe08a');toast('Matatabi: "Como ousa me provocar?!" (ela ficou vulnerável)');}}
  e._hp=e.hp;
  /* Regeneração de Chakra */
  if(EB.reg>0&&!sealed){EB.reg-=dt;e.hp=Math.min(e.mhp,e.hp+e.mhp*.02*dt);e._hp=e.hp;if(Math.random()<dt*10)burst(ex+rnd(-5,5),ey+rnd(1,10),ez+rnd(-5,5),0x4aa8ff,1,3);}
  for(const[bit,th]of[[1,.66],[2,.33]])if(!(EB.regB&bit)&&hp<th&&!sealed){EB.regB|=bit;EB.reg=4;float(ex,ey+22,ez,'REGENERAÇÃO DE CHAKRA!','#9ad8ff');}
- if(hp<.75&&!(EB.said&1)){EB.said|=1;toast('En\'en: "Hm. Você é mais divertido que os últimos."');}
- if(hp<.3&&!(EB.said&2)){EB.said|=2;toast('En\'en: "Chega de brincar. Agora é sério."');}
+ if(hp<.75&&!(EB.said&1)){EB.said|=1;toast('Matatabi: "Hm. Você é mais divertido que os últimos."');}
+ if(hp<.3&&!(EB.said&2)){EB.said|=2;toast('Matatabi: "Chega de brincar. Agora é sério."');}
  for(const[bit,th]of[[1,.55],[2,.25],[4,.1]])if(!(EB.infB&bit)&&hp<th&&EB.inf<=0&&!sealed){EB.infB|=bit;EB.inf=5;EB.infL=0;EB.fx=[];for(let i=0;i<2;i++){const o=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0x4aa8ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));o.scale.set(9,9,1);scene.add(o);EB.fx.push(o);}
    float(ex,ey+22,ez,'INFERNO AZUL: DANÇA DAS DUAS CAUDAS!','#6ab8ff');toast('ATAQUE PESADO PARA INTERROMPER, OU ESCONDA-SE ATRÁS DE UM PILAR!');shake=Math.max(shake,.6);}
  if(EB.inf>0&&!sealed){EB.inf-=dt;const k=1-EB.inf/5;EB.fx.forEach((o,i)=>{const a=time*5+i*3.1416,r=3+k*30;o.position.set(ex+Math.cos(a)*r,ey+6+Math.sin(time*4)*2,ez+Math.sin(a)*r);o.scale.setScalar(6+k*10);});if(Math.random()<dt*25)burst(ex+rnd(-10,10),ey+rnd(1,8),ez+rnd(-10,10),0x4aa8ff,2,6);
@@ -10934,16 +10934,16 @@ function enDespawn(why){const e=EB.e;if(!e)return;EB.e=null;EB.fire.forEach(f=>s
  const host=!!(e&&e.en&&!was),co=!!(e&&e.cob==='matatabi'&&e.remote&&!was);
  if(host||co){const s=enS();
   if(host){EB.fire.forEach(f=>scene.remove(f.m));EB.fire=[];EB.fx.forEach(o=>scene.remove(o));EB.fx=[];EB.e=null;EB.inf=0;EB.pulse=0;s.enx=Date.now()+30*60000;s.ens++;}
-  if(host&&((e.dmt&&e.dmt.me)||0)<e.mhp*.05)return say('En\'en',['En\'en cai, mas você causou menos de 5% do dano total.','Sem recompensas: cada guerreiro precisa dar ao menos 5% do dano.'],null,null,true);
-  if(co&&s.enr>Date.now())return toast('En\'en caiu, mas você já recebeu a recompensa dela há pouco.');
+  if(host&&((e.dmt&&e.dmt.me)||0)<e.mhp*.05)return say('Matatabi',['Matatabi cai, mas você causou menos de 5% do dano total.','Sem recompensas: cada guerreiro precisa dar ao menos 5% do dano.'],null,null,true);
+  if(co&&s.enr>Date.now())return toast('Matatabi caiu, mas você já recebeu a recompensa dela há pouco.');
   if(co)s.enr=Date.now()+10*60000;
   const ka=kaA();gainXP(25000);P.gold+=9000;addItem('nucleo_azul',1);let m=false;if(Math.random()<.015&&!ka.has){ka.has=1;m=true;addItem('manto_matatabi',1);}
   supremeFx(0x4aa8ff,true,'EN\'EN DERROTADA');
-  say('En\'en',['A fera sorri, mesmo caída. "Hmpf... você me divertiu, humano."','As duas chamas se apagam, devagar, como quem boceja.'].concat(m?['★ RARÍSSIMO (1,5%)! Você obteve o MANTO AZUL DE EN\'EN! Use o botão Manto Azul; ele evolui com abates (V2 com 80 XP, Forma Completa com 300 XP).']:[ka.has?'O Manto Azul reconhece você de novo.':'O Manto Azul não surgiu desta vez (1,5% de chance).'],['Você obteve um Núcleo de Chama Azul.','Recompensas: +60000 XP, +20000 ouro.']),null,null,true);if(m)supremeFx(0x2a7aff,true,'MANTO AZUL');save();}};}
+  say('Matatabi',['A fera sorri, mesmo caída. "Hmpf... você me divertiu, humano."','As duas chamas se apagam, devagar, como quem boceja.'].concat(m?['★ RARÍSSIMO (1,5%)! Você obteve o MANTO AZUL DE EN\'EN! Use o botão Manto Azul; ele evolui com abates (V2 com 80 XP, Forma Completa com 300 XP).']:[ka.has?'O Manto Azul reconhece você de novo.':'O Manto Azul não surgiu desta vez (1,5% de chance).'],['Você obteve um Núcleo de Chama Azul.','Recompensas: +60000 XP, +20000 ouro.']),null,null,true);if(m)supremeFx(0x2a7aff,true,'MANTO AZUL');save();}};}
 {const _d=die;die=function(){_d.apply(this,arguments);if(EB.e)enDespawn('Você caiu.');};}
 {const _nb=netBfx;netBfx=function(m){if(m&&+m.d>=2e5&&mode==='play'&&!DG.on&&P.hp>0){const x=+m.x,z=+m.z,r=+m.r,d=+m.d-2e5;if(!isFinite(x+z+d)||d<=0)return;if(Math.hypot(P.x-x,P.z-z)<r){const oc=kryOccluded(x,z,P.x,P.z,EB.pil),a=ATKR;ATKR=null;hurtPlayer(Math.min(oc?d*.15:d,P.mhp*.9||d));ATKR=a;}return;}return _nb(m);};}
 /* capítulo da lenda de Matatabi */
-BIJU_LORE.splice(2,0,{id:'matatabi',title:'En\'en, a Fera das Duas Chamas',sc:[{dur:12,text:['Num vale quente, En\'en, a de duas caudas, observava os humanos antes de decidir se mereciam sua atenção.','Chamava Kurama de barulhenta e Shukaku de rei de poeira. Não era bondade: era desprezo elegante.'],
+BIJU_LORE.splice(2,0,{id:'matatabi',title:'Matatabi, a Fera das Duas Chamas',sc:[{dur:12,text:['Num vale quente, Matatabi, a de duas caudas, observava os humanos antes de decidir se mereciam sua atenção.','Chamava Kurama de barulhenta e Shukaku de rei de poeira. Não era bondade: era desprezo elegante.'],
   stage(g){this.b=buildEnen();this.b.scale.setScalar(1.5);this.b.position.set(0,0,34);this.b.rotation.y=Math.PI;g.add(this.b);this.f=[];for(let i=0;i<10;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0x4aa8ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(6,6,1);s.position.set(-18+i*4,2,20+(i%3)*6);g.add(s);this.f.push(s);}},
   tick(g,t){kryTailAnim(this.b,t,false);this.f.forEach((s,i)=>s.scale.setScalar(5+Math.sin(t*6+i)*1.4));},
   cam(t){const a=.6-t*.08;return[Math.sin(a)*24,6+t*.2,34-Math.cos(a)*24,0,7,34];}}]});
