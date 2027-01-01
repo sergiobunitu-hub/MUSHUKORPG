@@ -80,7 +80,7 @@
 @media(prefers-reduced-motion:reduce){.kraken-load:before,.kraken-load:after,.load-kraken,.load-tentacle,.load-hero,.load-staff,.load-spell,.load-impact,.load-progress:after{animation:none!important}}
 </style></head><body>
 <title>Mushoku Tensei 3D</title>
-<meta name="claude:search" content="RPG isekai de mundo aberto infinito em 3D low poly no navegador. Abre com uma cinemática do atropelamento e da deusa, depois você escolhe um presente, gira classes, distribui atributos, usa inventário, compra equipamentos e escravos no Reino de Aurélia, luta contra muitos monstros, cumpre missões e enfrenta o Rei Slime. Tem multiplayer em sala com chat. Joystick na tela para celular e teclado no computador.">
+<meta name="claude:search" content="RPG isekai de mundo aberto infinito em 3D low poly no navegador. Abre com uma cinemática do atropelamento e da deusa, depois você escolhe um presente, gira classes, distribui atributos, usa inventário, compra equipamentos e escravos no Reino de Aurélia, luta contra muitos monstros, cumpre missões e enfrenta o Rimuru Tempest. Tem multiplayer em sala com chat. Joystick na tela para celular e teclado no computador.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -884,7 +884,7 @@ const IT={
   machado:{n:'Machado de guerra',t:'weapon',atk:18,spd:1.3,wt:'axe',p:360,d:'Pesado e lento.'},
   cajado:{n:'Cajado arcano',t:'weapon',atk:7,a:{int:5},wt:'staff',p:240},
   espada_aco:{n:'Espada de aço',t:'weapon',atk:20,wt:'sword',col:'#cdd8ea',p:520},
-  espada_sagrada:{n:'Espada Sagrada',t:'weapon',atk:32,wt:'sword',col:'#ffe28a',p:300,d:'Presente do Rei Slime.'},
+  espada_sagrada:{n:'Espada Sagrada',t:'weapon',atk:32,wt:'sword',col:'#ffe28a',p:300,d:'Presente do Rimuru Tempest.'},
   pocao_p:{n:'Poção pequena',t:'use',heal:40,p:25},pocao_m:{n:'Poção média',t:'use',heal:100,p:70},pocao_g:{n:'Poção grande',t:'use',heal:250,p:180},
   erva:{n:'Erva medicinal',t:'use',heal:15,p:4},pao:{n:'Pão',t:'use',heal:25,p:8},carne:{n:'Carne assada',t:'use',heal:60,p:22},
   asa:{n:'Asa de morcego',t:'mat',p:5},fragmento:{n:'Fragmento de Aurum',t:'mat',p:0,d:'Caco do selo antigo. Três deles abrem o Portão do Abismo.'},cogumelo:{n:'Cogumelo azul',t:'mat',p:5},ecto:{n:'Ectoplasma',t:'mat',p:12},ferrao:{n:'Ferrão',t:'mat',p:11},pelo_gelo:{n:'Pelo de gelo',t:'mat',p:12},cristal:{n:'Cristal sombrio',t:'mat',p:60},
@@ -976,7 +976,7 @@ const ET={
   ancestral:{n:'Troll Ancestral',hp:1800,atk:40,spd:2.8,xp:760,g:[420,520],r:2.2,ag:16,dr:[['cristal',1,2,4],['pocao_g',1,1,2],['machado',.5],['placas',.15]]},
   rabbit:{n:'Coelho',hp:6,atk:0,spd:4.6,xp:3,g:[1,3],r:.5,ag:0,flee:true,dr:[['carne',.5],['couro_cru',.3]]},
   demonking:{n:'Malzareth, o Rei Demônio',hp:3200,atk:46,spd:3.4,xp:5000,g:[2000,2600],r:2.6,ag:20,dr:[['armadura_dragao',1],['elixir',1,2,3],['cristal',1,4,6],['espada_sagrada',.5]]},
-  boss:{n:'Rei Slime',hp:900,atk:30,spd:3,xp:400,g:[250,320],r:2.4,ag:15,dr:[['espada_sagrada',1],['pocao_g',1,2,3],['nucleo',1,2,3]]}
+  boss:{n:'Rimuru Tempest',hp:900,atk:30,spd:3,xp:400,g:[250,320],r:2.4,ag:15,dr:[['espada_sagrada',1],['pocao_g',1,2,3],['nucleo',1,2,3]]}
 };
 function makeEnemyModel(t,bm){
   if(t==='slime')return mSlime(bm==='desert'?'#e0a24a':bm==='snow'?'#9fd8ff':'#6fd36f');
@@ -1017,7 +1017,7 @@ const Q=[
   {t:'Primeiros passos',d:'Derrote 5 slimes fora das muralhas',goal:5,key:'slime',xp:60,gold:40,item:['adaga',1]},
   {t:'Ervas da Dona Berta',d:'Colete 4 ervas medicinais nos campos',goal:4,key:'herb',xp:90,gold:60,item:['pocao_m',2]},
   {t:'Lobos famintos',d:'Derrote 6 lobos',goal:6,key:'wolf',xp:160,gold:120,item:['espada',1]},
-  {t:'O Rei Slime',d:'Derrote o Rei Slime na Caverna Roxa (siga a estrada da Porta Leste)',goal:1,key:'boss',xp:500,gold:400,item:['pocao_g',3]},
+  {t:'O Rimuru Tempest',d:'Derrote o Rimuru Tempest na Caverna Roxa (siga a estrada da Porta Leste)',goal:1,key:'boss',xp:500,gold:400,item:['pocao_g',3]},
   {t:'Ervas raras',d:'Derrote 8 monstros da floresta (orcs, trolls ou lobos)',goal:8,key:'forest',xp:900,gold:700,item:['elixir',2]},
   {t:'Fragmentos de Aurum',d:'Derrote 3 chefes de masmorra (lich ou troll ancestral) e junte 3 Fragmentos de Aurum',goal:3,key:'dgboss',xp:1500,gold:1200,item:['pocao_g',4]},
   {t:'O Rei Demônio',d:'Abra o Portão do Abismo no castelo de Aurélia e derrote Malzareth em seu castelo, muito longe daqui',goal:1,key:'demonking',xp:4000,gold:3000,item:['armadura_dragao',1]}
@@ -1511,7 +1511,7 @@ function makeNpc(d,x,z,ry){
    for(let i=0;i<20;i++){const a=i/20*6.2832,x=Math.cos(a)*10.4,z=Math.sin(a)*10.4;if(Math.abs(Math.atan2(Math.sin(a-(Math.PI/2-face)),Math.cos(a-(Math.PI/2-face))))<.3)continue;
      const w=box(3.6,4.6,1.4,wm2,x,2.3,z);w.rotation.y=-a+Math.PI/2;g.add(w);addPerm(p.x+x,p.z+z,2);}
    const lb=labelSprite('Arena de Aurélia','#ffd98a',8);lb.position.set(0,7,0);g.add(lb);cityG.add(g);
-   const f=polar(118,64-13.5);makeNpc({n:'Gladius',role:'Mestre da Arena',col:'#a8442a',hair:'#222',kind:'cit',lines:['Treine nos campos e volte forte. A arena só aceita quem já derrotou o Rei Slime.','Eu já enfrentei um golem com as mãos. Ele ganhou, mas foi apertado.','Ouro, glória e cicatrizes: tudo o que um guerreiro precisa.']},f.x,f.z,faceCenter(p.x,p.z));}
+   const f=polar(118,64-13.5);makeNpc({n:'Gladius',role:'Mestre da Arena',col:'#a8442a',hair:'#222',kind:'cit',lines:['Treine nos campos e volte forte. A arena só aceita quem já derrotou o Rimuru Tempest.','Eu já enfrentei um golem com as mãos. Ele ganhou, mas foi apertado.','Ouro, glória e cicatrizes: tudo o que um guerreiro precisa.']},f.x,f.z,faceCenter(p.x,p.z));}
   /* moinho */
   {const p=polar(335,66),g=new THREE.Group();g.position.set(p.x,CITY_Y,p.z);g.rotation.y=faceCenter(p.x,p.z);
    const b=new THREE.Mesh(new THREE.CylinderGeometry(2.1,3,8,10),M('#d8c8a8'));b.position.y=4;g.add(b);const rf=new THREE.Mesh(new THREE.ConeGeometry(2.8,2.6,10),M('#8a4a2a'));rf.position.y=9.3;g.add(rf);
@@ -1765,7 +1765,7 @@ function storyPages(){return [
   {t:'O Rei Demônio',a:'demonio',x:'Então, do Abismo sob o último mar, ergueu-se Malzareth, o Rei Demônio. Onde seus exércitos passavam, o céu ficava vermelho e as colheitas viravam cinza. Reino após reino caiu. A guerra durou quarenta anos e só restou uma cidade de pé: Aurélia.'},
   {t:'O Herói Antigo',a:'heroi',x:'Desesperada, Eluna chamou uma alma de outro mundo, como chamou você. Kael era um rapaz comum, mas com a espada Aurum tornou-se o maior herói que este mundo já viu. Ele cruzou os campos em chamas e chegou, sozinho, ao trono do Abismo.'},
   {t:'O Selo',a:'selo',x:'Kael não conseguiu matar Malzareth. Com o último fôlego, selou o Rei Demônio no coração da terra e desapareceu. Aurum se partiu em pedaços, e dizem que eles repousam nas masmorras mais profundas. Chamaram aquele dia de Fim da Guerra.'},
-  {t:'As Rachaduras',a:'rachadura',x:'Mas todo selo envelhece. Há alguns anos, as rachaduras surgiram. Monstros brotam dos campos, masmorras se abrem nas rochas e o Rei Slime, o primeiro servo de Malzareth, já ocupa a Caverna Roxa. O rei Alaric tem soldados demais para pagar e de menos para lutar.'},
+  {t:'As Rachaduras',a:'rachadura',x:'Mas todo selo envelhece. Há alguns anos, as rachaduras surgiram. Monstros brotam dos campos, masmorras se abrem nas rochas e o Rimuru Tempest, o primeiro servo de Malzareth, já ocupa a Caverna Roxa. O rei Alaric tem soldados demais para pagar e de menos para lutar.'},
   {t:'O Reino de Aurélia',a:'caminho',x:'Das cinzas daquela guerra nasceu o Reino de Aurélia. O rei Alaric reconstruiu as muralhas, a Guilda de Aventureiros passou a acolher almas reencarnadas e a Avenida do Comércio encheu-se de forjas, boticas e pousadas. É ali que todo herói começa: com um short, uma camisa rasgada e muita coragem.'},
   {t:'A Profecia',a:'profecia',x:'A vidente Sibila deixou escrito: "Quando o cristal da praça piscar três vezes e uma alma de outro mundo pisar em Aurélia, o selo será refeito ou será quebrado para sempre." O cristal piscou ontem à noite pela terceira vez. Foi por isso que o vento trouxe você até mim.'},
   {t:'O Despertar',a:'abismo',x:'Num castelo de obsidiana, muito além do último mapa, o sono de Malzareth está por um fio. Os monstros das florestas, dos desertos e das neves são só o suor do seu corpo adormecido. Os mais temíveis guardam as masmorras, e cada chefe carrega um Fragmento de Aurum. Reúna três, e o Portão do Abismo, trancado no castelo de Aurélia, se abrirá para o caminho até ele.'},
@@ -2172,7 +2172,7 @@ function killEnemy(e){
   const T=ET[e.t],g=Math.round(rnd(T.g[0],T.g[1])*e.sc*D.goldM),xp=Math.round(T.xp*e.sc*D.xpM),y=heightAt(e.x,e.z)+2;
   P.gold+=g;float(e.x,y,e.z,'+'+g+' ouro','#ffd166');gainXP(xp);prog(e.t);if(['orc','troll','wolf','golem'].includes(e.t)&&e.forest)prog('forest');
   let off=0;for(const d of T.dr){if(Math.random()<d[1]*(1+D.A.sor*.01)){const n=d[2]?Math.floor(rnd(d[2],(d[3]||d[2])+1)):1;if(addItem(d[0],n)){off+=.35;float(e.x,y+off,e.z,'+'+IT[d[0]].n+(n>1?' x'+n:''),'#9dd8ff');}}}
-  if(e.t==='boss'){P.bossDead=true;P.bossRespawnAt=Date.now()+1800000;toast('O Rei Slime foi derrotado! Ele retornará em 30 minutos.');}
+  if(e.t==='boss'){P.bossDead=true;P.bossRespawnAt=Date.now()+1800000;toast('O Rimuru Tempest foi derrotado! Ele retornará em 30 minutos.');}
   if(e.t==='demonking'){P.dkd=true;toast('MALZARETH FOI DERROTADO!');setTimeout(()=>say('Eluna',['Você conseguiu... o Rei Demônio caiu de verdade.','Kael sorriria, '+P.name+'. O selo está refeito, e Aurélia respira.','Mas o mundo é infinito, herói. Ainda há muito a explorar.'],null,null,true),600);}
   if(e.t==='lich'||e.t==='ancestral'){if(addItem('fragmento'))float(e.x,y+off+.4,e.z,'+Fragmento de Aurum','#ffe28a');prog('dgboss');}
   if(e.t==='lich'||e.t==='ancestral'||e.t==='demonking'){toast('Chefe da masmorra derrotado! Abra o baú e saia pelo portal.');P.dgs=(P.dgs||0)+1;if(dgInfo)dgInfo.cleared=true;}
@@ -2277,11 +2277,11 @@ function talk(n){
     case 'temple':return say(nm,['A luz de Aurélia acolhe todos os viajantes.'],[{label:'Receber cura',fn:()=>{P.hp=D.maxhp;sfx.chime();toast('Você foi curado por completo.');}},{label:'Sair'}]);
     case 'slaver':return say(nm,['Cativos de guerra, devedores... tudo com licença do Reino. Eles lutam por você e nunca reclamam. Quase nunca.'],[{label:'Ver cativos',fn:openSlaver},{label:'Sair'}]);
     case 'king':{
-      if(P.bossDead&&!P.king){P.king=true;P.gold+=500;gainXP(300);save();return say(nm,['Então foi você quem derrotou o Rei Slime! Aurélia está em dívida.','Receba 500 de ouro e o título de Herói de Aurélia.']);}
+      if(P.bossDead&&!P.king){P.king=true;P.gold+=500;gainXP(300);save();return say(nm,['Então foi você quem derrotou o Rimuru Tempest! Aurélia está em dívida.','Receba 500 de ouro e o título de Herói de Aurélia.']);}
       if(P.bossDead&&P.gate&&!P.dkd)return say(nm,['O portão se abriu... então a profecia é real. Vá, '+P.name+'. O castelo de Malzareth fica muito além do mapa, a sudeste.','Atravesse o portão ou caminhe até lá. Mas leve todas as poções que puder.']);
       if(P.dkd)return say(nm,['Você matou o Rei Demônio. Aurélia canta o seu nome, herói. O mundo, porém, continua sem fim.']);
       if(P.bossDead)return say(nm,['Há um portão selado ao lado do meu trono. O Portão do Abismo. Ele leva ao castelo de Malzareth.','Três fragmentos de Aurum o abrem. Os chefes das masmorras os carregam. Fale com a Guilda sobre a missão.']);
-      return say(nm,['Sou Alaric, rei de Aurélia. Os monstros crescem lá fora e nossos soldados não bastam.','Dizem que um Rei Slime se instalou na Caverna Roxa, a nordeste. Se o derrotar, será recompensado.']);
+      return say(nm,['Sou Alaric, rei de Aurélia. Os monstros crescem lá fora e nossos soldados não bastam.','Dizem que um Rimuru Tempest se instalou na Caverna Roxa, a nordeste. Se o derrotar, será recompensado.']);
     }
     default:n.li=(n.li+1)%n.lines.length;say(nm,[n.lines[n.li]]);
   }
@@ -5487,7 +5487,7 @@ const REGC={aur:[0,0],orc:[ORC.x,ORC.z],slm:[SLM.x,SLM.z],elf:[ELF.x,ELF.z],lago
 const CULT={
  aur:{greet:'Que a luz de Aurélia o guie.',fest:'Feira da Fonte',cry:['Pães quentinhos, saídos agora do forno!','Poções e ervas! Cura garantida!','Aço de Aurélia, o melhor do reino!','Notícias frescas! Leia o mural da Guilda!'],lore:['Aurélia é a cidade da Guilda: quem quer fama começa aqui.','O rei Alaric manda reforçar as muralhas a cada lua.'],news:'a Guilda procura novos aventureiros'},
  orc:{greet:'Força e honra, forasteiro.',fest:'Banquete do Clã',cry:['Carne assada! Só os fortes repetem!','Tambores do clã! Quem dança, come!','Presas polidas e peles curtidas!','Desafio de força! Quem se atreve?'],lore:['No clã, a palavra vale mais que o ouro. Quebrou, perdeu a honra.','Cada pedra deste muro foi erguida por um ancestral.'],news:'o chefe do clã busca guerreiros de palavra'},
- slm:{greet:'Plop! Seja bem-vindo à vila gelatinosa.',fest:'Dança da Gosma',cry:['Gelatinas frescas, sabor de lua!','Troco gosma por história, venha!','Plop-plop! Cada gota conta!','Núcleos brilhantes! Os melhores da vila!'],lore:['Aqui ninguém corre. A gente escorre, com calma.','Dizem que o Rei Slime só queria um amigo.'],news:'a vila inteira quer a paz com os de fora'},
+ slm:{greet:'Plop! Seja bem-vindo à vila gelatinosa.',fest:'Dança da Gosma',cry:['Gelatinas frescas, sabor de lua!','Troco gosma por história, venha!','Plop-plop! Cada gota conta!','Núcleos brilhantes! Os melhores da vila!'],lore:['Aqui ninguém corre. A gente escorre, com calma.','Dizem que o Rimuru Tempest só queria um amigo.'],news:'a vila inteira quer a paz com os de fora'},
  elf:{greet:'As árvores mães lhe dão as boas-vindas.',fest:'Luz das Raízes',cry:['Seivas e ervas colhidas ao luar!','Arcos de galho-prata, leves como o vento!','Cantos de folha! Escute a floresta!','Frutos da copa! Doces como o orvalho!'],lore:['Quem fere uma árvore mãe ofende o reino inteiro.','As casas cantam baixinho quando o vento muda.'],news:'as árvores mães sussurram sobre a Fenda'},
  lago:{greet:'Que as marés lhe sejam gentis.',fest:'Festival das Pérolas',cry:['Pérolas do fundo do lago!','Algas curativas, colhidas ao amanhecer!','Corais polidos! Sorte nas ondas!','Peixes prateados! Frescos do Nacre!'],lore:['No Nacre, o lago lembra tudo. Até o que as pessoas esqueceram.','As lanternas de coral guiam os que se perdem.'],news:'o lago anda inquieto desde a última lua'}
 };
@@ -5828,7 +5828,7 @@ function lqTick(){
 const HELPN=['Zé Remendo','Dona Cândida','Tião','Nina','Seu Bento','Lúcia'];
 const VISD={orc:{n:'Emissário Karg',role:'Visitante do Reino Orc',race:'orcn',col:'#6a4a3a',hair:'#222'},slm:{n:'Plip, o Viajante',role:'Visitante do Reino Slime',race:'raposa',col:'#58b8e0',hair:'#9ae0ff'},elf:{n:'Ilwen Folha-de-Prata',role:'Visitante de Silvaren',race:'elfo',col:'#4a8a5a',hair:'#d8e8a8'},lago:{n:'Nerys das Marés',role:'Visitante do Nacre',race:'sereiano',col:'#3a9ab8',hair:'#58e0d0'},aur:{n:'Sir Aurélio',role:'Cavaleiro de Aurélia',race:null,col:'#8a8aa8',hair:'#c8a050'}};
 function rumor(n){
-  const r=[];if(P.dkd)r.push('Dizem que o Rei Demônio caiu. O povo canta o nome de um herói.');else if(P.bossDead)r.push('Soube que o Rei Slime foi derrotado... e um portão selado ficou ao lado do trono.');else r.push('Falam de um Rei Slime na Caverna Roxa, a nordeste.');
+  const r=[];if(P.dkd)r.push('Dizem que o Rei Demônio caiu. O povo canta o nome de um herói.');else if(P.bossDead)r.push('Soube que o Rimuru Tempest foi derrotado... e um portão selado ficou ao lado do trono.');else r.push('Falam de um Rimuru Tempest na Caverna Roxa, a nordeste.');
   r.push(pick(['A Fenda da Serpente abre quando menos se espera.','Há feras mansas a nordeste, para quem tem paciência.','Os mercadores viajantes trazem raridades que as lojas não têm.','Ouvi cantos vindos do fundo do lago.']));
   const tm=TM.find(k=>k.st==='here');if(tm)r.push(tm.n.n+', mercador viajante, está em '+TMS[tm.stop].name+'.');
   return pick(r);
@@ -5889,7 +5889,7 @@ const STORY={
  'Ísis':{a:'Eu moro com a vovó e brinco de ser aventureira!',b:'Tenho medo do escuro, mas não conta pra ninguém!',s:'Eu vi uma coisa brilhando atrás da fonte! Shh.'},
  'Marta':{a:'Lavo roupa para metade da cidade e ouço mais segredos que o padre.',b:'Meu marido viajou para o leste e nunca mais mandou notícia.',s:'Um viajante deixou cair um mapa na lavanderia. Anotei o lugar para você.'},
  'Bartolomeu':{a:'Já fui cavaleiro, acredita? Agora o único dragão que enfrento é a ressaca.',b:'Perdi minha espada numa aposta. Ela era de família.',s:'Bêbado vê muito: certa noite vi um portal piscar longe daqui.'},
- 'Otto':{a:'Canto desde os sete anos. Minhas músicas viajam mais que eu.',b:'Procuro uma melodia perdida, a canção do Rei Slime.',s:'Aprendi um verso antigo que aponta um lugar. Vou marcar no mapa.'},
+ 'Otto':{a:'Canto desde os sete anos. Minhas músicas viajam mais que eu.',b:'Procuro uma melodia perdida, a canção do Rimuru Tempest.',s:'Aprendi um verso antigo que aponta um lugar. Vou marcar no mapa.'},
  'Lina':{a:'Venho de longe, de um reino onde o céu é verde ao amanhecer.',b:'Estou atrás de alguém que me deve uma explicação.',s:'Vi, na estrada, um covil de fera. Deixo a direção com você.'},
  'Cássio':{a:'Caço tesouros desde garoto. Já achei ouro, maldições e um sapato.',b:'O mapa mais valioso que tive foi roubado.',s:'Guardo a localização de um covil com ouro. Pode ficar com ela.'},
  'Dona Zefa':{a:'Vi três reis de Aurélia. Os dois primeiros eram melhores.',b:'Meus netos não escrevem. A solidão pesa mais que a idade.',s:'Na minha mocidade, havia um jardim de ervas atrás da floresta. Aponto para você.'},
@@ -5964,7 +5964,7 @@ function ctxLines(n){
   const m=MEM(n),ps=PERS[persOf(n)],reg=n.reg||regOf(n.x,n.z),cul=CULT[reg]||CULT.aur,out=[];
   out.push(fmtP(m.c===0?pick(ps.g):(m.t>=2||m.c>=3?pick(ps.gr):pick(ps.g))));
   const lvl=P.dkd?3:P.serpent?2:P.bossDead?1:0;
-  if(lvl>m.ak){m.ak=lvl;out.push(lvl===3?'Então foi você quem matou o Rei Demônio! Meu povo vai contar isso por gerações.':lvl===2?'Dizem que você venceu a Serpente. Poucos voltam de lá.':'Ouvi que você derrotou o Rei Slime. Aurélia agora respira melhor.');}
+  if(lvl>m.ak){m.ak=lvl;out.push(lvl===3?'Então foi você quem matou o Rei Demônio! Meu povo vai contar isso por gerações.':lvl===2?'Dizem que você venceu a Serpente. Poucos voltam de lá.':'Ouvi que você derrotou o Rimuru Tempest. Aurélia agora respira melhor.');}
   else if(m.l>0&&!n._th){n._th=1;out.push('Ainda me lembro de quando você me ajudou. Não esqueci.');}
   else if(!m.rc&&P.race&&n.race&&P.race!==n.race&&Math.random()<.5){m.rc=1;out.push('Nunca vi alguém da sua raça por aqui. Que curioso!');}
   else if(!m.rc&&P.race&&((reg==='orc'&&P.race==='orcn')||(reg==='lago'&&P.race==='sereiano')||(reg==='elf'&&/elfo/.test(P.race)))){m.rc=1;out.push(reg==='orc'?'Sangue de clã! Você é dos nossos.':reg==='lago'?'Alguém do mar entre nós! As águas lhe dão as boas-vindas.':'Parente das árvores! Silvaren o reconhece.');}
