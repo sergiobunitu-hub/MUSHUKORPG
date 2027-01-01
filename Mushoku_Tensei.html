@@ -2223,7 +2223,7 @@ function talk(n){
   switch(n.kind){
     case 'guild':return talkGuild(n);
     case 'inn':return say(nm,['Bem-vindo à Pousada Lua Cheia, '+P.name+'! Uma cama macia e um café da manhã custam só 10 de ouro.'],[
-      {label:'Descansar (10 ouro)',fn:()=>{if(P.gold<10){toast('Ouro insuficiente.');return;}P.gold-=10;fadeBlack(()=>{P.hp=D.maxhp;dayRef.t=0;save();toast('Você acordou descansado ao amanhecer.');});}},
+      {label:'Descansar (10 ouro)',fn:()=>{if(P.gold<10){toast('Ouro insuficiente.');return;}P.gold-=10;fadeBlack(()=>{P.hp=D.maxhp;if(SRV.mode==='solo')dayRef.t=0;save();toast(SRV.mode==='solo'?'Você acordou descansado ao amanhecer.':'Você descansou e recuperou seus PV.');});}},
       {label:'Comer carne (22 ouro)',fn:()=>{if(P.gold>=22){P.gold-=22;P.hp=Math.min(D.maxhp,P.hp+60);toast('Que carne boa! +60 PV.');save();}else toast('Ouro insuficiente.');}},
       {label:'Sair'}]);
     case 'smith':case 'alch':case 'tailor':case 'mage':return say(nm,[SHOPS[n.shop].greet],[{label:'Ver mercadorias',fn:()=>openShop(n.shop)},{label:'Sair'}]);
