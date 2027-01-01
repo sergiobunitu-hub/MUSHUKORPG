@@ -2051,61 +2051,35 @@ const hv={};
 })();
 var heroH;
 let cineT=0,cineFlags={},heavenT=0;
-const SUBS=[[.3,'Todos os dias, a mesma rotina: trabalho, trânsito e casa.'],[3.1,'De manhã, ele atravessava a entrada do prédio comercial.'],[6.2,'Entre colegas, reuniões e tarefas, as horas passavam.'],[10.2,'Ao anoitecer, finalmente voltava para casa.'],[13.1,'No quarto escuro, só os monitores continuavam acesos.'],[16.2,'Sentado na cadeira, jogava sozinho. Era o momento em que esquecia o resto.'],[20.2,'Naquela noite, saiu tarde. A chuva cobria as ruas.'],[23.4,'Distraído, seguia para casa sem perceber o perigo.'],[26.1,'Um farol rompeu a escuridão.'],[28.6,'...']];
+const SUBS=[[.3,'Naquela noite, saiu tarde. A chuva cobria as ruas.'],[3.4,'Distraído, seguia pela rua sem perceber o perigo.'],[6.1,'Um farol rompeu a escuridão.'],[8.6,'...']];
 function setCineLook(k){
   if(k==='street'){cs.background=new THREE.Color('#080a14');cs.fog=new THREE.Fog('#080a14',20,90);cHemi.intensity=.5;cDir.intensity=.3;}
   else{cs.background=new THREE.Color('#ffe9b8');cs.fog=new THREE.Fog('#ffe9b8',30,120);cHemi.color.set(0xfff4d8);cHemi.groundColor.set(0xbcd0ff);cHemi.intensity=1.15;cDir.color.set(0xffffff);cDir.intensity=.7;}
 }
 function newGame(name){
   Object.assign(P,defaults());P.name=name;applyLooks();hideScr();closeDlg();
-  setMode('cine');$('#cine').hidden=false;cineT=0;cineFlags={};streetG.visible=false;entryG.visible=false;homeG.visible=true;officeG.visible=false;heavenG.visible=false;setCineLook('heaven');flashTo(0,10);
+  setMode('cine');$('#cine').hidden=false;cineT=0;cineFlags={};streetG.visible=true;entryG.visible=false;homeG.visible=false;officeG.visible=false;heavenG.visible=false;if(hero.parent!==streetG)streetG.add(hero);setCineLook('street');flashTo(0,10);
 }
 function cineUpdate(dt){
-  cineT+=dt;const t=cineT;
+  cineT+=dt;const t=cineT,st=t;
   for(const sub of SUBS)if(t>=sub[0])$('#sub').textContent=sub[1];
   const u=hero.userData;
-  if(t<4){
-    entryG.visible=true;officeG.visible=false;homeG.visible=false;streetG.visible=false;if(hero.parent!==entryG)entryG.add(hero);
-    hero.position.set(0,.05,8.5-t*1.65);hero.rotation.y=Math.PI;
-    gait(hero,t,dt,true,.75);
-    if(t<2.2){cc.position.set(8,5.5,13-t*1.3);cc.lookAt(0,4,-5);}
-    else{cc.position.set(4,3.3,4);cc.lookAt(0,2,-5);}
-  }else if(t<11){
-    entryG.visible=false;officeG.visible=true;homeG.visible=false;streetG.visible=false;if(hero.parent!==officeG)officeG.add(hero);
-    hero.position.set(-3,.03,5.2-(t-4)*.95);hero.rotation.y=Math.PI;
-    gait(hero,t,dt,t<7,.5);
-    u.armL.rotation.x=-.3+Math.sin(t*2)*.05;u.armR.rotation.x=-.3+Math.sin(t*2+.6)*.05;
-    for(const w of pastWorkers){const q=w.mesh.userData;q.armL.rotation.x=-.48+Math.sin(t*2+w.phase)*.08;q.armR.rotation.x=-.5+Math.sin(t*2.2+w.phase)*.08;q.elbL.rotation.x=-.35;q.elbR.rotation.x=-.35;w.mesh.rotation.y=Math.PI;}
-    cc.position.set(0,6.8,13);cc.lookAt(0,1.6,-1.5);
-  }else if(t<20){
-    entryG.visible=false;officeG.visible=false;homeG.visible=true;streetG.visible=false;if(hero.parent!==homeG)homeG.add(hero);
-    /* Personagem sentado na cadeira gamer, voltado para os monitores. */
-    hero.position.set(2.15,.1,.05);hero.rotation.y=Math.PI;
-    u.legL.rotation.x=-1.28;u.legR.rotation.x=-1.28;
-    if(u.kneeL)u.kneeL.rotation.x=1.35;if(u.kneeR)u.kneeR.rotation.x=1.35;
-    u.armL.rotation.x=-1.05;u.armR.rotation.x=-1.05;u.elbL.rotation.x=-.7;u.elbR.rotation.x=-.7;
-    phone.visible=false;phoneLight.visible=false;
-    const k=clamp((t-11)/8,0,1);
-    /* A câmera começa junto aos monitores e recua, revelando o jogador e a cama ao fundo. */
-    cc.position.set(2.15+Math.sin(k*1.2)*2.7,2.25+k*.45,-4.4+k*7.2);
-    cc.lookAt(2.15,1.65,.35+k*1.1);
-  }else{
-    entryG.visible=false;officeG.visible=false;homeG.visible=false;streetG.visible=true;if(hero.parent!==streetG)streetG.add(hero);if(!cineFlags.night){cineFlags.night=true;setCineLook('street');}
-    const st=t-20,walk=st<7,hx=st<7?-12+st/7*12:0,hz=st<7?-9:-2;
-    hero.position.set(hx,.2,hz);hero.rotation.y=walk?Math.PI/2:0;
-    gait(hero,t,dt,walk,.5);u.armR.rotation.x=-.9;u.elbR.rotation.x=-1.1;
-    phone.visible=walk;phoneLight.visible=walk;
-    const truckX=st<5?-90:-90+(st-5)*34;truck.position.x=Math.min(truckX,12);
-    tl.forEach(sp=>{const d=Math.abs(truck.position.x-8);sp.scale.setScalar(3+clamp(1-d/60,0,1)*9);});
-    const pa=rainPos;for(let i=0;i<500;i++){const k=i*6;let y=pa[k+1]-dt*24;if(y<0)y+=22;pa[k+1]=y;pa[k+4]=y-.9;}rain.geometry.attributes.position.needsUpdate=true;
-    if(st<2){cc.position.set(-34+10*(st/2),11-3*(st/2),20-5*(st/2));cc.lookAt(0,3,-4);}
-    else if(st<7){cc.position.set(hx+4,1.7,hz+5);cc.lookAt(hx+.5,2.2,hz);}
-    else if(st<8.2){cc.position.set(7+Math.sin(t*40)*.03,1.3,-1.5);cc.lookAt(-40,2.2,-1.5);}
-    else{cc.position.set(hx+1.2,2.6,hz+2.4);cc.lookAt(hx,2.5,hz);}
-    if(st>7.8)flashTo(clamp((st-7.8)/.9,0,1),30);
-    if(st>9.1)enterHeaven();
-  }
-  if(t>30&&mode==='cine')enterHeaven();
+  streetG.visible=true;entryG.visible=false;homeG.visible=false;officeG.visible=false;
+  if(hero.parent!==streetG)streetG.add(hero);
+  const walk=st<7,hx=st<7?-12+st/7*12:0,hz=st<7?-9:-2;
+  hero.position.set(hx,.2,hz);hero.rotation.y=walk?Math.PI/2:0;
+  gait(hero,t,dt,walk,.5);u.armR.rotation.x=-.9;u.elbR.rotation.x=-1.1;
+  phone.visible=walk;phoneLight.visible=walk;
+  if(!cineFlags.night){cineFlags.night=true;setCineLook('street');}
+  const truckX=st<5?-90:-90+(st-5)*34;truck.position.x=Math.min(truckX,12);
+  tl.forEach(sp=>{const d=Math.abs(truck.position.x-8);sp.scale.setScalar(3+clamp(1-d/60,0,1)*9);});
+  const pa=rainPos;for(let i=0;i<500;i++){const k=i*6;let y=pa[k+1]-dt*24;if(y<0)y+=22;pa[k+1]=y;pa[k+4]=y-.9;}rain.geometry.attributes.position.needsUpdate=true;
+  if(st<2){cc.position.set(-34+10*(st/2),11-3*(st/2),20-5*(st/2));cc.lookAt(0,3,-4);}
+  else if(st<7){cc.position.set(hx+4,1.7,hz+5);cc.lookAt(hx+.5,2.2,hz);}
+  else if(st<8.2){cc.position.set(7+Math.sin(t*40)*.03,1.3,-1.5);cc.lookAt(-40,2.2,-1.5);}
+  else{cc.position.set(hx+1.2,2.6,hz+2.4);cc.lookAt(hx,2.5,hz);}
+  if(st>7.8)flashTo(clamp((st-7.8)/.9,0,1),30);
+  if(st>9.1)enterHeaven();
 }
 function enterHeaven(){
   if(mode!=='cine')return;
