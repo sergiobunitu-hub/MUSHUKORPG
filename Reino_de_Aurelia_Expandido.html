@@ -354,7 +354,7 @@ function enPos(){if(EN_)return EN_;
   if(!ok)continue;const sc=(mx-mn)+r*.002;if(sc<bs){bs=sc;best={x,z,y:Math.max(3.2,Math.min(12,Math.round(c*10)/10))};}}
  const res=best||{x:-1000,z:-900,y:4};EN_=res;return res;}
 let ELV_=null;
-/* Vila dos Elementos (Ryūsen): terreno plano longe de tudo, com a Caverna do Selo ao sul */
+/* Vila dos Elementos (Kurama): terreno plano longe de tudo, com a Caverna do Selo ao sul */
 function elvPos(){if(ELV_)return ELV_;
  let lk=null;try{lk=LAKE;}catch(e){}if(!lk)return{x:900,z:900,y:3.4};
  const raw=(x,z)=>{const t=fbm(x/140+300+WOX,z/140-120+WOZ,5);return t>DT0+WBD?'desert':t<.384+WBD?'snow':'grass';};
@@ -10254,30 +10254,30 @@ function sakDespawn(why){const e=SAK.e;if(!e)return;SAK.e=null;SAK.qs.forEach(q=
   say('Sakyō',['A areia desaba. "Impossível... um simples mortal..."','Das dunas ergue-se um brilho dourado.'].concat(manto?['★ RARÍSSIMO! Você obteve o MANTO DE CHAKRA (2,5%)! Use o botão Manto. Ele evolui até o nível 3; as formas Híbrida, Miniatura e Modo Biju são liberadas pelo Mestre Kuroshi em Kagemori.']:[s.has?'O Manto de Chakra reconhece você de novo.':'O Manto de Chakra não surgiu desta vez (2,5% de chance). Enfrente Sakyō de novo quando a areia se recompor.'],['Você obteve um Núcleo de Areia.','Recompensas: +12000 XP, +6000 ouro.']),null,null,true);if(manto)supremeFx(0xffb830,true,'MANTO DE CHAKRA');save();}};}
 {const _d=die;die=function(){NC.on=NC.hy=false;NC.fm=0;_d.apply(this,arguments);if(SAK.e)sakDespawn('Você caiu.');};}
 
-/* =================== Etapa 22: Vila dos Elementos (Ryūsen), Caverna do Selo e o portão de Kōryū =================== */
+/* =================== Etapa 22: Vila dos Elementos (Kurama), Caverna do Selo e o portão de Kōryū =================== */
 const ELV=elvPos();
 const elvS=()=>{const s=P.elv&&typeof P.elv==='object'?P.elv:(P.elv={});s.t=Array.isArray(s.t)?s.t.slice(0,5).map(v=>Math.max(0,Math.min(2,v|0))):[0,0,0,0,0];while(s.t.length<5)s.t.push(0);s.k=Array.isArray(s.k)?s.k.slice(0,5).map(v=>Math.max(0,v|0)):[0,0,0,0,0];while(s.k.length<5)s.k.push(0);s.kk=s.kk|0;s.next=+s.next||0;s.rw2=+s.rw2||0;s.seen=s.seen?1:0;return s;};
 if(!SAVE_KEYS.includes('elv'))SAVE_KEYS.push('elv');
 const ELEM=[['fogo','Fogo','#e8502a',0xff6a2a,'Mestre Enji','Chamas'],['agua','Água','#2a8ae8',0x3aa8ff,'Mestra Mizuki','Marés'],['vento','Vento','#6ae8b0',0x7affc8,'Mestre Fūga','Ventania'],['terra','Terra','#a87a3a',0xc89a4a,'Mestre Gōrai','Rochas'],['raio','Raio','#ffe83a',0xfff050,'Mestra Raika','Trovões']];
-NI9('selo_fogo','Selo do Fogo','mat',0,40,'e',{col:'#e8502a',d:'Prova elemental concluída em Ryūsen. Uma das cinco chaves do Portão do Selo.'});
-NI9('selo_agua','Selo da Água','mat',0,40,'e',{col:'#2a8ae8',d:'Prova elemental concluída em Ryūsen. Uma das cinco chaves do Portão do Selo.'});
-NI9('selo_vento','Selo do Vento','mat',0,40,'e',{col:'#6ae8b0',d:'Prova elemental concluída em Ryūsen. Uma das cinco chaves do Portão do Selo.'});
-NI9('selo_terra','Selo da Terra','mat',0,40,'e',{col:'#a87a3a',d:'Prova elemental concluída em Ryūsen. Uma das cinco chaves do Portão do Selo.'});
-NI9('selo_raio','Selo do Raio','mat',0,40,'e',{col:'#ffe83a',d:'Prova elemental concluída em Ryūsen. Uma das cinco chaves do Portão do Selo.'});
+NI9('selo_fogo','Selo do Fogo','mat',0,40,'e',{col:'#e8502a',d:'Prova elemental concluída em Kurama. Uma das cinco chaves do Portão do Selo.'});
+NI9('selo_agua','Selo da Água','mat',0,40,'e',{col:'#2a8ae8',d:'Prova elemental concluída em Kurama. Uma das cinco chaves do Portão do Selo.'});
+NI9('selo_vento','Selo do Vento','mat',0,40,'e',{col:'#6ae8b0',d:'Prova elemental concluída em Kurama. Uma das cinco chaves do Portão do Selo.'});
+NI9('selo_terra','Selo da Terra','mat',0,40,'e',{col:'#a87a3a',d:'Prova elemental concluída em Kurama. Uma das cinco chaves do Portão do Selo.'});
+NI9('selo_raio','Selo do Raio','mat',0,40,'e',{col:'#ffe83a',d:'Prova elemental concluída em Kurama. Uma das cinco chaves do Portão do Selo.'});
 NI9('selo_conter','Selo de Contenção','mat',3500,40,'e',{col:'#ff9a6a',d:'Técnica de selamento avançada contra Kōryū (o ponto fraco dela). Use o botão Selar perto dela: paralisa as caudas por 6 s, interrompe o Cataclismo e ela leva +35% de dano.'});
 NI9('nucleo_chama','Núcleo de Chama','mat',0,45,'l',{col:'#ff5a2a',d:'Brasa do coração de Kōryū. Usado pelo Mestre Selador para evoluir o Manto Rubro.'});
-NI9('manto_koryu','Manto Rubro de Kōryū','acc',0,50,'l',{col:'#ff4a2a',d:'Chakra vermelho da Calamidade das Nove Caudas (1% de chance ao derrotá-la). Evolui em muitas formas com o Mestre Selador de Ryūsen.'});
-NI9('lamina_chama','Lâmina de Brasa','weapon',16000,40,'e',{atk:78,wt:'sword',spd:1.1,a:{str:12},fx:{cr:.08},col:'#e8502a',d:'Aço aquecido no vulcão de Ryūsen. +8% de crítico.'});
+NI9('manto_koryu','Manto Rubro de Kōryū','acc',0,50,'l',{col:'#ff4a2a',d:'Chakra vermelho da Calamidade das Nove Caudas (1% de chance ao derrotá-la). Evolui em muitas formas com o Mestre Selador de Kurama.'});
+NI9('lamina_chama','Lâmina de Brasa','weapon',16000,40,'e',{atk:78,wt:'sword',spd:1.1,a:{str:12},fx:{cr:.08},col:'#e8502a',d:'Aço aquecido no vulcão de Kurama. +8% de crítico.'});
 NI9('cajado_trovao','Cajado do Trovão','weapon',16000,40,'e',{atk:60,wt:'staff',spd:1.05,a:{int:16},col:'#ffe83a',d:'Faíscas dançam na ponta. +16 de Inteligência.'});
 NI9('veste_elemental','Veste dos Cinco Elementos','body',9000,38,'e',{def:30,hp:120,a:{vit:10},col:'#7a4aa8',d:'Costurada com fios dos cinco elementos.'});
-NI9('fita_elemental','Fita do Mestre de Ryūsen','head',3200,30,'r',{def:12,a:{int:8},col:'#e85a3a',d:'Usada pelos discípulos da vila.'});
-NI9('botas_ryusen','Botas do Vento Leve','feet',5200,34,'e',{def:14,a:{agi:12},fx:{ms:.08},col:'#6ae8b0',d:'+8% de velocidade.'});
-SHOPS.elv={n:'Empório de Ryūsen',greet:'Chamas, marés, ventos, rochas e trovões: temos o que um discípulo precisa.',stock:['selo_conter','lamina_chama','cajado_trovao','veste_elemental','fita_elemental','botas_ryusen','pocao_g','pocao_m','erva']};
-REG.push(['elv',ELV.x,ELV.z,190]);REGN.elv='Vila de Ryūsen (Elementos)';REGC.elv=[ELV.x,ELV.z];BGC.elv=['#7a3a2a','#1e0e0a'];
-PLACES.push({id:'ryusen',n:'Vila dos Elementos (Ryūsen)',x:ELV.x,z:ELV.z,col:'#ff8a4a'});
-NP.elshop={n:'Daigo, o Mercador',role:'Empório de Ryūsen',col:'#7a3a2a',hair:'#2a1a1a',kind:'elshop',shop:'elv'};
-NP.elhall={n:'Anciã Akane',role:'Guardiã de Ryūsen',col:'#a83a2a',hair:'#e8e0d0',fem:true,robe:true,kind:'elchief'};
-INTD.elshop={t:'Empório de Ryūsen',wall:'#6a3a2a',floor:'#2a1a14',ctr:1};INTD.elhall={t:'Salão dos Cinco Elementos',wall:'#5a3a4a',floor:'#241420'};
+NI9('fita_elemental','Fita do Mestre de Kurama','head',3200,30,'r',{def:12,a:{int:8},col:'#e85a3a',d:'Usada pelos discípulos da vila.'});
+NI9('botas_kurama','Botas do Vento Leve','feet',5200,34,'e',{def:14,a:{agi:12},fx:{ms:.08},col:'#6ae8b0',d:'+8% de velocidade.'});
+SHOPS.elv={n:'Empório de Kurama',greet:'Chamas, marés, ventos, rochas e trovões: temos o que um discípulo precisa.',stock:['selo_conter','lamina_chama','cajado_trovao','veste_elemental','fita_elemental','botas_kurama','pocao_g','pocao_m','erva']};
+REG.push(['elv',ELV.x,ELV.z,190]);REGN.elv='Vila de Kurama (Elementos)';REGC.elv=[ELV.x,ELV.z];BGC.elv=['#7a3a2a','#1e0e0a'];
+PLACES.push({id:'kurama',n:'Vila dos Elementos (Kurama)',x:ELV.x,z:ELV.z,col:'#ff8a4a'});
+NP.elshop={n:'Daigo, o Mercador',role:'Empório de Kurama',col:'#7a3a2a',hair:'#2a1a1a',kind:'elshop',shop:'elv'};
+NP.elhall={n:'Anciã Akane',role:'Guardiã de Kurama',col:'#a83a2a',hair:'#e8e0d0',fem:true,robe:true,kind:'elchief'};
+INTD.elshop={t:'Empório de Kurama',wall:'#6a3a2a',floor:'#2a1a14',ctr:1};INTD.elhall={t:'Salão dos Cinco Elementos',wall:'#5a3a4a',floor:'#241420'};
 THEME.elshop=['wood','stone'];THEME.elhall=['stone','plank'];
 const elvG=new THREE.Group();scene.add(elvG);
 const KRY={door:null,e:null,gate:null,pil:[],open:0,opening:false,arena:{x:ELV.x,z:ELV.z+110},said:0,fire:[],sealT:0,cat:0,catT:0,fT:12,tT:9,rT:22,bT:20,pT:15,regT:0,rag:0,cdS:0,b6:null};
@@ -10290,7 +10290,7 @@ const KRY={door:null,e:null,gate:null,pil:[],open:0,opening:false,arena:{x:ELV.x
   const [dx,dz]=at(0,d*.5+.02);B.add(bgeo(1.6,2.3,.12),dx,kY+1.15,dz,1,1,1,rot,'#2a1410');for(const q of[-1,1]){const [wx,wz]=at(q*w*.32,d*.5+.03);G.add(sgeo(.36),wx,kY+2,wz,1,1,.3,rot,0xffc070);}
   addPerm(x,z,Math.max(w,d)*.58);if(id){doorFor({x,z,w,d,rot,name},id);const lb=labelSprite(name,'#ffd9b0',10,'700 24px Inter,sans-serif');lb.position.set(x,kY+8,z);elvG.add(lb);}};
  house(cx,cz-40,14,10,0,'#6a2a3a','#a83a2a','elhall','Salão dos Cinco Elementos');
- house(cx+30,cz+4,10,8,-.4,'#6a4a2a','#8a2a1a','elshop','Empório de Ryūsen');
+ house(cx+30,cz+4,10,8,-.4,'#6a4a2a','#8a2a1a','elshop','Empório de Kurama');
  /* os cinco pavilhões elementais em círculo + totens */
  ELEM.forEach((E,i)=>{const a=i/5*6.2832+.63,r=36,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r,col=E[2],gc=E[3];
   if(Math.hypot(x-cx-30,z-cz-4)<12||Math.hypot(x-cx,z-cz+40)<14){}
@@ -10328,14 +10328,14 @@ const KRY={door:null,e:null,gate:null,pil:[],open:0,opening:false,arena:{x:ELV.x
  /* pilares de pedra da arena (cobertura contra o Cataclismo) */
  for(let i=0;i<4;i++){const a=i*1.5708+.785,x=KRY.arena.x+Math.cos(a)*21,z=KRY.arena.z+Math.sin(a)*21;cy(1.7,2.1,11,x,kY+5.5,z,'#5a4a50',10);B.add(bgeo(4,1,4),x,kY+11.4,z,1,1,1,0,'#4a3a40');G.add(sgeo(.55),x,kY+12.4,z,1,1,1,0,0xff6a3a);addPerm(x,z,2.3);KRY.pil.push({x,z});}
  const m=B.mesh(matB);m.castShadow=m.receiveShadow=true;elvG.add(m,G.mesh(matG));
- const lb=labelSprite('VILA RYŪSEN · Vila dos Elementos','#ffc8a0',24,'700 24px Inter,sans-serif');lb.position.set(cx,kY+17,cz);elvG.add(lb);}
+ const lb=labelSprite('VILA KURAMA · Vila dos Elementos','#ffc8a0',24,'700 24px Inter,sans-serif');lb.position.set(cx,kY+17,cz);elvG.add(lb);}
 /* moradores e mestres */
 const ELNPC=[];
 {const mk=(def,x,z)=>{const n=makeNpc(Object.assign({kind:'cit',lines:['...']},def),ELV.x+x,ELV.z+z,0);n.fixed=true;n.reg='elv';ELNPC.push(n);return n;};
  ELEM.forEach((E,i)=>{const a=i/5*6.2832+.63,x=Math.cos(a)*36+Math.cos(a+1.57)*0,z=Math.sin(a)*36;mk({n:E[4],role:'Mestre do '+E[1],col:E[2],hair:i%2?'#ffffff':'#2a1a1a',fem:E[4].startsWith('Mestra'),robe:true,kind:'elmaster',el:i,lines:['...']},x*.62,z*.62+(z>0?4:-4));});
  mk({n:'Mestre Selador Ryuko',role:'Selador de Bestas',col:'#2a1a3a',hair:'#d0d0e0',robe:true,kind:'elseal',lines:['...']},-14,52);
  [['Haru','Quem sobe a trilha sul ouve o portão respirar à noite.',-24,14],['Tsubaki','Meu avô diz que o portão nunca foi trancado por medo, e sim por respeito.',20,-18,true],['Kenzo','Cinco provas, cinco selos. Só então o portão cede.',-8,-22],['Nanami','Nunca pergunte à Anciã sobre o dia em que Kagemori queimou.',10,22,true],['Ryo','Treino com as chamas desde os seis anos. Ainda me queimo.',-34,-6],['Sora','O vento daqui carrega histórias de outras vilas.',36,-12,true]]
-  .forEach(([nm,l,x,z,fem])=>mk({n:nm,role:'Morador de Ryūsen',col:['#8a4a3a','#3a6a8a','#6a8a4a','#8a6a3a'][nm.length%4],hair:'#1e1410',fem:!!fem,lines:[l,'Ryūsen guarda os cinco elementos. Por isso guarda também o Portão.']},x,z));}
+  .forEach(([nm,l,x,z,fem])=>mk({n:nm,role:'Morador de Kurama',col:['#8a4a3a','#3a6a8a','#6a8a4a','#8a6a3a'][nm.length%4],hair:'#1e1410',fem:!!fem,lines:[l,'Kurama guarda os cinco elementos. Por isso guarda também o Portão.']},x,z));}
 const elvKillsNear=e=>Math.hypot(e.x-ELV.x,e.z-ELV.z)<460;
 const KR_LV=45;
 function elvTrialN(i){return 14+i*2;}
@@ -10345,10 +10345,10 @@ function kryReq(){const s=elvS(),n=ninS(),okL=P.lvl>=KR_LV,okS=n.sk>=1,m=v=>v?'�
 {const _t=talk;talk=function(n){const k=n&&n.kind;if(k!=='elshop'&&k!=='elchief'&&k!=='elmaster'&&k!=='elseal')return _t(n);n.ry=Math.atan2(P.x-n.x,P.z-n.z);const nm=n.n+' · '+n.role,s=elvS();s.seen=1;
  if(k==='elshop')return say(nm,[SHOPS.elv.greet],[{label:'Ver mercadorias',fn:()=>openShop('elv')},{label:'Sair'}]);
  if(k==='elchief'){const r=kryReq();
-  return say(nm,['Bem-vindo a Ryūsen, a vila dos cinco elementos.','Ao sul, sob a montanha, fica o Portão do Selo. Atrás dele dorme Kōryū, a Calamidade das Nove Caudas: uma besta, não uma deusa gentil.','Para abrir o portão é preciso:'].concat(r.lines,['Cada selo vem de uma prova. Fale com os cinco mestres dos pavilhões.','Se você abrir o portão, ela será solta. Não há como prender de novo sem derrotá-la.']),[{label:'Ouvir a lenda das Bestas',fn:()=>{if(typeof loreMenu==='function')loreMenu('Anciã Akane');}},{label:'Sair'}]);}
+  return say(nm,['Bem-vindo a Kurama, a vila dos cinco elementos.','Ao sul, sob a montanha, fica o Portão do Selo. Atrás dele dorme Kōryū, a Calamidade das Nove Caudas: uma besta, não uma deusa gentil.','Para abrir o portão é preciso:'].concat(r.lines,['Cada selo vem de uma prova. Fale com os cinco mestres dos pavilhões.','Se você abrir o portão, ela será solta. Não há como prender de novo sem derrotá-la.']),[{label:'Ouvir a lenda das Bestas',fn:()=>{if(typeof loreMenu==='function')loreMenu('Anciã Akane');}},{label:'Sair'}]);}
  if(k==='elmaster'){const i=n.el,E=ELEM[i],c=s.t[i],kk=s.k[i],N=elvTrialN(i);
-  if(c===2)return say(nm,['Você já domina a prova do '+E[1]+'. Meu selo está com você.'],[{label:'Repetir a prova (outro selo)',fn:()=>{s.t[i]=1;s.k[i]=0;save();say(nm,['Derrote '+N+' criaturas perto de Ryūsen de novo.'],null,null,true);}},{label:'Sair'}]);
-  if(c===0)return say(nm,['Eu guio os caminhos do '+E[1]+' ('+E[5]+').','Prove-se: derrote '+N+' criaturas ao redor de Ryūsen. Então lhe darei o Selo do '+E[1]+'.'],[{label:'Aceitar a prova',fn:()=>{s.t[i]=1;s.k[i]=0;save();say(nm,['Que o '+E[1]+' o acompanhe. Volte ao terminar.'],null,null,true);}},{label:'Sair'}]);
+  if(c===2)return say(nm,['Você já domina a prova do '+E[1]+'. Meu selo está com você.'],[{label:'Repetir a prova (outro selo)',fn:()=>{s.t[i]=1;s.k[i]=0;save();say(nm,['Derrote '+N+' criaturas perto de Kurama de novo.'],null,null,true);}},{label:'Sair'}]);
+  if(c===0)return say(nm,['Eu guio os caminhos do '+E[1]+' ('+E[5]+').','Prove-se: derrote '+N+' criaturas ao redor de Kurama. Então lhe darei o Selo do '+E[1]+'.'],[{label:'Aceitar a prova',fn:()=>{s.t[i]=1;s.k[i]=0;save();say(nm,['Que o '+E[1]+' o acompanhe. Volte ao terminar.'],null,null,true);}},{label:'Sair'}]);
   if(kk>=N)return say(nm,['Cumprida. O '+E[1]+' reconhece você.'],[{label:'Receber o Selo do '+E[1],fn:()=>{if(addItem('selo_'+E[0],1)){s.t[i]=2;save();supremeFx(E[3],false,'SELO DO '+E[1].toUpperCase());toast('Você recebeu o Selo do '+E[1]+'.');}}},{label:'Sair'}]);
   return say(nm,['A prova continua: '+kk+'/'+N+' criaturas derrotadas.'],null,null,true);}
  return kcSealerTalk(n,nm);};}
@@ -10400,7 +10400,7 @@ function kryOccluded(bx,bz,px,pz,pl){for(const p of (pl||KRY.pil)){const dx=px-b
 {const _nb=netBfx;netBfx=function(m){if(m&&+m.d>=1e5&&mode==='play'&&!DG.on&&P.hp>0){const x=+m.x,z=+m.z,r=+m.r,d=+m.d-1e5;if(!isFinite(x+z+d)||d<=0)return;if(Math.hypot(P.x-x,P.z-z)<r){const oc=kryOccluded(x,z,P.x,P.z);const a=ATKR;ATKR=null;hurtPlayer(Math.min(oc?d*.15:d,P.mhp*.9||d));ATKR=a;}return;}return _nb(m);};}
 {const _he=hurtEnemy;hurtEnemy=function(e,dmg,dx,dz,crit){if(e&&(e.kr||e.cob==='koryu'||e.en||e.cob==='enen')&&!e.dead){if(e.sealT>0)dmg*=1.35;if(e.kr&&KRY.rag)dmg*=1.15;}return _he.call(this,e,dmg,dx,dz,crit);};}
 function kryFind(){return enemies.find(e=>(e.kr||e.cob==='koryu'||e.en||e.cob==='enen')&&!e.dead&&Math.hypot(e.x-P.x,e.z-P.z)<95)||null;}
-function kryDoSeal(){if(mode!=='play'||KRY.cdS>0)return;const e=kryFind();if(!e)return toast('Kōryū não está por perto.');if(!takeItem('selo_conter',1))return toast('Você não tem Selo de Contenção (venda em Ryūsen).');
+function kryDoSeal(){if(mode!=='play'||KRY.cdS>0)return;const e=kryFind();if(!e)return toast('Kōryū não está por perto.');if(!takeItem('selo_conter',1))return toast('Você não tem Selo de Contenção (venda em Kurama).');
  KRY.cdS=10;e.sealT=6;burst(e.x,heightAt(e.x,e.z)+8,e.z,0xffb08a,30,9);risingRing(e.x,e.z,0xff9a6a,20,1.2,0,false);float(e.x,heightAt(e.x,e.z)+22,e.z,'SELO DE CONTENÇÃO!','#ffb08a');shake=Math.max(shake,.4);
  if(e.kr&&KRY.cat>0){KRY.cat=0;KRY.catFx&&KRY.catFx.forEach(o=>scene.remove(o));KRY.catFx=[];toast('Cataclismo interrompido pelo selamento!');}}
 function kryRingMesh(x,z,r,col,op){const m=new THREE.Mesh(new THREE.CircleGeometry(r,28),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op||.35,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,heightAt(x,z)+.2,z);scene.add(m);return m;}
@@ -10418,7 +10418,7 @@ function kryReal(){const a=KRY.arena,sc=4.3,x=a.x,z=a.z+8;spawnEnemy(x,z,'koryu'
   if(SRV.mode!=='solo'&&!(NET&&NET.on))return say('Portão do Selo',['Conecte-se ao servidor para enfrentar Kōryū com amigos.'],null,null,true);
   if(KRY.e&&!KRY.e.dead)return say('Portão do Selo',['O portão está aberto. Ela está lá fora, furiosa!'],null,null,true);
   if(r.wait>0)return say('Portão do Selo',['O selo do portão ainda se refaz.','Volte em '+Math.ceil(r.wait/60000)+' min.'],null,null,true);
-  return say('Portão do Selo',['Dois batentes de pedra negra, selados com cinco marcas elementais. Do outro lado, algo enorme respira.','Para abrir o portão é preciso:'].concat(r.lines,['Dica: leve Selos de Contenção (Empório de Ryūsen). Kōryū teme técnicas avançadas de selamento. Amigos ajudam: cada um precisa causar 5% do dano total para receber recompensas.']),r.ok?[{label:'Abrir o Portão do Selo',fn:()=>kryOpenGate()},{label:'Ainda não'}]:[{label:'Entendi'}],null,true);}
+  return say('Portão do Selo',['Dois batentes de pedra negra, selados com cinco marcas elementais. Do outro lado, algo enorme respira.','Para abrir o portão é preciso:'].concat(r.lines,['Dica: leve Selos de Contenção (Empório de Kurama). Kōryū teme técnicas avançadas de selamento. Amigos ajudam: cada um precisa causar 5% do dano total para receber recompensas.']),r.ok?[{label:'Abrir o Portão do Selo',fn:()=>kryOpenGate()},{label:'Ainda não'}]:[{label:'Entendi'}],null,true);}
  return _dt.apply(this,arguments);};}
 {const _um=updMagic;updMagic=function(dt){_um(dt);if(mode!=='play')return;const time=performance.now()/1000;
  KRY.cdS=Math.max(0,KRY.cdS-dt);
@@ -10481,7 +10481,7 @@ function kryReal(){const a=KRY.arena,sc=4.3,x=a.x,z=a.z+8;spawnEnemy(x,z,'koryu'
   if(co)s.rw2=Date.now()+10*60000;
   const kc=kcR();elvS().kk++;gainXP(40000);P.gold+=15000;addItem('nucleo_chama',1);let m=false;if(Math.random()<.01&&!kc.has){kc.has=1;m=true;addItem('manto_koryu',1);}
   supremeFx(0xff5a2a,true,'KŌRYŪ DERROTADA');
-  say('Kōryū',['A fera tomba, e as nove caudas se apagam, uma a uma.','"Isto... não é submissão... é o fim de uma era, humano."'].concat(m?['★ RARÍSSIMO (1%)! Você obteve o MANTO RUBRO DE KŌRYŪ! Use o botão Manto Rubro. O Mestre Selador Ryuko, em Ryūsen, libera suas muitas formas.']:[kc.has?'O Manto Rubro reconhece você de novo.':'O Manto Rubro não surgiu desta vez (1% de chance).'],['Você obteve um Núcleo de Chama.','Recompensas: +40000 XP, +15000 ouro.']),null,null,true);if(m)supremeFx(0xff2a1a,true,'MANTO RUBRO');save();}};}
+  say('Kōryū',['A fera tomba, e as nove caudas se apagam, uma a uma.','"Isto... não é submissão... é o fim de uma era, humano."'].concat(m?['★ RARÍSSIMO (1%)! Você obteve o MANTO RUBRO DE KŌRYŪ! Use o botão Manto Rubro. O Mestre Selador Ryuko, em Kurama, libera suas muitas formas.']:[kc.has?'O Manto Rubro reconhece você de novo.':'O Manto Rubro não surgiu desta vez (1% de chance).'],['Você obteve um Núcleo de Chama.','Recompensas: +40000 XP, +15000 ouro.']),null,null,true);if(m)supremeFx(0xff2a1a,true,'MANTO RUBRO');save();}};}
 {const _d=die;die=function(){_d.apply(this,arguments);if(KRY.e)kryDespawn('Você caiu.');};}
 
 /* =================== Manto Rubro de Kōryū: escada de formas (separada do manto de areia) =================== */
@@ -10501,7 +10501,7 @@ const KF=[
  {n:'Fusão Rubra',d:'Poder extremo: você e a besta se consomem. Dura 60 s e esgota o Manto por 1 hora.',m:[7.0,.15,1.4,20],xp:30000,nu:8,lv:90}];
 const KC={on:false,g:null,tails:[],bones:null,paws:null,halo:null,sage:null,beast:null,hid:false,orbs:[],clones:[],b1:null,b2:null,b3:null,cd:0,sp:0,fu:0,shell:null,gl:null};
 function kcMul(){if(!KC.on)return{atk:1,def:1,ms:1,drain:0};const k=kcS(),m=KF[Math.min(KC.f|0,k.u)].m;return{atk:m[0],def:m[1],ms:m[2],drain:m[3]};}
-function kcXp(n){const k=kcS();k.xp+=n;const nx=KF[k.u+1];if(nx&&k.xp>=nx.xp&&!(KC.say===k.u)){KC.say=k.u;toast('O Manto Rubro está pronto para evoluir: "'+nx.n+'". Fale com o Mestre Selador Ryuko, em Ryūsen.');}}
+function kcXp(n){const k=kcS();k.xp+=n;const nx=KF[k.u+1];if(nx&&k.xp>=nx.xp&&!(KC.say===k.u)){KC.say=k.u;toast('O Manto Rubro está pronto para evoluir: "'+nx.n+'". Fale com o Mestre Selador Ryuko, em Kurama.');}}
 function kcToggle(){const k=kcS();if(!k.has||mode!=='play')return;if(k.ex>Date.now())return toast('O Manto está esgotado (Fusão Rubra). Volte em '+Math.ceil((k.ex-Date.now())/60000)+' min.');
  KC.on=!KC.on;if(KC.on){NC.on=NC.hy=false;NC.fm=0;KC.f=k.cur;KC.fu=0;supremeFx(0xff3a1a,false,KF[k.cur].n.toUpperCase());if(P.mp<=2){KC.on=false;toast('Sem mana para manter o Manto.');}}}
 function kcCycle(){const k=kcS();if(!k.has||mode!=='play')return;k.cur=(k.cur+1)%(k.u+1);KC.f=k.cur;KC.fu=0;if(!KC.on){KC.on=true;NC.on=NC.hy=false;NC.fm=0;}supremeFx(k.cur>=5?0xffcf3a:0xff3a1a,k.cur>=4,KF[k.cur].n.toUpperCase());}
