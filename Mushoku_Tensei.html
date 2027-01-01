@@ -11465,4 +11465,33 @@ requestAnimationFrame(frame);
 })();
 </script>
 
+
+<style id="persistent-game-fullscreen-style">
+#gameFullscreenControl{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:100000;display:flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #d9c18e;border-radius:9px;background:rgba(11,29,48,.94);color:#f4dfb5;font:700 11px system-ui,sans-serif;box-shadow:0 4px 15px #0008;cursor:pointer;touch-action:manipulation}
+#gameFullscreenControl:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#gameFullscreenControl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:fullscreen{width:100%;height:100%;background:#0d1220}
+:fullscreen body{padding:0!important}
+</style>
+<button id="gameFullscreenControl" type="button" aria-label="Ativar tela cheia no jogo">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span>Tela cheia</span>
+</button>
+<script id="persistent-game-fullscreen-script">
+(function(){
+ const b=document.getElementById('gameFullscreenControl');
+ if(!b)return;
+ const label=b.querySelector('span');
+ function sync(){const active=!!document.fullscreenElement;label.textContent=active?'Sair da tela cheia':'Tela cheia';b.setAttribute('aria-label',active?'Sair da tela cheia':'Ativar tela cheia no jogo');}
+ b.addEventListener('click',function(){
+  if(document.fullscreenElement){
+   if(document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+   return;
+  }
+  const target=document.documentElement;
+  if(target.requestFullscreen)target.requestFullscreen().then(sync).catch(()=>{});
+ });
+ document.addEventListener('fullscreenchange',sync);
+ sync();
+})();
+</script>
 </body></html>
