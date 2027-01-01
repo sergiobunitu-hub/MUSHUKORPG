@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#315a75"/><stop offset="1" stop-color="#061321"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f8e4b8"/><stop offset="1" stop-color="#a87942"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="386" cy="120" r="58" fill="#dff8ff" opacity=".9"/>
+<path d="M60 360Q140 300 220 360T452 350V512H60Z" fill="#0a344a"/>
+<path d="M150 215Q95 95 205 104Q250 35 310 105Q420 95 365 225L330 190 185 190Z" fill="#9a6840"/>
+<path d="M174 184Q256 130 338 184L322 270Q300 325 256 325Q205 322 188 270Z" fill="#f1c9a6"/>
+<ellipse cx="218" cy="232" rx="18" ry="23" fill="#54a5bd"/><ellipse cx="294" cy="232" rx="18" ry="23" fill="#54a5bd"/>
+<circle cx="221" cy="236" r="8" fill="#14263b"/><circle cx="297" cy="236" r="8" fill="#14263b"/>
+<path d="M228 282Q256 300 284 282" fill="none" stroke="#9a5d51" stroke-width="9" stroke-linecap="round"/>
+<path d="M160 322Q256 292 352 322L420 512H92Z" fill="#54775b" stroke="url(#gold)" stroke-width="12"/>
+<path d="M255 322V512M174 358L130 500M338 358L382 500" stroke="#d8c394" stroke-width="10" fill="none"/>
+</svg>
