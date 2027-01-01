@@ -234,6 +234,19 @@ body:has(#stage[data-cb="1"]) .bar{height:9px}
 .tline{width:4px;height:16px;background:var(--line);align-self:center}.tline.on{background:#7be38a}
 .holdable{-webkit-touch-callout:none;user-select:none;cursor:pointer}.holding{outline:2px solid var(--accent);filter:brightness(1.35);transition:filter .45s}
 .sl div.act{border-color:var(--accent)}.sl div div{background:none;border:0;padding:0;margin-top:4px}
+/* Menu inicial temático de Mushoku Tensei */
+#scr:has(.menu-brand){background:radial-gradient(ellipse at 50% 18%,rgba(91,117,170,.45),transparent 58%),linear-gradient(145deg,rgba(7,12,27,.97),rgba(22,31,53,.96) 55%,rgba(48,35,28,.94));}
+#scr:has(.menu-brand) .card{max-width:560px;padding:clamp(18px,4vw,30px);border:1px solid rgba(255,207,133,.55);border-radius:20px;background:linear-gradient(155deg,rgba(25,39,67,.97),rgba(12,19,35,.98));box-shadow:0 22px 70px #000b,inset 0 1px 0 #fff2;}
+#scr:has(.menu-brand) #st{text-align:center;font-size:clamp(32px,7vw,48px);letter-spacing:.06em;color:#f6d49a;text-shadow:0 3px 0 #563d2a,0 0 24px #e7b96a55;margin-bottom:18px;}
+.menu-brand{text-align:center;padding:4px 10px 16px;}
+.menu-kicker{display:inline-block;color:#e6c58e;font-size:10px;font-weight:700;letter-spacing:.22em;}
+.menu-intro{margin:10px auto 0!important;color:#d4dced;font-size:14px!important;line-height:1.65;max-width:42ch!important;}
+#scr:has(.menu-brand) #sbtn{gap:10px;margin-top:0;}
+.menu-choice{border-color:#8c754e;background:linear-gradient(110deg,#26395c,#1b2944 70%,#302b2a);border-radius:12px;padding:13px 16px;transition:transform .16s,border-color .16s,filter .16s;}
+.menu-choice:hover,.menu-choice:focus-visible{background:linear-gradient(110deg,#344d77,#263858 70%,#44382c);border-color:#f3cf91;filter:brightness(1.08);transform:translateY(-1px);}
+.menu-choice>span{font-size:17px;color:#fff1d7;}
+.menu-choice small{color:#c3cde0;font-size:12px;}
+@media(max-width:480px){#scr:has(.menu-brand){padding:10px;}#scr:has(.menu-brand) .card{padding:16px;border-radius:15px;}#scr:has(.menu-brand) #st{font-size:34px;}}
 </style>
 
 <div id="app">
@@ -261,7 +274,7 @@ body:has(#stage[data-cb="1"]) .bar{height:9px}
     <div id="cine" hidden><div class="bar2 t"></div><div class="bar2 b"></div><div id="sub"></div><button class="tb" id="skip" type="button">Pular</button></div>
     <div id="dlg" hidden><div id="dwho"></div><p id="dtxt"></p><div id="dbtn"></div></div>
     <div id="panel" hidden></div>
-    <div id="scr"><div class="card"><h1 id="st">Reino de Aurelia 3D</h1><div id="sb"><p>Carregando o mundo...</p></div><div id="sbtn"></div></div></div>
+    <div id="scr"><div class="card"><h1 id="st">Mushoku Tensei</h1><div id="sb"><p>Carregando o mundo...</p></div><div id="sbtn"></div></div></div>
     <div id="flash"></div>
   </div>
 </div>
@@ -1733,14 +1746,14 @@ const SRV={mode:'solo',id:null};
 const SERVERS=[['BR-1','Brasil 1','Aberto'],['BR-2','Brasil 2','Aberto'],['US-1','América 1','Aberto']];
 function mainMenu(){
   setMode('title');
-  showScr('Reino de Aurelia',(sb,bx)=>{
-    sb.append(el('p',{text:'Você morreu. A história está só começando. Explore um mundo infinito, enfrente masmorras e jogue sozinho ou com amigos.'}));
+  showScr('MUSHOKU TENSEI',(sb,bx)=>{
+    sb.append(el('div',{class:'menu-brand'},el('span',{class:'menu-kicker',text:'UMA NOVA VIDA EM OUTRO MUNDO'}),el('p',{class:'menu-intro',text:'Explore um mundo de fantasia, conheça personagens, descubra masmorras e escreva sua própria jornada.'})));
     bx.append(
-      el('button',{class:'big',type:'button',onclick:()=>{audio();SRV.mode='solo';SRV.id=null;titleUI();}},el('span',{text:'Jogar solo'}),el('small',{text:'Sem multiplayer. Seu progresso fica salvo neste navegador.'})),
-      el('button',{class:'big',type:'button',onclick:()=>{audio();serversUI();}},el('span',{text:'Servidores'}),el('small',{text:'Jogue com outras pessoas que abrirem o mesmo servidor.'})),
-      el('button',{class:'big',type:'button',onclick:()=>{audio();accountScreen();}},el('span',{text:'Conta online'}),el('small',{text:NET.tok?'Conectado como '+NET.user+'. Save na nuvem.':'Entre para salvar seu personagem no servidor.'})),
-      el('button',{class:'big',type:'button',onclick:()=>{audio();passesScreen();}},el('span',{text:'Gamepasses'}),el('small',{text:'Vantagens e visuais. Comprados com ouro do jogo.'})),
-      el('button',{class:'big',type:'button',onclick:()=>{audio();settingsScreen();}},el('span',{text:'Configurações'}),el('small',{text:'Câmera, tela cheia, volume, distância e chat.'})));
+      el('button',{class:'big menu-choice',type:'button',onclick:()=>{audio();SRV.mode='solo';SRV.id=null;titleUI();}},el('span',{text:'Jogar solo'}),el('small',{text:'Sua jornada particular, salva neste dispositivo.'})),
+      el('button',{class:'big menu-choice',type:'button',onclick:()=>{audio();serversUI();}},el('span',{text:'Mundo global'}),el('small',{text:'Entre no mundo compartilhado com todos os jogadores.'})),
+      el('button',{class:'big menu-choice',type:'button',onclick:()=>{audio();accountScreen();}},el('span',{text:'Conta online'}),el('small',{text:NET.tok?'Conectado como '+NET.user+'. Save na nuvem.':'Entre para salvar seu personagem no servidor.'})),
+      el('button',{class:'big menu-choice',type:'button',onclick:()=>{audio();passesScreen();}},el('span',{text:'Gamepasses'}),el('small',{text:'Vantagens e visuais disponíveis no jogo.'})),
+      el('button',{class:'big menu-choice',type:'button',onclick:()=>{audio();settingsScreen();}},el('span',{text:'Configurações'}),el('small',{text:'Câmera, tela cheia, volume, distância e chat.'})));
   },true);
 }
 function subScreen(title,fill){
@@ -1759,7 +1772,7 @@ function serversUI(){
 function titleUI(){
   setMode('title');
   const sv=loadSave();let nm='Herói'+Math.floor(1000+Math.random()*9000);try{nm=localStorage.getItem('aurelia-name')||nm;}catch(e){}
-  showScr('Reino de Aurelia',(sb,bx)=>{
+  showScr('MUSHOKU TENSEI',(sb,bx)=>{
     const inp=el('input',{class:'in',id:'nameIn',maxlength:'14',value:nm,autocomplete:'off'});
     sb.append(el('p',{class:'hint',text:SRV.mode==='solo'?'Modo: solo (sem multiplayer)':'Servidor: '+SRV.id}),el('p',{class:'hint',text:'Nome do herói (aparece para os outros jogadores):'}),inp);
     const nameOf=()=>{const v=String(inp.value||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,14)||'Herói';try{localStorage.setItem('aurelia-name',v);}catch(e){}return v;};
@@ -5317,7 +5330,7 @@ const fend=e=>{if(e.pointerId===fid){fid=null;jx=jy=0;fring.style.display='none'
     el('p',{class:'hint',text:'Joystick flutuante: toque e arraste na metade esquerda da tela. Câmera: arraste na direita. Toque duplo na direita faz o dash. Ataque automático golpeia quem estiver perto.'}));};}
 
 /* =================== ETAPA 3: CIDADES VIVAS, ROTINAS, MERCADORES, EVENTOS E DIÁLOGOS =================== */
-const dayK=()=>{const t=((dayRef.t||0)%240+240)%240;return clamp((Math.cos(t/240*6.2832)+.3)/.8,0,1);};
+const dayK=()=>{const t=((dayRef.t||0)%336+336)%336;if(t<12)return t/12;if(t<228)return 1;if(t<240)return 1-(t-228)/12;return 0;};
 const isNight=()=>dayK()<.3,isDayT=()=>dayK()>.5;
 const REG=[['lago',221,-188,95],['orc',ORC.x,ORC.z,170],['slm',SLM.x,SLM.z,170],['elf',ELF.x,ELF.z,170],['aur',0,0,125]];
 const regOf=(x,z)=>{for(const r of REG)if(Math.hypot(x-r[1],z-r[2])<r[3])return r[0];return 'wild';};
@@ -7375,7 +7388,7 @@ const EVT=[
  {id:'caravana',t:'caravana',txt:'Uma grande caravana chegou: há mais mercadorias nas lojas.',mul:-.04,reg:'any',stk:2},
  {id:'guerra',t:'guerra',txt:'Rumores de guerra: armas e armaduras ficam mais caras.',mul:.1,reg:'any',arm:1},
  {id:'paz',t:'paz',txt:'Tratado de paz assinado: o comércio floresce.',mul:-.07,reg:'any'}];
-const dayN=()=>Math.floor((dayRef.t||0)/240);
+const dayN=()=>Math.floor((dayRef.t||0)/336);
 function evtsToday(){const d=dayN(),out=[];for(let i=0;i<2;i++){const r=hashS('evt'+d+'_'+i),e=EVT[r%EVT.length],regs=['aur','elf','orc','slm','lago'],rg=regs[(r>>>5)%5];if(!out.some(o=>o.e===e&&o.rg===rg))out.push({e,rg});}return out;}
 function dipOf(a,b){return DIPL.find(d=>(d[0]===a&&d[1]===b)||(d[0]===b&&d[1]===a));}
 
