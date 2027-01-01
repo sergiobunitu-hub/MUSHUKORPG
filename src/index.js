@@ -6,7 +6,7 @@ const safeJson = value => { try { return JSON.stringify(value); } catch { return
 const RATE_RULES = {
   pres: [18, 1000], chat: [6, 10000], npc: [8, 1000], npcreg: [2, 10000],
   mon: [20, 1000], monrm: [20, 1000], monhit: [20, 1000],
-  monkill: [8, 1000], monxfer: [12, 1000], bfx: [12, 1000]
+  monkill: [8, 1000], monxfer: [12, 1000], bfx: [12, 1000], wstate: [4, 1000]
 };
 function allowRate(attachment, type) {
   const now = Date.now();
@@ -115,6 +115,8 @@ export class RoomHub {
       ws.serializeAttachment(a);
       const host = this.hostId(room) === a.id;
       this.send(ws, { t: "hello", id: a.id, host });
+      const savedWorld = await this.ctx.storage.get("world:global") || { chests: [], bossDead: false, dkd: false, gate: false };
+      this.send(ws, { t: "worldstate", d: savedWorld });
       const savedNpcs = await this.ctx.storage.get("npcs:" + room);
       if (Array.isArray(savedNpcs) && savedNpcs.length) this.send(ws, { t: "npcinit", l: savedNpcs });
       this.publishPeers(room);
@@ -156,6 +158,24 @@ export class RoomHub {
       const d = m.d && typeof m.d === "object" ? m.d : {};
       const msg = { n: String(a.presence?.n || "Jogador").slice(0, 14), t: String(d.t || "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 140) };
       if (msg.t) this.broadcast(room, { t: "chat", d: msg });
+      return;
+    }
+
+    if (m.t === "wstate" && m.d && typeof m.d === "object") {
+      const old = await this.ctx.storage.get("world:global") || { chests: [], bossDead: false, dkd: false, gate: false };
+      const incoming = m.d;
+      const chests = [...new Set([...(Array.isArray(old.chests) ? old.chests : []), ...(Array.isArray(incoming.chests) ? incoming.chests : [])]
+        .filter(x => typeof x === "string" && x.length <= 40))].slice(0, 3000);
+      const next = {
+        chests,
+        bossDead: !!old.bossDead || !!incoming.bossDead,
+        dkd: !!old.dkd || !!incoming.dkd,
+        gate: !!old.gate || !!incoming.gate
+      };
+      if (safeJson(next) !== safeJson(old)) {
+        await this.ctx.storage.put("world:global", next);
+        this.broadcast(room, { t: "worldstate", d: next });
+      }
       return;
     }
 
