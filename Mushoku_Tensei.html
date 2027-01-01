@@ -1136,7 +1136,7 @@ function populate(c){
     for(let n=0;n<6;n++){
       const x=x0+hash(n,sd,71)*CH,z=z0+hash(n,sd,72)*CH,t=heightAt(x,z);
       if(Math.hypot(x,z)<66||t<1||t>9||slopeAt(x,z)>.5||onRoad(x,z)||nearCave(x,z)||blocked(x,z,1.2))continue;
-      const id=c.cx+','+c.cz;if(P.chests.includes(id)){P.chestRespawnAt=P.chestRespawnAt||{};const until=+P.chestRespawnAt[id]||0;if(until>Date.now())break;P.chests=P.chests.filter(v=>v!==id);delete P.chestRespawnAt[id];}
+      const id=c.cx+','+c.cz;if(P.chests.includes(id)){P.chestRespawnAt=P.chestRespawnAt||{};let until=+P.chestRespawnAt[id]||0;if(!until){P.chestRespawnAt[id]=until=Date.now()+900000;save();}if(until>Date.now())break;P.chests=P.chests.filter(v=>v!==id);delete P.chestRespawnAt[id];}
       const m=chestProto.clone();m.position.set(x,t,z);m.rotation.y=hash(n,sd,73)*6;c.group.add(m);c.chests.push({x,z,t,id,mesh:m,open:false});c.statics.push({x,z,r:.9});break;
     }
   }
@@ -1963,7 +1963,7 @@ function startPlay(){
 }
 function initEntities(){
   enemies.forEach(e=>dropMesh(e.mesh));enemies=[];floats.forEach(f=>f.el.remove());floats=[];
-  if(P.bossDead&&(!P.bossRespawnAt||Date.now()>=P.bossRespawnAt)){P.bossDead=false;P.bossRespawnAt=0;}if(!P.bossDead)spawnEnemy(CAVE.x,CAVE.z,'boss','grass');
+  if(P.bossDead&&!P.bossRespawnAt)P.bossRespawnAt=Date.now()+1800000;if(P.bossDead&&Date.now()>=P.bossRespawnAt){P.bossDead=false;P.bossRespawnAt=0;}if(!P.bossDead)spawnEnemy(CAVE.x,CAVE.z,'boss','grass');
 }
 function spawnEnemy(x,z,t,bm,scO){
   const T=ET[t],s=scO||(t==='boss'?1:1+Math.hypot(x,z)/220),mesh=makeEnemyModel(t,bm);
@@ -8108,7 +8108,7 @@ function applySharedWorldState(d){
   if(!d||typeof d!=='object')return;
   const oldBoss=!!P.bossDead,oldChests=JSON.stringify(P.chests||[]);
   P.chests=Array.isArray(d.chests)?[...new Set(d.chests.filter(x=>typeof x==='string'&&x.length<=40))].slice(0,3000):[];
-  P.chestRespawnAt=d.chestRespawnAt&&typeof d.chestRespawnAt==='object'?d.chestRespawnAt:{};P.bossRespawnAt=Math.max(+P.bossRespawnAt||0,+d.bossRespawnAt||0);
+  P.chestRespawnAt=d.chestRespawnAt&&typeof d.chestRespawnAt==='object'?d.chestRespawnAt:{};P.bossRespawnAt=Math.max(+P.bossRespawnAt||0,+d.bossRespawnAt||0);if(d.bossDead&&!P.bossRespawnAt)P.bossRespawnAt=Date.now()+1800000;
   P.bossDead=!!d.bossDead&&(!P.bossRespawnAt||Date.now()<P.bossRespawnAt);if(!P.bossDead)P.bossRespawnAt=0;P.dkd=!!d.dkd;P.gate=!!d.gate;
   if(P.bossDead){enemies.filter(e=>e.t==='boss').forEach(e=>dropMesh(e.mesh));enemies=enemies.filter(e=>e.t!=='boss');}
   else if(oldBoss&&mode==='play'&&!DG.on&&!enemies.some(e=>e.t==='boss'))spawnEnemy(CAVE.x,CAVE.z,'boss','grass');
