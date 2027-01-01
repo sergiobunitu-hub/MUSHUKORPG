@@ -9,10 +9,14 @@ const RATE_RULES = {
   monkill: [8, 1000], monxfer: [12, 1000], bfx: [12, 1000]
 };
 function allowRate(attachment, type) {
-  const rule = RATE_RULES[type];
-  if (!rule) return true;
   const now = Date.now();
   const rates = attachment.rates || (attachment.rates = {});
+  let total = rates.__all;
+  if (!total || now - total.start >= 1000) total = rates.__all = { start: now, count: 0 };
+  total.count++;
+  if (total.count > 100) return false;
+  const rule = RATE_RULES[type];
+  if (!rule) return true;
   let state = rates[type];
   if (!state || now - state.start >= rule[1]) state = rates[type] = { start: now, count: 0 };
   state.count++;
@@ -150,7 +154,7 @@ export class RoomHub {
 
     if (m.t === "chat") {
       const d = m.d && typeof m.d === "object" ? m.d : {};
-      const msg = { n: String(a.presence?.n || "Jogador").slice(0, 14), t: String(d.t || "").replace(/[\\u0000-\\u001f\\u007f]/g, "").trim().slice(0, 140) };
+      const msg = { n: String(a.presence?.n || "Jogador").slice(0, 14), t: String(d.t || "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 140) };
       if (msg.t) this.broadcast(room, { t: "chat", d: msg });
       return;
     }
