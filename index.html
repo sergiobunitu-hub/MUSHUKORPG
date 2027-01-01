@@ -40,7 +40,7 @@ h1{margin:0;color:var(--gold);font:800 clamp(29px,6vw,54px)/1.05 Georgia,serif;l
 .enter{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,440px);min-height:54px;margin:0 auto;padding:13px 20px;border:1px solid #f7dfac;border-radius:13px;background:linear-gradient(110deg,#987143,#e1bd7e 48%,#805b36);color:#20180d;text-decoration:none;font-size:15px;font-weight:900;letter-spacing:.16em;box-shadow:0 8px 24px #0007,inset 0 1px #fff9;transition:transform .15s,filter .15s}
 .enter:hover,.enter:focus-visible{transform:translateY(-2px);filter:brightness(1.12);outline:2px solid #fff5}
 .note{margin:10px 0 0;color:#9fb3c5;font-size:10px;letter-spacing:.08em}
-.fullscreen-btn{position:fixed;z-index:5;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #d9c18e99;border-radius:11px;background:#0b1d30ef;color:#f4dfb5;font:700 11px system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 5px 18px #0007;cursor:pointer}
+.fullscreen-btn{position:fixed;z-index:11;bottom:max(12px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));display:flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #d9c18e99;border-radius:11px;background:#0b1d30ef;color:#f4dfb5;font:700 11px system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 5px 18px #0007;cursor:pointer}
 .fullscreen-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .fullscreen-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .install-overlay{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:20px;background:#020812d9;backdrop-filter:blur(7px)}
@@ -53,7 +53,9 @@ h1{margin:0;color:var(--gold);font:800 clamp(29px,6vw,54px)/1.05 Georgia,serif;l
 .install-actions button{flex:1;min-height:44px;border-radius:10px;font-weight:800;cursor:pointer}
 .install-yes{border:1px solid #f7dfac;background:linear-gradient(110deg,#987143,#e1bd7e);color:#20180d}
 .install-no{border:1px solid #7890a6;background:#132b43;color:#e6edf4}
-#rotate{display:none;position:fixed;inset:0;z-index:10;place-items:center;padding:24px;background:#061321f5;text-align:center}
+#rotate{display:none;position:fixed;inset:0;z-index:10;place-items:center;padding:24px 24px 82px;background:#061321f5;text-align:center}
+#rotate.dismissed{display:none}
+.rotate-dismiss{display:block;margin:18px auto 0;padding:11px 17px;border:1px solid #d9c18e99;border-radius:10px;background:#17324a;color:#f4dfb5;font:700 12px system-ui,sans-serif;cursor:pointer}
 .rotate-icon{font-size:42px;display:block;animation:turn 1.8s ease-in-out infinite}
 @keyframes sea{to{transform:translateX(3%) translateY(7px)}}@keyframes float{50%{transform:translateY(-5px)}}@keyframes waves{to{transform:translateX(4%) translateY(7px)}}@keyframes shine{to{transform:translateX(100%)}}@keyframes kraken{50%{transform:translateY(-7px) rotate(2deg)}}@keyframes tentacle{to{rotate:12deg;translate:0 -7px}}@keyframes hero{50%{transform:translateY(-6px) rotate(-5deg)}}@keyframes staff{50%{transform:rotate(45deg)}}@keyframes spell{0%{transform:translate(-20px,15px) scale(.45);opacity:0}35%{opacity:1}100%{transform:translate(42px,-18px) scale(1.2);opacity:0}}@keyframes impact{0%,48%{transform:scale(.25);opacity:0}65%{transform:scale(1.35);opacity:.9}100%{transform:scale(1.8);opacity:0}}@keyframes turn{50%{transform:rotate(90deg)}}
 @media(orientation:portrait) and (max-width:900px){#rotate{display:grid}.panel{filter:blur(3px);pointer-events:none}}
@@ -106,7 +108,7 @@ Tela cheia
     </div>
   </div>
 </div>
-<div id="rotate"><div><span class="rotate-icon">↻</span><h2>Vire o celular na horizontal</h2><p>Esta aventura foi preparada para jogar com a tela deitada.</p></div></div>
+<div id="rotate"><div><span class="rotate-icon">↻</span><h2>Vire o celular na horizontal</h2><p>Esta aventura foi preparada para jogar com a tela deitada.</p><button class="rotate-dismiss" id="rotateDismiss" type="button">Continuar mesmo assim</button></div></div>
 <script>
 let deferredInstallPrompt=null;
 const installDialog=document.getElementById('installPrompt');
@@ -156,6 +158,9 @@ if('serviceWorker' in navigator){
 }else{
   window.addEventListener('load',()=>setTimeout(showInstallDialog,900));
 }
+document.getElementById('rotateDismiss').addEventListener('click',function(){
+  document.getElementById('rotate').classList.add('dismissed');
+});
 document.getElementById('fullscreen').addEventListener('click',function(){
   if(document.fullscreenElement){
     if(document.exitFullscreen)document.exitFullscreen().catch(()=>{});
