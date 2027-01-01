@@ -115,7 +115,7 @@ export class RoomHub {
       ws.serializeAttachment(a);
       const host = this.hostId(room) === a.id;
       this.send(ws, { t: "hello", id: a.id, host });
-      const savedWorld = await this.ctx.storage.get("world:global") || { chests: [], chestRespawnAt: {}, bossRespawnAt: 0, bossDead: false, dkd: false, gate: false };
+      const savedWorld = await this.ctx.storage.get("world:global") || { chests: [], chestRespawnAt: {}, herbRespawnAt: {}, bossRespawnAt: 0, bossDead: false, dkd: false, gate: false };
       this.send(ws, { t: "worldstate", d: savedWorld });
       const savedNpcs = await this.ctx.storage.get("npcs:" + room);
       if (Array.isArray(savedNpcs) && savedNpcs.length) this.send(ws, { t: "npcinit", l: savedNpcs });
@@ -166,17 +166,22 @@ export class RoomHub {
       const incoming = m.d;
       const chests = [...new Set([...(Array.isArray(old.chests) ? old.chests : []), ...(Array.isArray(incoming.chests) ? incoming.chests : [])]
         .filter(x => typeof x === "string" && x.length <= 40))].slice(0, 3000);
-      const chestRespawnAt = { ...(old.chestRespawnAt || {}) };
-      if (incoming.chestRespawnAt && typeof incoming.chestRespawnAt === "object") {
-        for (const [id, value] of Object.entries(incoming.chestRespawnAt).slice(0, 3000)) {
-          if (typeof id === "string" && id.length <= 40 && Number.isFinite(+value)) {
-            chestRespawnAt[id] = Math.max(+chestRespawnAt[id] || 0, +value);
+      const mergeTimers = (prior, nextValues, limit = 3000) => {
+        const out = { ...(prior || {}) };
+        if (nextValues && typeof nextValues === "object") {
+          for (const [id, value] of Object.entries(nextValues).slice(0, limit)) {
+            if (typeof id === "string" && id.length <= 48 && Number.isFinite(+value)) out[id] = Math.max(+out[id] || 0, +value);
           }
         }
-      }
+        const entries = Object.entries(out);
+        return entries.length > limit ? Object.fromEntries(entries.slice(-limit)) : out;
+      };
+      const chestRespawnAt = mergeTimers(old.chestRespawnAt, incoming.chestRespawnAt, 3000);
+      const herbRespawnAt = mergeTimers(old.herbRespawnAt, incoming.herbRespawnAt, 3000);
       const next = {
         chests,
         chestRespawnAt,
+        herbRespawnAt,
         bossRespawnAt: Math.max(+old.bossRespawnAt || 0, +incoming.bossRespawnAt || 0),
         bossDead: !!old.bossDead || !!incoming.bossDead,
         dkd: !!old.dkd || !!incoming.dkd,
