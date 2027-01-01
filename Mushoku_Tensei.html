@@ -937,9 +937,9 @@ CIT.push(
 const GUARDS=[{n:'Guarda do Portão',role:'Guarda',col:'#7f8da8',hair:'#3a2a1a',lines:['Bem-vindo a Aurélia! Mantenha a espada na bainha.','Monstros não passam daqui, mas respire fundo antes de sair.','Reencarnado? Fale com a Guilda primeiro.']}];
 
 /* ---------- estado ---------- */
-const defaults=()=>({name:'Herói',x:0,z:10,fa:Math.PI,hp:60,mp:60,run:true,dashCd:0,lvl:1,xp:0,gold:0,pts:5,at:{for:5,agi:5,vit:5,int:5,sor:5},cls:null,off:null,spins:10,codes:[],inv:{},eq:{weapon:null,body:'camisa_rasgada',legs:'short_velho',acc:null,head:null,neck:null,hands:null,feet:null,off:null,ring:null,ring2:null},crew:[],q:0,qs:'new',qp:0,chests:[],bossDead:false,king:false,dayT:10,look:{t:1,h:0,s:0,x:0},gp:[],dgs:0,gate:false,bank:0,dkd:false,freed:[],ws:[null,null,null],wi:0,wm:{},ench:{},aff:{},mounts:{},mount:null,age:18,born:'adult',race:null,sub:null,raidT:0,up:false,ver:0,serpent:0,seenElf:false,elfGift:false,chestRespawnAt:{},bossRespawnAt:0,track:null,sk:{lv:{},sel:null},rq:{},mem:{},rep:{},lq:null,lqn:0,evn:0});
+const defaults=()=>({name:'Herói',x:0,z:10,fa:Math.PI,hp:60,mp:60,run:true,dashCd:0,lvl:1,xp:0,gold:0,pts:5,at:{for:5,agi:5,vit:5,int:5,sor:5},cls:null,off:null,spins:10,codes:[],inv:{},eq:{weapon:null,body:'camisa_rasgada',legs:'short_velho',acc:null,head:null,neck:null,hands:null,feet:null,off:null,ring:null,ring2:null},crew:[],q:0,qs:'new',qp:0,chests:[],bossDead:false,king:false,dayT:10,look:{t:1,h:0,s:0,x:0},gp:[],dgs:0,gate:false,bank:0,dkd:false,freed:[],ws:[null,null,null],wi:0,wm:{},ench:{},aff:{},mounts:{},mount:null,age:18,born:'adult',race:null,sub:null,raidT:0,up:false,ver:0,serpent:0,seenElf:false,elfGift:false,chestRespawnAt:{},herbRespawnAt:{},bossRespawnAt:0,track:null,sk:{lv:{},sel:null},rq:{},mem:{},rep:{},lq:null,lqn:0,evn:0});
 const P=Object.assign(defaults(),{ra:Math.PI,atkCd:0,skCd:0,swing:0,spin:0,ifr:0,mv:false});
-const SAVE_KEYS=['name','x','z','fa','hp','lvl','xp','gold','pts','at','cls','off','spins','codes','inv','eq','crew','q','qs','qp','chests','chestRespawnAt','bossRespawnAt','bossDead','king','dayT','look','gp','dgs','gate','bank','dkd','freed','ws','wi','wm','ench','aff','mounts','mount','age','born','race','sub','raidT','up','ver','serpent','seenElf','elfGift','found','pets','pet','tamed','comp','orcGift','slimeGift','sk','rq'];
+const SAVE_KEYS=['name','x','z','fa','hp','lvl','xp','gold','pts','at','cls','off','spins','codes','inv','eq','crew','q','qs','qp','chests','chestRespawnAt','herbRespawnAt','bossRespawnAt','bossDead','king','dayT','look','gp','dgs','gate','bank','dkd','freed','ws','wi','wm','ench','aff','mounts','mount','age','born','race','sub','raidT','up','ver','serpent','seenElf','elfGift','found','pets','pet','tamed','comp','orcGift','slimeGift','sk','rq'];
 const D={A:{for:5,agi:5,vit:5,int:5,sor:5},maxhp:60,atk:2,def:0,spd:5.4,acd:.55,crit:.03,rng:1,skill:1.6,goldM:1,xpM:1};
 function recalc(){
   const A={for:P.at.for,agi:P.at.agi,vit:P.at.vit,int:P.at.int,sor:P.at.sor};
@@ -1123,7 +1123,7 @@ function populate(c){
   for(let n=0;n<(hash(c.cx,c.cz,63)<.08?5:0);n++){
     const x=x0+hash(n,sd,61)*CH,z=z0+hash(n,sd,62)*CH,t=heightAt(x,z);
     if(Math.hypot(x,z)<62||t<1||t>8||slopeAt(x,z)>.6||biomeAt(x,z)!=='grass'||blocked(x,z,.8))continue;
-    const m=herbProto.clone();m.position.set(x,t,z);c.group.add(m);c.herbs.push({x,z,t,alive:true,tm:0,mesh:m});
+    const m=herbProto.clone();m.position.set(x,t,z);const hid=x.toFixed(1)+','+z.toFixed(1),until=+(P.herbRespawnAt||{})[hid]||0,alive=until<=Date.now();m.visible=alive;c.group.add(m);c.herbs.push({x,z,t,id:hid,alive,tm:Math.max(0,(until-Date.now())/1000),respawnAt:alive?0:until,mesh:m});
   }
   if(hash(c.cx,c.cz,55)<.04&&Math.hypot(x0+16,z0+16)>96){
     for(let n=0;n<8;n++){
@@ -2199,8 +2199,8 @@ function update(dt){
     if(n.wx||n.wz){const nx=n.x+n.wx*1.6,nz=n.z+n.wz*1.6;if(Math.hypot(nx-n.cx,nz-n.cz)<n.lr){if(tryMove(n,n.wx*1.3*dt,n.wz*1.3*dt,.5)){n.ry=Math.atan2(n.wx,n.wz);n.mv=true;}}else{n.wx=-n.wx;n.wz=-n.wz;}}
   }
   if(!DG.on)for(const h of allHerbs()){
-    if(h.alive){if(Math.hypot(h.x-P.x,h.z-P.z)<1.5){h.alive=false;h.tm=300;h.mesh.visible=false;if(addItem('erva')){P.hp=Math.min(D.maxhp,P.hp+10);float(h.x,h.t+1.5,h.z,'+1 Erva','#9dffa3');prog('herb');}}}
-    else{h.tm-=dt;if(h.tm<=0){h.alive=true;h.mesh.visible=true;}}
+    if(h.alive){if(Math.hypot(h.x-P.x,h.z-P.z)<1.5){h.alive=false;h.respawnAt=Date.now()+300000;P.herbRespawnAt=P.herbRespawnAt||{};P.herbRespawnAt[h.id]=h.respawnAt;h.tm=300;h.mesh.visible=false;if(addItem('erva')){P.hp=Math.min(D.maxhp,P.hp+10);float(h.x,h.t+1.5,h.z,'+1 Erva','#9dffa3');prog('herb');save();}}}
+    else if(Date.now()>=h.respawnAt){h.alive=true;h.respawnAt=0;h.tm=0;delete (P.herbRespawnAt||{})[h.id];h.mesh.visible=true;save();}
   }
   updateCrew(dt);
   spawnT-=dt;if(spawnT<=0&&!DG.on){spawnT=.45;if(enemies.length<(P.lvl<5?48:64))spawnNear();}
@@ -8108,7 +8108,7 @@ function applySharedWorldState(d){
   if(!d||typeof d!=='object')return;
   const oldBoss=!!P.bossDead,oldChests=JSON.stringify(P.chests||[]);
   P.chests=Array.isArray(d.chests)?[...new Set(d.chests.filter(x=>typeof x==='string'&&x.length<=40))].slice(0,3000):[];
-  P.chestRespawnAt=d.chestRespawnAt&&typeof d.chestRespawnAt==='object'?d.chestRespawnAt:{};P.bossRespawnAt=Math.max(+P.bossRespawnAt||0,+d.bossRespawnAt||0);if(d.bossDead&&!P.bossRespawnAt)P.bossRespawnAt=Date.now()+1800000;
+  P.chestRespawnAt=d.chestRespawnAt&&typeof d.chestRespawnAt==='object'?d.chestRespawnAt:{};P.herbRespawnAt=d.herbRespawnAt&&typeof d.herbRespawnAt==='object'?d.herbRespawnAt:{};P.bossRespawnAt=Math.max(+P.bossRespawnAt||0,+d.bossRespawnAt||0);if(d.bossDead&&!P.bossRespawnAt)P.bossRespawnAt=Date.now()+1800000;
   P.bossDead=!!d.bossDead&&(!P.bossRespawnAt||Date.now()<P.bossRespawnAt);if(!P.bossDead)P.bossRespawnAt=0;P.dkd=!!d.dkd;P.gate=!!d.gate;
   if(P.bossDead){enemies.filter(e=>e.t==='boss').forEach(e=>dropMesh(e.mesh));enemies=enemies.filter(e=>e.t!=='boss');}
   else if(oldBoss&&mode==='play'&&!DG.on&&!enemies.some(e=>e.t==='boss'))spawnEnemy(CAVE.x,CAVE.z,'boss','grass');
@@ -11205,7 +11205,7 @@ loadSave=function(){
 {const _worldSave=save;save=function(){
   const r=_worldSave.apply(this,arguments);
   if(mode==='play'&&SRV.mode==='solo'&&!STY.on){
-    try{localStorage.setItem('aurelia3d-solo-world-v1',JSON.stringify({seed:Number(P.wsd||WS)||0,chests:Array.isArray(P.chests)?P.chests:[],chestRespawnAt:P.chestRespawnAt||{},bossRespawnAt:+P.bossRespawnAt||0,bossDead:!!P.bossDead,dkd:!!P.dkd,gate:!!P.gate,dayT:dayRef.t}));}catch(e){}
+    try{localStorage.setItem('aurelia3d-solo-world-v1',JSON.stringify({seed:Number(P.wsd||WS)||0,chests:Array.isArray(P.chests)?P.chests:[],chestRespawnAt:P.chestRespawnAt||{},herbRespawnAt:P.herbRespawnAt||{},bossRespawnAt:+P.bossRespawnAt||0,bossDead:!!P.bossDead,dkd:!!P.dkd,gate:!!P.gate,dayT:dayRef.t}));}catch(e){}
   }
   if(mode==='play'&&SRV.mode==='srv'&&NET.on&&NET.worldReady){
     netSend({t:'wstate',d:{chests:Array.isArray(P.chests)?P.chests:[],chestRespawnAt:P.chestRespawnAt||{},bossRespawnAt:+P.bossRespawnAt||0,bossDead:!!P.bossDead,dkd:!!P.dkd,gate:!!P.gate}});
