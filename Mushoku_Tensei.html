@@ -1541,7 +1541,7 @@ function renderDlg(){
   $('#dlg').hidden=false;
 }
 function typeDlg(dt){if(!dlg||!dlg.type)return;const f=dlgFull();if(dlg.chars<f.length){dlg.chars+=dt*38;$('#dtxt').textContent=f.slice(0,Math.floor(dlg.chars));}}
-function showScr(title,fn,clear){$('#scr').classList.remove('low','bookscr');$('#scr').classList.toggle('title',mode==='title');$('#st').textContent=title;const sb=$('#sb'),bx=$('#sbtn');sb.innerHTML='';bx.innerHTML='';fn(sb,bx);$('#scr').classList.toggle('clear',!!clear);$('#scr').hidden=false;}
+function showScr(title,fn,clear){$('#scr').classList.remove('low','bookscr');$('#scr').classList.toggle('title',mode==='title');$('#st').textContent=title;const sb=$('#sb'),bx=$('#sbtn');sb.classList.remove('entry-screen');sb.innerHTML='';bx.innerHTML='';fn(sb,bx);$('#scr').classList.toggle('clear',!!clear);$('#scr').hidden=false;}
 function hideScr(){$('#scr').hidden=true;$('#scr').classList.remove('low','bookscr');}
 const uiBlocked=()=>!!CUT||mode!=='play'||!!dlg||panelOpen||(typeof mapOpen!=='undefined'&&mapOpen)||!$('#scr').hidden||fading;
 function flashTo(v,ms){const f=$('#flash');f.style.transition='opacity '+(ms||600)+'ms';f.style.background='#fff';f.style.opacity=v;}
