@@ -4236,7 +4236,7 @@ atmos=function(t){_atmos(t);const k=CFG.expo||1;hemi.intensity*=k;sun.intensity*
 Object.assign(ET,{
   darkwolf:{n:'Lobo Sombrio',hp:120,atk:22,spd:5.4,xp:65,g:[15,30],r:1,ag:13,dr:[['couro_cru',.7,1,2],['presa',.5]]},
   ogre:{n:'Ogro',hp:290,atk:33,spd:2.8,xp:135,g:[35,70],r:1.5,ag:11,dr:[['couro_cru',.6,1,3],['martelo',.05],['pocao_g',.1]]},
-  poisonshroom:{n:'Cogumelo Vmatatabioso',hp:80,atk:18,spd:2.6,xp:40,g:[8,18],r:.9,ag:9,dr:[['cogumelo',.8,1,2],['erva',.3]]},
+  poisonshroom:{n:'Cogumelo Venenoso',hp:80,atk:18,spd:2.6,xp:40,g:[8,18],r:.9,ag:9,dr:[['cogumelo',.8,1,2],['erva',.3]]},
   wraith:{n:'Espectro',hp:130,atk:24,spd:3.6,xp:80,g:[18,36],r:.9,ag:12,dr:[['ecto',.8,1,2],['pocao_m',.12]]},
   fireel:{n:'Elemental de Fogo',hp:140,atk:25,spd:3.4,xp:90,g:[18,40],r:.9,ag:11,dr:[['cristal',.25],['pocao_m',.15]]},
   iceel:{n:'Elemental de Gelo',hp:150,atk:23,spd:3,xp:90,g:[18,40],r:.9,ag:11,dr:[['cristal',.25],['pelo_gelo',.3]]},
@@ -4855,7 +4855,7 @@ const SKD={
  s1:{n:'Lâminas Gêmeas',ic:'✖',mp:6,cd:4,d:'Dois cortes rápidos no inimigo mais próximo. Chance alta de crítico.',fn(L){const t=faceNear(6.5);P.spin=.25;if(!t){fxRing(P.x,P.z,3,0xcfd8ff,.3);return;}for(let i=0;i<2;i++)hitE(t,spow(L)*.8,Math.random()<.45);skBeam(P.x,P.z,t.x,t.z,0xcfd8ff,8);}},
  s2:{n:'Passo Sombrio',ic:'🌑',mp:14,cd:8,d:'Teletransporta para trás do inimigo mais próximo e acerta um crítico.',fn(L){const t=nearestEnemy(13);if(!t){toast('Nenhum inimigo ao alcance.');SKC.s2=0;P.mp+=14;return;}
    const dx=t.x-P.x,dz=t.z-P.z,q=Math.hypot(dx,dz)||1,nx=t.x+dx/q*1.7,nz=t.z+dz/q*1.7;burst(P.x,heightAt(P.x,P.z)+1,P.z,0x8a5aff,18,3);if(!blocked(nx,nz,.5,P.x,P.z)){P.x=nx;P.z=nz;}P.fa=Math.atan2(-dx,-dz)+Math.PI;P.ifr=Math.max(P.ifr,.4);hitE(t,spow(L)*1.9,true);burst(P.x,heightAt(P.x,P.z)+1,P.z,0x8a5aff,18,3);fxRing(P.x,P.z,3,0x8a5aff,.4);}},
- s3:{n:'Lâminas Vmatatabiosas',ic:'☠',mp:12,cd:10,d:'Envmatatabia todos por perto: dano contínuo por vários segundos.',fn(L){P.spin=.3;fxRing(P.x,P.z,5.2,0x8aff5a,.45);for(const e of foes(P.x,P.z,5.2)){e.dot={t:5+L,dmg:Math.round(spow(L)*.22),col:0x8aff5a};}}},
+ s3:{n:'Lâminas Venenosas',ic:'☠',mp:12,cd:10,d:'Envenena todos por perto: dano contínuo por vários segundos.',fn(L){P.spin=.3;fxRing(P.x,P.z,5.2,0x8aff5a,.45);for(const e of foes(P.x,P.z,5.2)){e.dot={t:5+L,dmg:Math.round(spow(L)*.22),col:0x8aff5a};}}},
  s4:{n:'Dança das Sombras',ic:'💨',mp:26,cd:17,d:'Fica intocável por instantes e golpeia tudo ao redor três vezes.',fn(L){P.ifr=Math.max(P.ifr,2.2);P.spin=.9;let n=0;const iv=setInterval(()=>{n++;fxRing(P.x,P.z,4.2,0x8a5aff,.3);for(const e of foes(P.x,P.z,4.2))hitE(e,spow(L)*.85,Math.random()<.3);if(n>=3||mode!=='play')clearInterval(iv);},300);}},
  r1:{n:'Tiro Perfurante',ic:'🏹',mp:6,cd:4,d:'Flecha potente que atravessa todos os inimigos em linha.',fn(L){faceNear(16);P.swing=.25;const fx=Math.sin(P.fa),fz=Math.cos(P.fa);for(const e of lineFoes(16,1.3))hitE(e,spow(L)*1.35,Math.random()<.25);tracer(P.x+fx,heightAt(P.x,P.z)+1.8,P.z+fz,P.x+fx*16,heightAt(P.x,P.z)+1.6,P.z+fz*16);skBeam(P.x,P.z,P.x+fx*16,P.z+fz*16,0xfff0a0,10);}},
  r2:{n:'Chuva de Flechas',ic:'🌧',mp:16,cd:11,d:'Uma saraivada cai sobre a área do alvo por 3 segundos.',fn(L){const t=faceNear(18),x=t?t.x:P.x+Math.sin(P.fa)*8,z=t?t.z:P.z+Math.cos(P.fa)*8;fxRing(x,z,6,0xfff0a0,.6);zone({kind:'dot',x,z,r:5.5,d:3,iv:.5,dmg:spow(L)*.42,col:0xfff0a0});}},
@@ -5080,7 +5080,7 @@ const PRIM={
  twin(L,o){const t=faceNear(6.5);P.spin=.25;if(!t){fxRing(P.x,P.z,3,o.col,.3);return;}for(let i=0;i<2;i++)hitE(t,spow(L)*(o.mul||.8),Math.random()<.45);skBeam(P.x,P.z,t.x,t.z,o.col,8);},
  smite(L,o){const t=nearestEnemy(15);if(!t){toast('Nenhum inimigo ao alcance.');return false;}faceNear(15);fxRing(t.x,t.z,4,o.col,.5);for(let i=0;i<10;i++)burst(t.x,heightAt(t.x,t.z)+i*1.2,t.z,o.col,2,.6);shake=.4;hitE(t,spow(L)*(o.mul||2.6),true);for(const e of foes(t.x,t.z,3.5)){if(e!==t)hitE(e,spow(L)*1.1,false);freeze(e,1.8);}}
 };
-const PRIMD={ring:'Golpe giratório em área.',wave:'Onda que fere e rouba vida, crescendo com Inteligência.',judge:'Luz que fere os inimigos e cura você por alvo atingido.',cone:'Golpe em leque à sua frente.',line:'Ataque que atravessa todos em linha reta.',fan:'Vários projéteis em leque.',bolt:'Projétil pesado que explode em área.',zoneT:'Área no alvo que fere continuamente.',strike:'Impactos repetidos sobre a área do alvo.',orbit:'Lâminas giram ao seu redor ferindo quem se aproxima.',dash:'Avanço em linha reta com invulnerabilidade breve.',blink:'Teletransporte para trás do inimigo, com crítico.',leap:'Salto até o alvo; a queda fere e atordoa.',vortex:'Puxa os inimigos para perto e os prende.',chain:'Descarga que salta de inimigo em inimigo.',drain:'Rouba a vida do alvo para você.',poison:'Envmatatabia todos por perto.',buff:'Aumenta o dano em 25% e cura um pouco.',heal:'Recupera vida.',shield:'Escudo que reduz muito o dano recebido.',summon:'Convoca aliados temporários. Escala com Inteligência.',execute:'Ataca o inimigo mais ferido; dano enorme se estiver fraco.',spin3:'Intocável por instantes, golpeia três vezes.',stun:'Fere e congela todos em volta.',twin:'Dois cortes rápidos com chance de crítico.',smite:'Golpe divino no alvo: dano alto, atordoa e atinge ao redor.'};
+const PRIMD={ring:'Golpe giratório em área.',wave:'Onda que fere e rouba vida, crescendo com Inteligência.',judge:'Luz que fere os inimigos e cura você por alvo atingido.',cone:'Golpe em leque à sua frente.',line:'Ataque que atravessa todos em linha reta.',fan:'Vários projéteis em leque.',bolt:'Projétil pesado que explode em área.',zoneT:'Área no alvo que fere continuamente.',strike:'Impactos repetidos sobre a área do alvo.',orbit:'Lâminas giram ao seu redor ferindo quem se aproxima.',dash:'Avanço em linha reta com invulnerabilidade breve.',blink:'Teletransporte para trás do inimigo, com crítico.',leap:'Salto até o alvo; a queda fere e atordoa.',vortex:'Puxa os inimigos para perto e os prende.',chain:'Descarga que salta de inimigo em inimigo.',drain:'Rouba a vida do alvo para você.',poison:'Envenena todos por perto.',buff:'Aumenta o dano em 25% e cura um pouco.',heal:'Recupera vida.',shield:'Escudo que reduz muito o dano recebido.',summon:'Convoca aliados temporários. Escala com Inteligência.',execute:'Ataca o inimigo mais ferido; dano enorme se estiver fraco.',spin3:'Intocável por instantes, golpeia três vezes.',stun:'Fere e congela todos em volta.',twin:'Dois cortes rápidos com chance de crítico.',smite:'Golpe divino no alvo: dano alto, atordoa e atinge ao redor.'};
 const PRIMC={ring:[8,5],wave:[10,5],judge:[14,8],cone:[10,6],line:[8,5],fan:[14,7],bolt:[14,6],zoneT:[18,12],strike:[34,18],orbit:[30,18],dash:[16,8],blink:[14,8],leap:[18,9],vortex:[28,14],chain:[22,9],drain:[18,9],poison:[12,10],buff:[22,24],heal:[14,8],shield:[22,20],summon:[28,20],execute:[24,12],spin3:[26,17],stun:[16,10],twin:[6,4],smite:[30,16]};
 /* cada classe: 4 habilidades [tipo, nome, ícone, cor, extras] */
 const KITS={
@@ -5088,10 +5088,10 @@ const KITS={
  aprendiz:[['ring','Martelada Giratória','🔨',0xffb060],['smite','Golpe de Bigorna','⚒',0xc8c8d0],['shield','Chapa de Ferro','🛡',0xb0b8c8],['buff','Aço Aquecido','🔥',0xff9a50]],
  pastor:[['heal','Cajado Acolhedor','🐑',0xbfe8a0],['bolt','Pedra de Funda','🪨',0xb0a090],['shield','Rebanho Protetor','🐏',0xf0f0f0],['buff','Assobio do Pastor','🎶',0xffe080]],
  monge:[['cone','Palma Ressonante','🖐',0xffd070,{r:8}],['dash','Passo da Brisa','🍃',0xcfe8ff],['ring','Giro do Dragão Oculto','🌀',0xffb050],['shield','Corpo de Ferro','🧘',0xffe0a0]],
- cacador:[['line','Flecha de Caça','🏹',0xc8e090],['poison','Dardo Vmatatabioso','🧪',0x8aff5a],['zoneT','Armadilha de Urso','🪤',0xb0a090,{r:5}],['fan','Disparo Duplo','🎯',0xffe08a,{n:4}]],
+ cacador:[['line','Flecha de Caça','🏹',0xc8e090],['poison','Dardo Venenoso','🧪',0x8aff5a],['zoneT','Armadilha de Urso','🪤',0xb0a090,{r:5}],['fan','Disparo Duplo','🎯',0xffe08a,{n:4}]],
  druida:[['heal','Raiz Curativa','🌿',0x7be38a],['zoneT','Espinhos do Bosque','🌵',0x7ad060,{r:6}],['stun','Cipós Prensores','🌱',0x6ab050],['summon','Chamado do Lobo','🐺',0xb0c0d0]],
  pirata:[['twin','Sabre e Pistola','⚔',0xe8d8a0],['dash','Abordagem','⚓',0xb0c8e0],['zoneT','Barril de Pólvora','🛢',0xff7a2a,{r:6}],['buff','Grog Corajoso','🍺',0xffd166]],
- ninja:[['fan','Chuva de Shurikens','✴',0xcfd8ff,{n:7}],['blink','Substituição','🪵',0x9a8ad0],['poison','Kunai Envmatatabiado','🗡',0x8aff5a],['stun','Cortina de Fumaça','💨',0xb0b0c0,{r:6}]],
+ ninja:[['fan','Chuva de Shurikens','✴',0xcfd8ff,{n:7}],['blink','Substituição','🪵',0x9a8ad0],['poison','Kunai Envenenado','🗡',0x8aff5a],['stun','Cortina de Fumaça','💨',0xb0b0c0,{r:6}]],
  elementalista:[['bolt','Lança de Fogo','🔥',0xff7a2a],['stun','Prisão de Gelo','❄',0x9fe8ff],['chain','Corrente de Raios','⚡',0xd8c8ff],['strike','Terremoto','🌋',0xc8a060]],
  cavaleiro_negro:[['smite','Golpe Sombrio','🗡',0x8a5aff],['drain','Dreno Maldito','🩸',0xff4a6a],['dash','Carga Negra','🐴',0x5a4a8a],['buff','Armadura Amaldiçoada','🛡',0x6a5a9a]],
  valquiria:[['leap','Mergulho Valquírico','🪽',0xfff0a0],['line','Lança Celeste','⚡',0xffe080,{r:15}],['shield','Escudo de Asas','🛡',0xfff0c0],['smite','Julgamento do Valhalla','⚔',0xffffff]],
@@ -5107,12 +5107,12 @@ const KITS={
  bardo:[['cone','Nota Estridente','🎵',0xff9ad0],['fan','Acordes Cortantes','🎶',0xffd0f0,{n:6}],['stun','Canção de Ninar','💤',0xa0b0ff],['buff','Hino de Guerra','🎺',0xffe080]],
  guerreiro:[['ring','Giro de Lâmina','⚔',0xffbf5e],['leap','Salto do Colosso','🏔',0xb08040],['dash','Investida','🐗',0xffe0a0],['buff','Grito de Guerra','📣',0xffd166]],
  arqueiro:[['line','Tiro Perfurante','🏹',0xfff0a0],['zoneT','Chuva de Flechas','🌧',0xfff0a0],['fan','Rajada','🎯',0xffe08a],['bolt','Flecha Explosiva','💥',0xff7a3a]],
- ladrao:[['twin','Lâminas Gêmeas','✖',0xcfd8ff],['poison','Adaga Envmatatabiada','🗡',0x8aff5a],['stun','Bomba de Fumaça','💨',0xb0b0c0,{r:6}],['blink','Truque de Mão','🃏',0xd8a0ff]],
+ ladrao:[['twin','Lâminas Gêmeas','✖',0xcfd8ff],['poison','Adaga Envenenada','🗡',0x8aff5a],['stun','Bomba de Fumaça','💨',0xb0b0c0,{r:6}],['blink','Truque de Mão','🃏',0xd8a0ff]],
  mago:[['bolt','Bola de Fogo','🔥',0xff7a2a],['chain','Raio Encadeado','⚡',0xd8c8ff],['stun','Nova de Gelo','❄',0x9fe8ff],['strike','Chuva de Meteoros','☄',0xff7a2a]],
  clerigo:[['heal','Cura Divina','✚',0x7be38a],['judge','Luz Purificadora','✨',0xfff0a0],['shield','Véu Sagrado','🛡',0x9fd0ff],['smite','Martelo da Fé','🔨',0xffe9a8]],
  paladino:[['smite','Martelo Sagrado','🔨',0xfff0a0],['judge','Julgamento','⚖',0xffe080],['shield','Barreira Sagrada','🛡',0x6ab8ff],['buff','Aura Divina','🌟',0xfff0a0]],
  necro:[['wave','Onda Sombria','🌑',0xb36bff],['summon','Invocar Esqueletos','💀',0x7fffd0],['drain','Drenar Vida','🩸',0xff4a6a],['zoneT','Nuvem de Peste','☣',0x8aff5a,{r:6.5,d:6,mul:.3}]],
- assassino:[['twin','Lâminas Fantasma','👤',0xa088ff,{mul:1}],['blink','Passo Sombrio','🌑',0x8a5aff],['poison','Lâminas Vmatatabiosas','☠',0x8aff5a],['spin3','Dança das Sombras','💨',0x8a5aff]],
+ assassino:[['twin','Lâminas Fantasma','👤',0xa088ff,{mul:1}],['blink','Passo Sombrio','🌑',0x8a5aff],['poison','Lâminas Venenosas','☠',0x8aff5a],['spin3','Dança das Sombras','💨',0x8a5aff]],
  samurai:[['line','Iaijutsu','⚔',0xe8f0ff,{r:14,w:1.8,mul:1.7}],['execute','Golpe de Misericórdia','🎌',0xff5a6a],['dash','Passo do Vento','🍃',0xcfe8ff],['orbit','Lâminas Espirituais','🌀',0xcfd8ff]],
  dragao:[['cone','Sopro do Dragão','🐉',0xff7a2a,{r:10,mul:1.8}],['leap','Mergulho Dracônico','🪽',0xff9a4a],['zoneT','Chama Persistente','🔥',0xff5a1a,{r:6}],['buff','Escamas Reais','🛡',0xffc060]],
  arquimago:[['strike','Tempestade Arcana','🌩',0xd8c8ff,{kind:'storm',mul:1}],['vortex','Singularidade','🌀',0xb08aff],['chain','Cadeia de Raios','⚡',0xe8e0ff],['bolt','Meteoro Único','☄',0xff6a1a,{mul:3.2}]],
@@ -6102,10 +6102,10 @@ const SKX={
  aprendiz:['whirl|blade|Martelo!','chop|axe|Bigorna!','raise|blade|Ferro firme!','raise|fire|Aquece!'],
  pastor:['raise|nature|Venham, ovelhinhas!','point|wind|Pedrada!','raise|holy|Fiquem juntos!','cast|sound|Fiiiu!'],
  monge:['thrust|wind|Hah!','dash|wind|Fluir!','whirl|wind|Giro!','raise|holy|Corpo de ferro!'],
- cacador:['point|wind|Na mira!','point|nature|Vmatatabio!','slam|axe|Caiu na armadilha!','point|wind|Disparo duplo!'],
+ cacador:['point|wind|Na mira!','point|nature|Veneno!','slam|axe|Caiu na armadilha!','point|wind|Disparo duplo!'],
  druida:['raise|nature|Cure, raiz!','cast|nature|Espinhos!','raise|nature|Cipós, prendam!','raise|nature|Irmão lobo!'],
  pirata:['*flurry|blade|Yo-ho!','dash|wind|Abordar!','slam|fire|Bum!','raise|blood|Grog!'],
- ninja:['point|blade|Shuriken!','dash|smoke|Substituição!','point|nature|Vmatatabio!','raise|smoke|Fumaça!'],
+ ninja:['point|blade|Shuriken!','dash|smoke|Substituição!','point|nature|Veneno!','raise|smoke|Fumaça!'],
  elementalista:['cast|fire|Fogo!','slam|ice|Gelo!','cast|bolt|Raio!','slam|arcane|Terra, trema!'],
  cavaleiro_negro:['*chop|shadow|Trevas!','point|blood|Sua vida!','dash|shadow|Carga!','raise|shadow|A escuridão me veste!'],
  valquiria:['jump|holy|Aos céus!','point|bolt|Lança!','raise|holy|Asas, protejam!','slam|holy|Valhalla!'],
@@ -6121,12 +6121,12 @@ const SKX={
  bardo:['cast|sound|Lá menor!','slash|sound|Acorde final!','raise|sound|Durma, bebê...','raise|sound|Cantem comigo!'],
  guerreiro:['*whirl|blade|Sintam o meu aço!','jump|axe|Pela montanha!','*dash|blade|Abram caminho!','raise|fire|PELA GLÓRIA!'],
  arqueiro:['point|wind|Direto ao alvo!','raise|wind|Chuva de flechas!','point|wind|Rajada!','point|fire|Boom!'],
- ladrao:['*flurry|blade|Dois por um!','*slash|nature|Um beijo vmatatabioso.','slam|smoke|Puff! Sumi!','dash|arcane|Olha a carta!'],
+ ladrao:['*flurry|blade|Dois por um!','*slash|nature|Um beijo venenoso.','slam|smoke|Puff! Sumi!','dash|arcane|Olha a carta!'],
  mago:['cast|fire|Ignis!','cast|bolt|Fulgur!','slam|ice|Glacies!','raise|fire|Que os céus ardam!'],
  clerigo:['raise|holy|Luz, cure!','raise|holy|Seja purificado!','raise|holy|Sob o véu da luz!','chop|holy|Martelo da fé!'],
  paladino:['*chop|holy|Pela luz sagrada!','slam|holy|Eu o julgo!','raise|holy|Ninguém passa!','raise|holy|Aura divina, me guie!'],
  necro:['cast|shadow|Sombras, devorem!','raise|shadow|Levantem-se, meus servos!','point|blood|Sua vida é minha.','cast|nature|Respirem a peste.'],
- assassino:['*flurry|shadow|Nas sombras...','dash|shadow|Atrás de você.','*slash|nature|Vmatatabio mortal.','*whirl|shadow|Dança da morte!'],
+ assassino:['*flurry|shadow|Nas sombras...','dash|shadow|Atrás de você.','*slash|nature|Veneno mortal.','*whirl|shadow|Dança da morte!'],
  samurai:['*slash|blade|Iai!','*chop|blade|Sua honra termina aqui.','*dash|wind|Vento, me leve!','raise|blade|Lâminas do espírito!'],
  dragao:['cast|fire|RAAAAWR!','jump|fire|Das alturas!','slam|fire|Queimem!','raise|fire|Escamas de ouro!'],
  arquimago:['raise|arcane|Tempestade, venha!','cast|arcane|Curvem-se ao vazio!','cast|bolt|Cadeia de raios!','chop|fire|METEORO!'],
@@ -6597,7 +6597,7 @@ function animBaby(g,t){
 /* =================== Etapa 5.1: efeitos de status, combos e reações =================== */
 let CTX=null,ATKR=null;
 const gtime=()=>performance.now()/1000;
-const STN={burn:{n:'Queimadura',ic:'🔥',col:'#ff7a2a',c:0xff7a2a,dot:1,max:6},freeze:{n:'Congelamento',ic:'❄',col:'#9fe8ff',c:0x9fe8ff,cc:1,max:2.4},slow:{n:'Lentidão',ic:'🐌',col:'#6aa8ff',c:0x6aa8ff,max:6},stun:{n:'Atordoamento',ic:'💫',col:'#ffe27a',c:0xffe27a,cc:1,max:1.8},poison:{n:'Vmatatabio',ic:'☠',col:'#8aff5a',c:0x8aff5a,dot:1,max:8},bleed:{n:'Sangramento',ic:'🩸',col:'#ff4a5a',c:0xff4a5a,dot:1,max:6},weak:{n:'Enfraquecimento',ic:'⬇',col:'#c08aff',c:0xc08aff,max:7},silence:{n:'Silêncio',ic:'🤐',col:'#d0d0d8',c:0xd0d0d8,max:3.5}};
+const STN={burn:{n:'Queimadura',ic:'🔥',col:'#ff7a2a',c:0xff7a2a,dot:1,max:6},freeze:{n:'Congelamento',ic:'❄',col:'#9fe8ff',c:0x9fe8ff,cc:1,max:2.4},slow:{n:'Lentidão',ic:'🐌',col:'#6aa8ff',c:0x6aa8ff,max:6},stun:{n:'Atordoamento',ic:'💫',col:'#ffe27a',c:0xffe27a,cc:1,max:1.8},poison:{n:'Veneno',ic:'☠',col:'#8aff5a',c:0x8aff5a,dot:1,max:8},bleed:{n:'Sangramento',ic:'🩸',col:'#ff4a5a',c:0xff4a5a,dot:1,max:6},weak:{n:'Enfraquecimento',ic:'⬇',col:'#c08aff',c:0xc08aff,max:7},silence:{n:'Silêncio',ic:'🤐',col:'#d0d0d8',c:0xd0d0d8,max:3.5}};
 const BOSSES=new Set(['boss','demonking','lich','ancestral','serpent']);
 const UNDEAD=['poison','bleed'],SPIRIT=['poison','bleed','burn','freeze'];
 const IMM={skeleton:UNDEAD,ghost:SPIRIT,wraith:SPIRIT,golem:UNDEAD,fireel:['burn','freeze'],iceel:['freeze','slow'],yeti:['freeze'],lich:UNDEAD,slime:['bleed'],boss:['bleed'],demonking:['burn'],ancestral:['poison']};
@@ -6798,7 +6798,7 @@ const SPEC_RAW={
  cacador:['rastreador|Rastreador|Nunca perde a trilha.|agi:4,ms:.06,hp:30|-|bolt,Flecha Rastreadora,🎯,0xc8e090,point,wind,Achei!','franco_atirador|Franco-atirador|Um tiro à distância.|crit:.08,rng:.15|exec|line,Tiro Distante,🔭,0xfff0a0,point,wind,Fim.'],
  druida:['guardiao_bosque|Guardião do Bosque|Casca de carvalho.|def:4,hp:50,res:.04|-|shield,Casca de Carvalho,🌳,0x9be8a0,raise,nature,Resistir!','mutaforma|Mutaforma|Garras e presas.|for:4,atk:.1,ls:.03|-|cone,Garras da Fera,🐾,0xd0a070,slash,blood,Grrr!'],
  pirata:['capitao|Capitão|Comanda e saqueia.|sor:4,gold:.3|-|buff,Ordem do Capitão,⚓,0xffd166,raise,blood,Remem!','corsario|Corsário|Lâmina e fúria no mar.|agi:4,crit:.06|opp|twin,Dança do Sabre,⚔,0xcfd8ff,flurry,blade,Ha!'],
- ninja:['shinobi|Shinobi|Silêncio e velocidade.|agi:5,crit:.08,ms:.06|opp|blink,Passo Fantasma,🌑,0x8a5aff,dash,shadow,Sumi!','mestre_vmatatabios|Mestre de Venenos|Toxinas letais.|atk:.1,sor:4|-|poison,Névoa Tóxica,☠,0x8aff5a,cast,nature,Respire!'],
+ ninja:['shinobi|Shinobi|Silêncio e velocidade.|agi:5,crit:.08,ms:.06|opp|blink,Passo Fantasma,🌑,0x8a5aff,dash,shadow,Sumi!','mestre_venenos|Mestre de Venenos|Toxinas letais.|atk:.1,sor:4|-|poison,Névoa Tóxica,☠,0x8aff5a,cast,nature,Respire!'],
  elementalista:['piromante|Piromante|Chamas vivas.|int:5,atk:.1,stp:.12|-|cone,Labareda,🔥,0xff7a2a,cast,fire,Queimem!','criomante|Criomante|Gelo eterno.|int:4,def:3,res:.05|-|stun,Congelar,❄,0x9fe8ff,slam,ice,Congelem!'],
  cavaleiro_negro:['carrasco|Carrasco|Executa os fracos.|atk:.12,crit:.05|exec|execute,Machado do Carrasco,🪓,0xff4a6a,chop,blood,Cabeça!','juramentado|Juramentado|Pacto com a escuridão.|hp:60,ls:.04|-|ring,Aura Maldita,🌑,0x8a5aff,slam,shadow,Sombra!'],
  valquiria:['escolhida|Escolhida de Odin|Bênção dos deuses.|for:4,atk:.1,hp:40|-|smite,Raio de Odin,⚡,0xffe080,raise,bolt,Odin!','guardia_celeste|Guardiã Celeste|Protege os caídos.|res:.06,rg:2,hp:50|-|wave,Pouso Sagrado,🪽,0xfff0c0,raise,holy,Resistam!'],
