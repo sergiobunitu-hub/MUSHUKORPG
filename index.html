@@ -130,19 +130,22 @@ document.getElementById('installLater').addEventListener('click',function(){
   localStorage.setItem('mushoku-install-dismissed','1');
   closeInstallDialog();
 });
+let installHelpShown=false;
 document.getElementById('installAccept').addEventListener('click',async function(){
+  if(installHelpShown){
+    localStorage.setItem('mushoku-install-dismissed','1');
+    closeInstallDialog();
+    return;
+  }
   if(deferredInstallPrompt){
     deferredInstallPrompt.prompt();
     await deferredInstallPrompt.userChoice;
     deferredInstallPrompt=null;
     closeInstallDialog();
   }else{
-    document.querySelector('#installPrompt .install-card p').textContent='Neste navegador, use o menu ⋮ e escolha “Instalar app” ou “Adicionar à tela inicial”.';
+    installHelpShown=true;
+    document.querySelector('#installPrompt .install-card p').textContent='Neste navegador, abra o menu ⋮ e escolha “Instalar app” ou “Adicionar à tela inicial”.';
     document.getElementById('installAccept').textContent='Entendi';
-    document.getElementById('installAccept').onclick=function(){
-      localStorage.setItem('mushoku-install-dismissed','1');
-      closeInstallDialog();
-    };
   }
 });
 if('serviceWorker' in navigator){
