@@ -17,6 +17,15 @@
 #scr:has(.menu-storybook) .menu-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px 16px;border-radius:10px}
 #scr:has(.menu-storybook) .menu-choice>span{font:700 16px var(--display);letter-spacing:.02em}
 #scr:has(.menu-storybook) .menu-choice small{max-width:54%;text-align:right;line-height:1.4}
+#scr:has(.entry-screen) .card:before{content:'';display:block;width:68px;height:76px;margin:0 auto 8px;border-radius:38% 38% 18% 18%;background:radial-gradient(ellipse at 50% 35%,#f0c7a2 0 19%,transparent 20%),radial-gradient(ellipse at 50% 23%,#a87543 0 31%,transparent 32%),radial-gradient(ellipse at 50% 82%,#5d8b61 0 34%,transparent 35%),radial-gradient(ellipse at 30% 40%,#a87543 0 15%,transparent 16%),radial-gradient(ellipse at 70% 40%,#a87543 0 15%,transparent 16%);filter:drop-shadow(0 5px 8px #0009);position:relative}
+#scr:has(.entry-screen) .card{position:relative}
+#scr:has(.entry-screen) #st{margin-top:0}
+#scr:has(.entry-screen) .entry-kraken{height:clamp(130px,27vw,178px);min-height:130px;margin:0 auto 12px;border-color:#8bc9d988}
+#scr:has(.entry-screen) .entry-kraken .load-kraken{width:clamp(72px,15vw,110px);height:clamp(72px,15vw,110px)}
+#scr:has(.entry-screen) .entry-kraken .load-hero{width:25px;height:56px}
+#scr:has(.entry-screen) .entry-kraken .load-schools{margin:6px auto 0}
+#scr:has(.entry-screen) .entry-kraken .load-schools span{font-size:8px;padding:2px 6px}
+#scr:has(.entry-screen) .entry-kraken .load-caption{font-size:9px!important;margin-top:5px!important}
 #scr:has(.entry-screen){text-align:center}
 #scr:has(.entry-screen) .card{max-width:500px;padding:clamp(20px,5vw,34px);border:1px solid #d2b27d99;border-radius:18px;background:linear-gradient(160deg,#15213aeF,#0a1122f5);box-shadow:0 24px 80px #000c,inset 0 1px #fff2}
 #scr:has(.entry-screen) #st{font-size:clamp(32px,8vw,50px);color:#f1d5a1;letter-spacing:.07em}
@@ -1924,6 +1933,7 @@ function titleUI(){
   const sv=loadSave();let nm='Herói'+Math.floor(1000+Math.random()*9000);try{nm=localStorage.getItem('aurelia-name')||nm;}catch(e){}
   showScr('MUSHOKU TENSEI',(sb,bx)=>{
     sb.classList.add('entry-screen');
+    appendKrakenShowcase(sb,'entry-kraken');
     sb.append(el('div',{class:'entry-hero'},el('span',{class:'entry-kicker',text:'SUA AVENTURA COMEÇA AGORA'}),el('p',{class:'entry-copy',text:'Uma nova vida. Um mundo desconhecido. Um destino que será escrito pelas suas escolhas.'}),el('span',{class:'entry-mode',text:SRV.mode==='solo'?'JORNADA INDIVIDUAL':'MUNDO GLOBAL · '+SRV.id})));
     const inp=el('input',{class:'in entry-name',id:'nameIn',maxlength:'14',value:nm,autocomplete:'off',placeholder:'Nome do seu personagem'});
     sb.append(el('label',{class:'entry-label',text:'NOME DO AVENTUREIRO'}),inp);
@@ -2075,13 +2085,16 @@ function afterSpin2(){
   const c=CLS[P.cls];
   say('Eluna',['Uma alma de '+c.n+'! Combina com você.','Suas roupas viraram trapos na viagem, e você chega sem nada. É assim mesmo, não reclame.','Vá, herói. E tente não morrer de novo tão rápido!'],null,beginAdventure,true);
 }
+function appendKrakenShowcase(sb,extraClass){
+  sb.append(el('div',{class:'kraken-load '+(extraClass||''),'role':'img','aria-label':'Rudeus enfrenta o Kraken das Marés com diferentes categorias de magia',html:'<div class="load-moon"></div><div class="load-tentacle t1"></div><div class="load-tentacle t2"></div><div class="load-tentacle t3"></div><div class="load-tentacle t4"></div><div class="load-kraken"></div><div class="load-hero"></div><div class="load-staff"></div><i class="load-spell"></i><i class="load-spell s2"></i><i class="load-spell s3"></i><i class="load-spell s4"></i><i class="load-spell s5"></i><i class="load-spell s6"></i><div class="load-impact"></div>'}));
+  sb.append(el('div',{class:'load-schools'},['Fogo','Água','Gelo','Raio','Vento','Terra','Luz','Trevas','Natureza','Arcana','Invocação','Cura'].map(x=>el('span',{text:x}))));
+  sb.append(el('p',{class:'load-caption',text:'RUDEUS CONTRA O KRAKEN DAS MARÉS'}));
+}
 function loadingBattle(done){
   setMode('play');
   showScr('ENTRANDO NO MUNDO',(sb,bx)=>{
     sb.append(el('p',{text:'Uma batalha lendária está prestes a começar'}));
-    sb.append(el('div',{class:'kraken-load','role':'img','aria-label':'Aventureiro dispara magias contra o Kraken em uma batalha cinematográfica',html:'<div class="load-moon"></div><div class="load-tentacle t1"></div><div class="load-tentacle t2"></div><div class="load-tentacle t3"></div><div class="load-tentacle t4"></div><div class="load-kraken"></div><div class="load-hero"></div><div class="load-staff"></div><i class="load-spell"></i><i class="load-spell s2"></i><i class="load-spell s3"></i><i class="load-spell s4"></i><i class="load-spell s5"></i><i class="load-spell s6"></i><div class="load-impact"></div>'}));
-    sb.append(el('div',{class:'load-schools'},['Fogo','Água','Gelo','Raio','Vento','Terra','Luz','Trevas','Natureza','Arcana','Invocação','Cura'].map(x=>el('span',{text:x}))));
-    sb.append(el('p',{class:'load-caption',text:'O HERÓI CONTRA O KRAKEN DAS MARÉS'}));
+    appendKrakenShowcase(sb,'');
     bx.append(el('div',{class:'load-progress'}));
   },true);
   $('#scr').classList.add('loading-screen');
@@ -2092,11 +2105,11 @@ function beginAdventure(){
   setTimeout(()=>{
     const of=OFF[P.off];P.gold=(of&&of.gold0)||0;P.pts+=(of&&of.pts)||0;P.eq={weapon:null,body:'camisa_rasgada',legs:'short_velho',acc:null};P.x=0;P.z=10;P.fa=Math.PI;dayRef.t=10;
     flashTo(0,900);
-    loadingBattle(()=>{startPlay();P.hp=D.maxhp;save();
-      say('Eluna',['Dica: abra o Menu para distribuir seus pontos de atributo.','Fale com Lúmina, na Guilda, para pegar sua primeira missão. Compre roupas e armas nas lojas ao redor da praça.']);});
+    startPlay();P.hp=D.maxhp;save();
+    say('Eluna',['Dica: abra o Menu para distribuir seus pontos de atributo.','Fale com Lúmina, na Guilda, para pegar sua primeira missão. Compre roupas e armas nas lojas ao redor da praça.']);
   },600);
 }
-function continueGame(sv,name){Object.assign(P,defaults(),sv);P.name=name;dayRef.t=sv.dayT||10;loadingBattle(()=>{startPlay();toast('Jornada retomada.');});}
+function continueGame(sv,name){Object.assign(P,defaults(),sv);P.name=name;dayRef.t=sv.dayT||10;startPlay();toast('Jornada retomada.');}
 function heavenUpdate(dt){
   heavenT+=dt;const e=hv.eluna;e.position.y=1.2+Math.sin(heavenT*1.5)*.25;hv.wings.forEach((w,i)=>{w.rotation.y=(i?-1:1)*(.25+Math.sin(heavenT*2)*.12);});
   if(heavenT>4){const k=clamp((heavenT-4)/2.5,0,1);heroH.rotation.x=-Math.PI/2*(1-k);heroH.position.y=.45*(1-k);heroH.rotation.y=Math.PI;heroH.position.z=3;}
