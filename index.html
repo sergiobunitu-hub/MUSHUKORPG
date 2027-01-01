@@ -75,7 +75,16 @@ h1{margin:0;color:var(--gold);font:800 clamp(29px,6vw,54px)/1.05 Georgia,serif;l
 </main>
 <div id="rotate"><div><span class="rotate-icon">↻</span><h2>Vire o celular na horizontal</h2><p>Esta aventura foi preparada para jogar com a tela deitada.</p></div></div>
 <script>
-document.getElementById('enter').addEventListener('click',function(ev){
+function enterLandscapeFullscreen(){
+  if(!window.matchMedia('(orientation: landscape)').matches)return;
+  try{
+    if(document.documentElement.requestFullscreen&&!document.fullscreenElement){
+      const p=document.documentElement.requestFullscreen();
+      if(p&&p.catch)p.catch(()=>{});
+    }
+  }catch(e){}
+}
+document.getElementById('enter').addEventListener('click',function(){
   try{
     if(document.documentElement.requestFullscreen&&!document.fullscreenElement){
       const p=document.documentElement.requestFullscreen();
@@ -86,6 +95,11 @@ document.getElementById('enter').addEventListener('click',function(ev){
       if(p&&p.catch)p.catch(()=>{});
     }
   }catch(e){}
+});
+window.addEventListener('orientationchange',enterLandscapeFullscreen);
+window.addEventListener('resize',enterLandscapeFullscreen);
+document.addEventListener('fullscreenchange',function(){
+  document.body.classList.toggle('is-fullscreen',!!document.fullscreenElement);
 });
 </script>
 </body>
