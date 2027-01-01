@@ -9163,18 +9163,28 @@ function storyMenu(){
   });
 }
 
-/* =================== Etapa 15: resolução dinâmica contra travadas =================== */
-const DYN={f:1,acc:0,n:0,lo:0,hi:0,on:true};
-function applyDyn(){try{const dpr=window.devicePixelRatio||1;renderer.setPixelRatio(Math.min(dpr,QPR[CFG.q]||1)*DYN.f);resize();}catch(e){}}
+/* =================== Etapa 15: resolução dinâmica adaptativa =================== */
+const DYN={f:1,acc:0,n:0,lo:0,hi:0,on:true,mobile:/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)};
+function dynBase(){const dpr=window.devicePixelRatio||1,cap=DYN.mobile?1.35:1.85;return Math.min(dpr,QPR[CFG.q]||1,cap);}
+function applyDyn(){
+  try{
+    renderer.setPixelRatio(dynBase()*DYN.f);
+    renderer.shadowMap.enabled=CFG.q>=2&&DYN.f>.72;
+    resize();
+  }catch(e){}
+}
 function dynRes(dt){
   if(!DYN.on||mode!=='play'||!(dt>0)||dt>.25)return;
-  DYN.acc+=dt;DYN.n++;if(DYN.acc<1.2)return;
+  DYN.acc+=dt;DYN.n++;if(DYN.acc<1)return;
   const avg=DYN.acc/DYN.n;DYN.acc=0;DYN.n=0;
-  if(avg>.0185){DYN.lo++;DYN.hi=0;}else if(avg<.0145){DYN.hi++;DYN.lo=0;}else{DYN.lo=0;DYN.hi=0;}
-  if(DYN.lo>=1&&DYN.f>.7){DYN.f=Math.max(.7,+(DYN.f-.1).toFixed(2));DYN.lo=0;applyDyn();}
-  else if(DYN.hi>=6&&DYN.f<1){DYN.f=Math.min(1,+(DYN.f+.05).toFixed(2));DYN.hi=0;applyDyn();}
+  if(avg>.0175){DYN.lo++;DYN.hi=0;}else if(avg<.014){DYN.hi++;DYN.lo=0;}else{DYN.lo=0;DYN.hi=0;}
+  if(DYN.lo>=1&&DYN.f>.58){
+    DYN.f=Math.max(.58,+(DYN.f-.1).toFixed(2));DYN.lo=0;applyDyn();
+  }else if(DYN.hi>=5&&DYN.f<1){
+    DYN.f=Math.min(1,+(DYN.f+.05).toFixed(2));DYN.hi=0;applyDyn();
+  }
 }
-{const _a=animate;animate=function(time,dt){_a(time,dt);dynRes(dt);if(DYN.f<.85&&parts.length>140)for(let i=0;i<parts.length-140;i++)parts[i].t=Math.min(parts[i].t,.05);};}
+{const _a=animate;animate=function(time,dt){_a(time,dt);dynRes(dt);if(DYN.f<.8&&parts.length>120)for(let i=0;i<parts.length-120;i++)parts[i].t=Math.min(parts[i].t,.05);};}
 /* interiores: tapete, quadros, plantas e brilho de lamparinas em todas as casas e lojas */
 {const _bi=buildInterior;buildInterior=function(sd){
   const g=_bi.apply(this,arguments),key=sd.style||sd.id;let h=0;for(const c of String(key+(sd.hk|0)))h=(h*31+c.charCodeAt(0))>>>0;
