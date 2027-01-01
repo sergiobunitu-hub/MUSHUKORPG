@@ -3,6 +3,22 @@ const MAX_PEERS_PER_ROOM = 40;
 const cleanRoom = value => String(value || "BR-1").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48) || "BR-1";
 const safeJson = value => { try { return JSON.stringify(value); } catch { return ""; } };
 
+const RATE_RULES = {
+  pres: [18, 1000], chat: [6, 10000], npc: [8, 1000], npcreg: [2, 10000],
+  mon: [20, 1000], monrm: [20, 1000], monhit: [20, 1000],
+  monkill: [8, 1000], monxfer: [12, 1000], bfx: [12, 1000]
+};
+function allowRate(attachment, type) {
+  const rule = RATE_RULES[type];
+  if (!rule) return true;
+  const now = Date.now();
+  const rates = attachment.rates || (attachment.rates = {});
+  let state = rates[type];
+  if (!state || now - state.start >= rule[1]) state = rates[type] = { start: now, count: 0 };
+  state.count++;
+  return state.count <= rule[0];
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -103,6 +119,12 @@ export class RoomHub {
 
     if (!a.room) return;
     const room = a.room;
+    if (!allowRate(a, m.t)) {
+      ws.serializeAttachment(a);
+      if (m.t === "chat") this.send(ws, { t: "err", e: "mensagens demais; aguarde um instante" });
+      return;
+    }
+    ws.serializeAttachment(a);
 
     if (m.t === "pres" && m.d && typeof m.d === "object") {
       const d = m.d;
@@ -120,7 +142,7 @@ export class RoomHub {
         lk: Array.isArray(d.lk) ? d.lk.slice(0, 7).map(v => Number(v) || 0) : []
       };
       ws.serializeAttachment(a);
-      this.publishPeers(room);
+      this.broadcast(room, { t: "peer", peer: a.id, presence: a.presence }, a.id);
       return;
     }
 
@@ -128,7 +150,7 @@ export class RoomHub {
 
     if (m.t === "chat") {
       const d = m.d && typeof m.d === "object" ? m.d : {};
-      const msg = { n: String(d.n || a.presence?.n || "Jogador").slice(0, 14), t: String(d.t || "").trim().slice(0, 140) };
+      const msg = { n: String(a.presence?.n || "Jogador").slice(0, 14), t: String(d.t || "").replace(/[\\u0000-\\u001f\\u007f]/g, "").trim().slice(0, 140) };
       if (msg.t) this.broadcast(room, { t: "chat", d: msg });
       return;
     }
