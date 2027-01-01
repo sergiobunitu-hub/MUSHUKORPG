@@ -567,7 +567,7 @@ const FACES=['Nenhuma','Cicatriz','Sardas','Pintura de guerra','Selo mágico','B
 const EXTRAS=['Nenhum','Orelhas de elfo','Orelhas de gato','Chifres de demônio','Auréola','Óculos','Bandana','Asas','Cauda de raposa'];
 function buildHair(u,style){
   const g=u.hairG;for(let i=g.children.length-1;i>=0;i--)g.remove(g.children[i]);const m=u.hairM;if(style===3)return;
-  const cap=new THREE.Mesh(HCAP,m);cap.position.set(0,.04,-.015);cap.rotation.x=-.42;g.add(cap);
+  if(style!==0){const cap=new THREE.Mesh(HCAP,m);cap.position.set(0,.04,-.015);cap.rotation.x=-.42;g.add(cap);}
   const tuft=(x,y,z,r,l,rx,rz)=>{const c=new THREE.Mesh(coneAG(r,l,8),m);c.position.set(x,y,z);c.rotation.x=rx||0;c.rotation.z=rz||0;g.add(c);return c;};
   const hi=u.hairHiM||m,hl=(x,y,z,r,l,rx,rz)=>{const c=new THREE.Mesh(coneAG(r,l,6),hi);c.position.set(x,y,z);c.rotation.x=rx||0;c.rotation.z=rz||0;c.scale.z=.5;g.add(c);return c;};
   if(style!==7&&style!==0){[-1,1].forEach(i=>hl(i*.13+.02,.285,.335,.04,.25,Math.PI-.32,i*.16));hl(0,.36,.12,.05,.3,Math.PI-1.1,0);}
@@ -2101,7 +2101,7 @@ function heavenUpdate(dt){
 }
 
 /* ---------- gameplay ---------- */
-function applyCasualBase(m){m.userData.armLowM.color.set('#34323b');m.userData.up.add(box(.235,.43,.035,PM('#e8e6df'),0,1.55,.205),box(.025,.57,.025,PM('#77727a'),0,1.55,.23));const shorts=new THREE.Mesh(new THREE.CylinderGeometry(.235,.22,.27,18),PM('#39465b'));shorts.position.set(0,.015,0);m.userData.up.add(shorts);}
+function applyCasualBase(m){m.userData.armLowM.color.set('#34323b');m.userData.up.add(box(.235,.43,.035,PM('#e8e6df'),0,1.55,.205),box(.025,.57,.025,PM('#77727a'),0,1.55,.23));}
 P.mesh=humanoid({body:'#34323b',legs:'#292a34',hair:'#2a1d12',boot:'#24232a',noBelt:true});applyCasualBase(P.mesh);shade(P.mesh,true,false);scene.add(P.mesh);
 let enemies=[],floats=[],crew=[],tracers=[],shake=0,spawnT=0,saveT=0,eid=0;
 const cam={yaw:0,pitch:.5,dist:9},keys={};let jx=0,jy=0,actHeld=false;
