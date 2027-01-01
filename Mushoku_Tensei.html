@@ -1565,13 +1565,25 @@ function skyUpdate(){
   skyDome.geometry.attributes.color.needsUpdate=true;
 }
 function atmos(t){
-  const v=Math.cos(((t%240)/240)*6.2832),k=clamp((v+.3)/.8,0,1);
+  // Ciclo real: 7 minutos de dia + 2 minutos de noite.
+  // dayRef.t avanca 0.8 unidades por segundo no loop principal.
+  const cycle=432,day=336,dawn=16,dusk=16;
+  const phase=((t%cycle)+cycle)%cycle;
+  let k=0,v=0;
+  if(phase<dawn){
+    const x=phase/dawn;k=x*x*(3-2*x);
+  }else if(phase<day-dusk){
+    k=1;
+  }else if(phase<day){
+    const x=(day-phase)/dusk;k=x*x*(3-2*x);
+  }
+  v=k*2-1;
   skyK=k;scene.background.copy(skyNight).lerp(skyDay,k);scene.fog.color.copy(scene.background);
   hemi.intensity=.22+.44*k;sun.intensity=.06+.6*k;sun.color.copy(sunWarm).lerp(sunWhite,k);
   stars.material.opacity=1-k;stars.position.copy(camera.position);
   sd3.set(-.5,v*1.1,.55).normalize();
-  sunMesh.position.copy(camera.position).addScaledVector(sd3,330);sunMesh.visible=sd3.y>-.08;
-  moonMesh.position.copy(camera.position).addScaledVector(sd3,-330);moonMesh.visible=sd3.y<.08;
+  sunMesh.position.copy(camera.position).addScaledVector(sd3,330);sunMesh.visible=k>.08;
+  moonMesh.position.copy(camera.position).addScaledVector(sd3,-330);moonMesh.visible=k<.92;
 }
 
 /* ---------- interface ---------- */
@@ -2211,7 +2223,7 @@ function talk(n){
   switch(n.kind){
     case 'guild':return talkGuild(n);
     case 'inn':return say(nm,['Bem-vindo à Pousada Lua Cheia, '+P.name+'! Uma cama macia e um café da manhã custam só 10 de ouro.'],[
-      {label:'Descansar (10 ouro)',fn:()=>{if(P.gold<10){toast('Ouro insuficiente.');return;}P.gold-=10;fadeBlack(()=>{P.hp=D.maxhp;dayRef.t=185;save();toast('Você acordou descansado ao amanhecer.');});}},
+      {label:'Descansar (10 ouro)',fn:()=>{if(P.gold<10){toast('Ouro insuficiente.');return;}P.gold-=10;fadeBlack(()=>{P.hp=D.maxhp;dayRef.t=0;save();toast('Você acordou descansado ao amanhecer.');});}},
       {label:'Comer carne (22 ouro)',fn:()=>{if(P.gold>=22){P.gold-=22;P.hp=Math.min(D.maxhp,P.hp+60);toast('Que carne boa! +60 PV.');save();}else toast('Ouro insuficiente.');}},
       {label:'Sair'}]);
     case 'smith':case 'alch':case 'tailor':case 'mage':return say(nm,[SHOPS[n.shop].greet],[{label:'Ver mercadorias',fn:()=>openShop(n.shop)},{label:'Sair'}]);
