@@ -8106,13 +8106,13 @@ const netNpcOk=n=>n&&!n.fixed&&n.mesh&&n.hx!==undefined;
 function netSend(o){const s=NET.sock;if(s&&s.readyState===1){try{s.send(JSON.stringify(o));return true;}catch(e){}}return false;}
 function applySharedWorldState(d){
   if(!d||typeof d!=='object')return;
-  const oldBoss=!!P.bossDead,oldChests=JSON.stringify(P.chests||[]);
+  const oldBoss=!!P.bossDead,oldChests=JSON.stringify(P.chests||[]),oldHerbs=JSON.stringify(P.herbRespawnAt||{});
   P.chests=Array.isArray(d.chests)?[...new Set(d.chests.filter(x=>typeof x==='string'&&x.length<=40))].slice(0,3000):[];
   P.chestRespawnAt=d.chestRespawnAt&&typeof d.chestRespawnAt==='object'?d.chestRespawnAt:{};P.herbRespawnAt=d.herbRespawnAt&&typeof d.herbRespawnAt==='object'?d.herbRespawnAt:{};P.bossRespawnAt=Math.max(+P.bossRespawnAt||0,+d.bossRespawnAt||0);if(d.bossDead&&!P.bossRespawnAt)P.bossRespawnAt=Date.now()+1800000;
   P.bossDead=!!d.bossDead&&(!P.bossRespawnAt||Date.now()<P.bossRespawnAt);if(!P.bossDead)P.bossRespawnAt=0;P.dkd=!!d.dkd;P.gate=!!d.gate;
   if(P.bossDead){enemies.filter(e=>e.t==='boss').forEach(e=>dropMesh(e.mesh));enemies=enemies.filter(e=>e.t!=='boss');}
   else if(oldBoss&&mode==='play'&&!DG.on&&!enemies.some(e=>e.t==='boss'))spawnEnemy(CAVE.x,CAVE.z,'boss','grass');
-  if(oldBoss!==P.bossDead||oldChests!==JSON.stringify(P.chests)){
+  if(oldBoss!==P.bossDead||oldChests!==JSON.stringify(P.chests)||oldHerbs!==JSON.stringify(P.herbRespawnAt||{})){
     for(const c of [...chunks.values()])unloadChunk(c);
     if(mode==='play')streamChunks(P.x,P.z,999);
   }
