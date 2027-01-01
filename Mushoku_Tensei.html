@@ -39,12 +39,12 @@
 @media(prefers-reduced-motion:reduce){.book-scene{animation:none;opacity:1;transform:none}.book-scene.scene-two,.book-scene.scene-three{display:none}}
 
 /* ===== Entrada cinematográfica leve: batalha contra o Kraken ===== */
-#scr.loading-screen{z-index:20;background:radial-gradient(ellipse at 50% 10%,#164c68 0%,#0a1b31 48%,#060b18 100%);overflow:auto}
+#scr.loading-screen{z-index:20;background:radial-gradient(ellipse at 50% 10%,#164c68 0%,#0a1b31 48%,#060b18 100%);overflow:auto}#scr.loading-screen.clear{background:radial-gradient(ellipse at 50% 10%,#164c68 0%,#0a1b31 48%,#060b18 100%)}
 #scr.loading-screen:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 18%,#b9efff55 0 1px,transparent 2px),radial-gradient(circle at 82% 28%,#b9efff66 0 1px,transparent 2px),radial-gradient(circle at 64% 12%,#b9efff44 0 1px,transparent 2px);pointer-events:none}
 #scr.loading-screen .card{width:min(760px,96vw);max-width:760px;padding:clamp(12px,2.5vw,22px);border:1px solid #80c7dc88;border-radius:18px;background:linear-gradient(155deg,#0d2940f5,#081626f7);box-shadow:0 24px 80px #000d,inset 0 1px #d8f8ff22}
 #scr.loading-screen #st{font:700 clamp(23px,4.5vw,34px)/1.15 var(--display);color:#d9f4ff;text-align:center;letter-spacing:.06em;margin-bottom:5px}
 #scr.loading-screen #sb>p{margin:0 auto 10px;text-align:center;color:#b9d8e5;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-#scr.loading-screen #sbtn{display:none}
+#scr.loading-screen #sbtn{display:block;margin-top:12px}
 .kraken-load{position:relative;height:clamp(190px,36vw,270px);min-height:180px;overflow:hidden;border:1px solid #6bb7d177;border-radius:13px;background:linear-gradient(180deg,#122c50 0%,#1b5874 52%,#09263c 53%,#061827 100%);isolation:isolate}
 .kraken-load:before{content:'';position:absolute;left:-10%;right:-10%;bottom:15%;height:34%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#2b9ab2aa,#07506c);box-shadow:0 -12px 35px #43d9e966;animation:loadWaves 3.2s ease-in-out infinite alternate}
 .kraken-load:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#c5f7ff16 50%,transparent 65%);transform:translateX(-100%);animation:loadShine 4.2s linear infinite;pointer-events:none}
