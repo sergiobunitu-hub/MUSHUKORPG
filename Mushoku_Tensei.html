@@ -11180,7 +11180,7 @@ loadSave=function(){
   if(!d)return null;
   if(SRV.mode==='solo'){
     let w=null;try{w=JSON.parse(localStorage.getItem('aurelia3d-solo-world-v1')||'null');}catch(e){}
-    if(w&&Number(w.seed)===Number(d.wsd||0)){
+    if(w&&Number.isFinite(Number(w.seed))){
       d.wsd=Number(w.seed)||0;d.chests=Array.isArray(w.chests)?w.chests:[];d.bossDead=!!w.bossDead;d.dkd=!!w.dkd;d.gate=!!w.gate;if(Number.isFinite(+w.dayT))d.dayT=+w.dayT;
     }else{
       try{localStorage.setItem('aurelia3d-solo-world-v1',JSON.stringify({seed:Number(d.wsd)||0,chests:Array.isArray(d.chests)?d.chests:[],bossDead:!!d.bossDead,dkd:!!d.dkd,gate:!!d.gate,dayT:Number(d.dayT)||10}));}catch(e){}
