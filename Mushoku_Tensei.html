@@ -1835,7 +1835,7 @@ function buildSettings(b){
     el('h4',{text:'TELA'}),el('div',{class:'row'},tg(document.fullscreenElement?'Sair da tela cheia (G)':'Tela cheia (G)',false,()=>{toggleFS();setTimeout(redo,300);})),
     slider('Volume','vol',0,1,.05,v=>Math.round(v*100)+'%'),
     slider('Sensibilidade da câmera','sens',.4,2,.1,v=>'x'+Number(v).toFixed(1)),
-    el('h4',{text:'DISTÂNCIA DE VISÃO'}),el('div',{class:'row'},[[2,'Curta'],[3,'Média'],[4,'Longa']].map(x=>tg(x[1],CFG.rad===x[0],()=>{CFG.rad=x[0];saveCfg();applyCfg();if(mode==='play')streamChunks(P.x,P.z,999);redo();}))),
+    el('h4',{text:'DISTÂNCIA DE VISÃO'}),el('div',{class:'row'},[[2,'Curta'],[3,'Média'],[4,'Longa']].map(x=>tg(x[1],CFG.rad===x[0],()=>{CFG.rad=x[0];saveCfg();applyCfg();if(mode==='play')streamChunks(P.x,P.z,2);redo();}))),
     el('h4',{text:'QUALIDADE GRÁFICA (sombras, nitidez e efeitos valem ao reabrir a página)'}),el('div',{class:'row'},QNAMES.map((nm,i)=>tg(nm,CFG.q===i,()=>{CFG.q=i;CFG.rad=QRAD[i];saveCfg();applyCfg();toast('Qualidade «'+nm+'»: distância ajustada agora; o resto ao recarregar a página.');redo();}))),
     el('h4',{text:'HUD E CONTROLES'}),
     slider('Tamanho dos botões','hs',.75,1.4,.05,v=>Math.round(v*100)+'%'),slider('Opacidade dos botões','ho',.35,1,.05,v=>Math.round(v*100)+'%'),
@@ -2157,7 +2157,7 @@ function prog(key){if(P.qs!=='active')return;const q=Q[P.q];if(!q||q.key!==key)r
 function startPlay(){
   setMode('play');$('#cine').hidden=true;heavenG.visible=false;streetG.visible=false;closeDlg();hideScr();
   P.ra=P.fa;setOutfit(P.mesh,P.eq);applyLooks();recalc();P.hp=clamp(P.hp||D.maxhp,1,D.maxhp);
-  streamChunks(P.x,P.z,999);initEntities();syncCrew();mpStart();
+  streamChunks(P.x,P.z,2);initEntities();syncCrew();mpStart();
 }
 function initEntities(){
   enemies.forEach(e=>dropMesh(e.mesh));enemies=[];floats.forEach(f=>f.el.remove());floats=[];
@@ -2604,7 +2604,7 @@ function leaveDungeon(toDoor){
   enemies.forEach(e=>dropMesh(e.mesh));enemies=[];dgChests.length=0;
   const d=dgInfo;dgInfo=null;
   if(toDoor&&d){const a=faceCenter(d.wx,d.wz);P.x=d.wx+Math.sin(a)*4;P.z=d.wz+Math.cos(a)*4;}
-  streamChunks(P.x,P.z,999);initEntities();syncCrew();crew.forEach((c,i)=>{c.x=P.x-1.5-i;c.z=P.z+1;});save();
+  streamChunks(P.x,P.z,2);initEntities();syncCrew();crew.forEach((c,i)=>{c.x=P.x-1.5-i;c.z=P.z+1;});save();
 }
 function fog_reset(){scene.fog.near=CH*RAD*.66;scene.fog.far=CH*RAD+4;}
 function doorTalk(d){
@@ -2778,7 +2778,7 @@ function enterInterior(sd){
 function leaveInterior(quiet){
   if(!INT.on)return;INT.on=false;DG.on=false;inG.visible=false;plight.intensity=0;worldVisible(true);fog_reset();
   const r=INT.ret||{x:0,z:10,fa:0};P.x=r.x+Math.sin(r.fa)*1.6;P.z=r.z+Math.cos(r.fa)*1.6;P.fa=r.fa;INT.npc=null;INT.gate=null;INT.st=[];
-  if(!quiet){streamChunks(P.x,P.z,999);initEntities();syncCrew();crew.forEach((c,i)=>{c.x=P.x-1.5-i;c.z=P.z+1;});save();}
+  if(!quiet){streamChunks(P.x,P.z,2);initEntities();syncCrew();crew.forEach((c,i)=>{c.x=P.x-1.5-i;c.z=P.z+1;});save();}
 }
 const outPos=()=>INT.on&&INT.ret?INT.ret:(DG.on&&dgInfo?{x:dgInfo.wx,z:dgInfo.wz}:{x:P.x,z:P.z});
 function gateTalk(){
@@ -3570,7 +3570,7 @@ killEnemy=function(e){
   if(id&&!ET[e.t].mount){const m=wmOf(id);if(m.lvl<10){m.xp+=Math.max(4,ET[e.t].xp*.5);while(m.lvl<10&&m.xp>=wmNeed(m.lvl)){m.xp-=wmNeed(m.lvl);m.lvl++;toast('Maestria de '+IT[id].n+' nível '+m.lvl+'! Segure o item na Bolsa.');sfx.rare();recalc();}}}
   _killEnemy(e);
   if(e.t==='serpent'){P.serpent=(P.serpent||0)+1;prog('serpent');P.spins+=5;clearTele();clearShots();R.won=true;
-    setTimeout(()=>say('Capitã Vela',['Nidhra caiu! A Guilda vai cantar isso por cem anos.','Os tesouros são seus. E a deusa mandou 5 giros de presente.'],[{label:'Voltar para Aurélia',fn:()=>fadeBlack(()=>{leaveDungeon(false);P.x=-26;P.z=2;streamChunks(P.x,P.z,999);closeRaid();})},{label:'Ficar mais um pouco'}]),900);}
+    setTimeout(()=>say('Capitã Vela',['Nidhra caiu! A Guilda vai cantar isso por cem anos.','Os tesouros são seus. E a deusa mandou 5 giros de presente.'],[{label:'Voltar para Aurélia',fn:()=>fadeBlack(()=>{leaveDungeon(false);P.x=-26;P.z=2;streamChunks(P.x,P.z,2);closeRaid();})},{label:'Ficar mais um pouco'}]),900);}
 };
 const _leaveDungeon=leaveDungeon;
 leaveDungeon=function(toDoor){const raid=dgInfo&&dgInfo.door&&dgInfo.door.raid;clearShots();clearTele();_leaveDungeon(toDoor);if(raid){R.floor=0;
@@ -8312,7 +8312,7 @@ function applySharedWorldState(d){
   else if(oldBoss&&mode==='play'&&!DG.on&&!enemies.some(e=>e.t==='boss'))spawnEnemy(CAVE.x,CAVE.z,'boss','grass');
   if(oldBoss!==P.bossDead||oldChests!==JSON.stringify(P.chests)||oldHerbs!==JSON.stringify(P.herbRespawnAt||{})){
     for(const c of [...chunks.values()])unloadChunk(c);
-    if(mode==='play')streamChunks(P.x,P.z,999);
+    if(mode==='play')streamChunks(P.x,P.z,2);
   }
   NET.worldReady=true;
 }
@@ -11494,7 +11494,7 @@ continueGame=function(sv,name){const r=sanitizeSave(sv);_continueGame12(r?r.data
 
 /* início */
 setCineLook('street');
-streamChunks(P.x,P.z,999);initEntities();recalc();hud();
+streamChunks(P.x,P.z,2);initEntities();recalc();hud();
 applyCfg();
 mainMenu();
 requestAnimationFrame(frame);
