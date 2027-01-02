@@ -2956,7 +2956,7 @@ function frame(now){
   if(mode==='cine')safe(()=>cineUpdate(dt));else if(mode==='heaven')safe(()=>heavenUpdate(dt));
   safe(()=>typeDlg(dt));
   if(mode==='play'||mode==='title'){
-    safe(()=>{if(!DG.on){streamChunks(P.x,P.z,2);atmos(dayRef.t);}});
+    safe(()=>{if(!DG.on){streamChunks(P.x,P.z,DYN.mobile?1:2);atmos(dayRef.t);}});
     safe(()=>animate(gt,dt));if(mode==='play')safe(updateNearbyLabels);safe(()=>updCam(dt,gt));safe(()=>wxUpdate(dt));safe(()=>shadowFollow());
     if(mode==='title')P.mesh.visible=false;
     if(mode==='play')safe(()=>{updOthers(dt,gt);presT-=dt;if(presT<=0){presT=.15;sendPresence();}});
@@ -3968,7 +3968,7 @@ function initPost(){
 }
 function pass(mat,target){PF.q.material=mat;renderer.setRenderTarget(target);renderer.render(PF.scn,PF.cam);}
 function renderFrame(sc,cm){
-  const F=CFG.fx,use=!postDead&&CFG.q>=2&&(F.aa||F.bloom||F.grade||F.vig||F.sharp||F.rays||F.ink||F.tilt);
+  const F=CFG.fx,use=!DYN.mobile&&!postDead&&CFG.q>=2&&(F.aa||F.bloom||F.grade||F.vig||F.sharp||F.rays||F.ink||F.tilt);
   if(!use){renderer.render(sc,cm);return;}
   try{
     if(!PF)initPost();
@@ -9437,7 +9437,7 @@ function storyMenu(){
 
 /* =================== Etapa 15: resolução dinâmica adaptativa =================== */
 const DYN={f:1,acc:0,n:0,lo:0,hi:0,on:true,mobile:/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)};
-function dynBase(){const dpr=window.devicePixelRatio||1,cap=DYN.mobile?1.15:1.55;return Math.min(dpr,QPR[CFG.q]||1,cap);}
+function dynBase(){const dpr=window.devicePixelRatio||1,cap=DYN.mobile?1.4:1.65;return Math.min(dpr,QPR[CFG.q]||1,cap);}
 function applyDyn(){
   try{
     renderer.setPixelRatio(dynBase()*DYN.f);
@@ -9449,11 +9449,13 @@ function dynRes(dt){
   if(!DYN.on||mode!=='play'||!(dt>0)||dt>.25)return;
   DYN.acc+=dt;DYN.n++;if(DYN.acc<1)return;
   const avg=DYN.acc/DYN.n;DYN.acc=0;DYN.n=0;
-  if(avg>.0175){DYN.lo++;DYN.hi=0;}else if(avg<.014){DYN.hi++;DYN.lo=0;}else{DYN.lo=0;DYN.hi=0;}
-  if(DYN.lo>=1&&DYN.f>.58){
-    DYN.f=Math.max(.58,+(DYN.f-.1).toFixed(2));DYN.lo=0;applyDyn();
-  }else if(DYN.hi>=5&&DYN.f<1){
-    DYN.f=Math.min(1,+(DYN.f+.05).toFixed(2));DYN.hi=0;applyDyn();
+  /* Ajuste gradual: evita derrubar a imagem para resolução minúscula por qualquer oscilação. */
+  const floor=DYN.mobile?.78:.68;
+  if(avg>.033){DYN.lo++;DYN.hi=0;}else if(avg<.026){DYN.hi++;DYN.lo=0;}else{DYN.lo=0;DYN.hi=0;}
+  if(DYN.lo>=2&&DYN.f>floor){
+    DYN.f=Math.max(floor,+(DYN.f-.06).toFixed(2));DYN.lo=0;applyDyn();
+  }else if(DYN.hi>=(DYN.mobile?4:3)&&DYN.f<1){
+    DYN.f=Math.min(1,+(DYN.f+.04).toFixed(2));DYN.hi=0;applyDyn();
   }
 }
 {const _a=animate;animate=function(time,dt){_a(time,dt);dynRes(dt);if(DYN.f<.8&&parts.length>120)for(let i=0;i<parts.length-120;i++)parts[i].t=Math.min(parts[i].t,.05);};}
