@@ -381,35 +381,18 @@ body:has(#stage[data-cb="1"]) .bar{height:9px}
 }
 @media(prefers-reduced-motion:reduce){#stage .rb,#hud .bar i{transition:none}}
 
-/* Ajuste compacto da interface e controles */
-#stage #joy{width:104px;height:104px}
-#stage #knob{width:44px;height:44px;margin:-22px 0 0 -22px}
-#stage #bAct{width:74px;height:74px;font-size:13px}
-#stage #bSkill{width:54px;height:54px;font-size:10px}
-#stage #bDash{width:47px;height:47px;font-size:9px}
-#stage #bRun{min-width:50px;height:29px;padding:0 7px;font-size:9px}
-#stage #btns{gap:6px}
-.big{padding:8px 11px;font-size:14px;border-radius:8px}
-.big small{font-size:11px}
-.dbtn{padding:6px 10px;font-size:12px;border-radius:7px}
-.tb{padding:5px 9px;font-size:11px}
-#dlg{padding:11px 13px}
-#dwho{font-size:16px}
-#dtxt{font-size:13px;margin-bottom:8px}
-#dbtn{gap:6px}
+/* Interface compacta apenas nos menus, fora da partida */
+#scr .big{padding:8px 11px;font-size:14px;border-radius:8px}
+#scr .big small{font-size:11px}
+#scr .dbtn{padding:6px 10px;font-size:12px;border-radius:7px}
+#scr .row button,#scr button:not(.big):not(.dbtn){padding:6px 10px;font-size:12px}
+#scr{padding:10px}
 @media(max-width:600px){
- #stage #joy{width:94px;height:94px}
- #stage #knob{width:40px;height:40px;margin:-20px 0 0 -20px}
- #stage #bAct{width:64px;height:64px;font-size:11px}
- #stage #bSkill{width:48px;height:48px;font-size:9px}
- #stage #bDash{width:42px;height:42px;font-size:8px}
- #stage #bRun{min-width:46px;height:27px;font-size:8px;padding:0 5px}
- #stage #btns{gap:5px}
- #scr{padding:10px}
  #scr .card{max-width:440px}
- .big{padding:7px 10px;font-size:13px}
- .big small{font-size:10px}
- .dbtn{padding:5px 8px;font-size:11px}
+ #scr .big{padding:7px 10px;font-size:13px}
+ #scr .big small{font-size:10px}
+ #scr .dbtn{padding:5px 8px;font-size:11px}
+ #scr .row button,#scr button:not(.big):not(.dbtn){padding:5px 8px;font-size:11px}
 }
 </style>
 
