@@ -2065,7 +2065,7 @@ function setCineLook(k){
   else{cs.background=new THREE.Color('#ffe9b8');cs.fog=new THREE.Fog('#ffe9b8',30,120);cHemi.color.set(0xfff4d8);cHemi.groundColor.set(0xbcd0ff);cHemi.intensity=1.15;cDir.color.set(0xffffff);cDir.intensity=.7;}
 }
 function newGame(name){
-  Object.assign(P,defaults());P.name=name;applyLooks();hideScr();closeDlg();
+  Object.assign(P,defaults());P.name=name;applyLooks();applyLook(hero,P.look);hero.visible=false;hideScr();closeDlg();
   setMode('cine');$('#cine').hidden=false;cineT=0;cineFlags={};streetG.visible=true;heavenG.visible=false;setCineLook('street');flashTo(0,10);
 }
 function cineUpdate(dt){
@@ -2084,15 +2084,11 @@ function cineUpdate(dt){
   const tx=t<7.5?-90:-90+(t-7.5)*20.5;truck.position.x=Math.min(tx,12);
   tl.forEach(s=>{const d=Math.abs(truck.position.x-8);s.scale.setScalar(3+clamp(1-d/60,0,1)*9);});
   const pa=rainPos;for(let i=0;i<500;i++){const k=i*6;let y=pa[k+1]-dt*24;if(y<0)y+=22;pa[k+1]=y;pa[k+4]=y-.9;}rain.geometry.attributes.position.needsUpdate=true;
-  /* câmera cinematográfica afastada do modelo: mostra o personagem, o caminhão e a rua */
-  if(t<7){
-    cc.position.set(hx-3.2,3.15,hz+1.1);
-    cc.lookAt(hx+5.5,1.65,hz-.35);
-  }else{
-    cc.position.set(hx-.8,3.25,hz+3.8);
-    if(t<11.3)cc.lookAt(truck.position.x+2.5,1.7,-1.5);
-    else cc.lookAt(hx+1,1.8,hz-8);
-  }
+  /* primeira pessoa: câmera na altura dos olhos, sem mostrar a malha do próprio avatar */
+  cc.position.set(hx,2.48,hz);
+  if(t<7)cc.lookAt(hx+10,2.42,hz);
+  else if(t<11.3)cc.lookAt(truck.position.x+5,2.35,-1.5);
+  else cc.lookAt(hx,2.35,hz-10);
   if(t>11.2)flashTo(clamp((t-11.2)/.9,0,1),30);
   if(t>12.4)enterHeaven();
 }
