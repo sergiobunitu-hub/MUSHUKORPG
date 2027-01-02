@@ -2397,7 +2397,7 @@ function update(dt){
     else if(Date.now()>=h.respawnAt){h.alive=true;h.respawnAt=0;h.tm=0;delete (P.herbRespawnAt||{})[h.id];h.mesh.visible=true;save();}
   }
   updateCrew(dt);
-  spawnT-=dt;if(spawnT<=0&&!DG.on){spawnT=.45;if(enemies.length<(P.lvl<5?48:64))spawnNear();}
+  spawnT-=dt;if(spawnT<=0&&!DG.on){spawnT=.45;if(enemies.length<(DYN.mobile?(P.lvl<5?28:36):(P.lvl<5?48:64)))spawnNear();}
   if(!DG.on)for(const e of enemies.slice())if(e.t!=='boss'&&Math.hypot(e.x-P.x,e.z-P.z)>115){dropMesh(e.mesh);enemies=enemies.filter(o=>o!==e);}
   if(DG.on)plight.position.set(P.x,4,P.z);
   saveT-=dt;if(saveT<=0){saveT=8;save();}
@@ -2835,7 +2835,7 @@ for(let i=0;i<16;i++){const c=new THREE.Group(),n=3+(i%3);for(let k=0;k<n;k++){c
   c.userData={x:rnd(-220,220),z:rnd(-220,220),y:75+rnd(0,25)};clouds.push(c);cloudG.add(c);}
 scene.add(cloudG);
 function cloudUpdate(dt){
-  cloudG.visible=!DG.on&&mode!=='cine'&&mode!=='heaven';if(!cloudG.visible)return;
+  cloudG.visible=!DYN.mobile&&!DG.on&&mode!=='cine'&&mode!=='heaven';if(!cloudG.visible)return;
   const lit=clamp(hemi.intensity*1.1,.18,1)*(1-.45*WX.k);cloudM.color.setRGB(lit,lit,lit*1.03);
   for(const c of clouds){const u=c.userData;u.x+=dt*2.2;let dx=u.x-P.x;dx=((dx+240)%480+480)%480-240;let dz=u.z-P.z;dz=((dz+240)%480+480)%480-240;c.position.set(P.x+dx,u.y,P.z+dz);}
 }
@@ -2959,7 +2959,7 @@ function frame(now){
     safe(()=>{if(!DG.on){streamChunks(P.x,P.z,DYN.mobile?1:2);atmos(dayRef.t);}});
     safe(()=>animate(gt,dt));if(mode==='play')safe(updateNearbyLabels);safe(()=>updCam(dt,gt));safe(()=>wxUpdate(dt));safe(()=>shadowFollow());
     if(mode==='title')P.mesh.visible=false;
-    if(mode==='play')safe(()=>{updOthers(dt,gt);presT-=dt;if(presT<=0){presT=.15;sendPresence();}});
+    if(mode==='play')safe(()=>{updOthers(dt,gt);presT-=dt;if(presT<=0){presT=DYN.mobile?.25:.15;sendPresence();}});
   }
   safe(()=>{if(mode==='cine'||mode==='heaven')renderFrame(cs,cc);else renderFrame(scene,camera);});
   safe(()=>updFloats(dt));
@@ -9437,7 +9437,7 @@ function storyMenu(){
 
 /* =================== Etapa 15: resolução dinâmica adaptativa =================== */
 const DYN={f:1,acc:0,n:0,lo:0,hi:0,on:true,mobile:/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)};
-function dynBase(){const dpr=window.devicePixelRatio||1,cap=DYN.mobile?1.4:1.65;return Math.min(dpr,QPR[CFG.q]||1,cap);}
+function dynBase(){const dpr=window.devicePixelRatio||1;return DYN.mobile?Math.min(dpr,1.2):Math.min(dpr,QPR[CFG.q]||1,1.65);}
 function applyDyn(){
   try{
     renderer.setPixelRatio(dynBase()*DYN.f);
@@ -9450,8 +9450,8 @@ function dynRes(dt){
   DYN.acc+=dt;DYN.n++;if(DYN.acc<1)return;
   const avg=DYN.acc/DYN.n;DYN.acc=0;DYN.n=0;
   /* Ajuste gradual: evita derrubar a imagem para resolução minúscula por qualquer oscilação. */
-  const floor=DYN.mobile?.78:.68;
-  if(avg>.033){DYN.lo++;DYN.hi=0;}else if(avg<.026){DYN.hi++;DYN.lo=0;}else{DYN.lo=0;DYN.hi=0;}
+  const floor=DYN.mobile?.88:.68;
+  if(avg>(DYN.mobile?.030:.033)){DYN.lo++;DYN.hi=0;}else if(avg<(DYN.mobile?.024:.026)){DYN.hi++;DYN.lo=0;}else{DYN.lo=0;DYN.hi=0;}
   if(DYN.lo>=2&&DYN.f>floor){
     DYN.f=Math.max(floor,+(DYN.f-.06).toFixed(2));DYN.lo=0;applyDyn();
   }else if(DYN.hi>=(DYN.mobile?4:3)&&DYN.f<1){
